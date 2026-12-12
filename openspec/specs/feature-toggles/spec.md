@@ -26,12 +26,12 @@ The panel system configuration SHALL provide operator-configurable toggles `feat
 
 ### Requirement: Template market gating
 
-When `featureToggle.market` is `false`, the frontend SHALL hide all template-market entries (route navigation, header menu, instance-list button, settings editor entry) and the panel SHALL reject market-driven preset operations with an explicit localized "template market is disabled" error without contacting the configured market address. When `true`, market behavior SHALL be identical to upstream.
+When `featureToggle.market` is `false`, the frontend SHALL hide all template-market entries (route navigation, header menu, settings editor entry, the market header inside the create dialog) and SHALL hide the preset-template option in the instance creation flow (manual creation methods — archive upload, Docker image, existing files — remain available regardless of this toggle). The panel SHALL reject market-driven preset operations with an explicit localized "template market is disabled" error without contacting the configured market address. When `true`, market behavior SHALL be identical to upstream.
 
 #### Scenario: Market hidden and rejected
 
 - **WHEN** `featureToggle.market` is `false`
-- **THEN** no market entry renders in the UI and a direct preset fetch returns an explicit disabled error
+- **THEN** no market entry renders in the UI, the instance creation flow offers only manual methods, and a direct preset fetch returns an explicit disabled error
 
 #### Scenario: Market enabled restores upstream behavior
 
