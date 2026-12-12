@@ -69,4 +69,18 @@ export {
   normalizeDockerPlatform
 } from "./docker_utils";
 
+export {
+  ALL_PERMISSION_POINTS,
+  PERMISSION_SUPER,
+  POINT_INSTANCE_CREATE,
+  POINT_INSTANCE_OPERATE,
+  POINT_MARKET_MANAGE,
+  POINT_NODE_MANAGE,
+  POINT_NODE_VIEW,
+  POINT_SETTINGS_WRITE,
+  POINT_TELEMETRY_MANAGE,
+  POINT_USER_MANAGE,
+  coversPoints
+} from "./permission_points";
+
 export { GlobalVariable, InstanceStreamListener, MCServerStatus, StorageSubsystem };

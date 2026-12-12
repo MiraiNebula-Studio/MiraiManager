@@ -66,7 +66,9 @@ export function loginSuccess(ctx: Koa.ParameterizedContext, userName: string) {
   ctx.session["login"] = true;
   ctx.session["userName"] = userName;
   ctx.session["uuid"] = user.uuid;
-  ctx.session["role"] = user.permission === 10 ? ROLE.ADMIN : ROLE.USER;
+  // Super administrators (100) and administrators (10) both count as admin
+  // role for session consumers; exact === 10 would misclassify super admins.
+  ctx.session["role"] = user.permission >= 10 ? ROLE.ADMIN : ROLE.USER;
   ctx.session["token"] = timeUuid();
   ctx.session.save();
 

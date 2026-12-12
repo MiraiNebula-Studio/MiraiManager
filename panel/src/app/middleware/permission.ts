@@ -3,6 +3,7 @@ import { GlobalVariable } from "mcsmanager-common";
 import { ROLE } from "../entity/user";
 import { $t } from "../i18n";
 import { getUuidByApiKey, ILLEGAL_ACCESS_KEY, isAjax, logout } from "../service/passport_service";
+import { hasAccess, isSuperAdmin } from "../service/permission_service";
 import userSystem from "../service/user_service";
 import { systemConfig } from "../setting";
 import { isUnsafeIntegrationTestRequest } from "../utils/integration_test_mode";
@@ -62,6 +63,13 @@ interface IPermissionCfg {
   token?: boolean;
   level?: number | null;
   speedLimit?: boolean;
+  /**
+   * Required permission points (mcsmanager-common catalog). When present, a
+   * caller whose granted points cover the requirement passes regardless of
+   * the numeric level; the numeric check remains as the compatibility track
+   * (pass when EITHER track passes). Omit to use numeric-only behavior.
+   */
+  points?: string[];
 }
 
 // Basic user permission middleware
@@ -99,9 +107,9 @@ export default (parameter: IPermissionCfg) => {
       }
 
       const user = getUuidByApiKey(apiKey);
-      if (user && enableApiKey === "ONLY_ADMIN" && user.permission < ROLE.ADMIN)
+      if (user && enableApiKey === "ONLY_ADMIN" && user.permission < ROLE.ADMIN && !isSuperAdmin(user))
         return disabledApiKey(ctx);
-      if (user && user.permission >= Number(parameter.level)) {
+      if (user && hasAccess(user, parameter.points ?? [], Number(parameter.level))) {
         return await next();
       } else {
         return apiError(ctx);
@@ -129,8 +137,10 @@ export default (parameter: IPermissionCfg) => {
           return logout(ctx);
         }
 
-        // Judgment of permissions for ordinary users and administrative users
-        if (user && user.permission >= Number(parameter.level)) {
+        // Dual-track decision: granted points cover the route requirement
+        // (super admin short-circuits inside hasAccess) OR the legacy numeric
+        // level satisfies the gate. Either track authorizes the request.
+        if (user && hasAccess(user, parameter.points ?? [], Number(parameter.level))) {
           return await next();
         }
       }

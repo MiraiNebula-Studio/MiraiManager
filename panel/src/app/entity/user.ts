@@ -18,6 +18,12 @@ export class User implements IUser {
   passWordType: number = UserPassWordType.bcrypt;
   salt: string = "";
   permission: number = 0;
+  // Permission points granted to this user (catalog in mcsmanager-common).
+  // Absent/empty = legacy numeric-only behavior. ["*"] = super administrator.
+  permissionPoints?: string[];
+  // Whole nodes (daemonIds) granted to this user; every instance on a granted
+  // node passes the ownership check. Absent/empty = per-instance only.
+  allowedNodes?: string[];
   registerTime: string = "";
   loginTime: string = "";
   instances: Array<IUserApp> = [];
@@ -30,6 +36,7 @@ export class User implements IUser {
 }
 
 export enum ROLE {
+  SUPER_ADMIN = 100,
   ADMIN = 10,
   USER = 1,
   GUEST = 0,
