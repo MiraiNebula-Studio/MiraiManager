@@ -5,7 +5,7 @@ import { $t } from "../i18n";
 import permission from "../middleware/permission";
 import validator from "../middleware/validator";
 import { getOperationLoggerOperator, operationLogger } from "../service/operation_logger";
-import { register } from "../service/passport_service";
+import { getUserFromCtx, register } from "../service/passport_service";
 import userSystem from "../service/user_service";
 
 const router = new Router({ prefix: "/auth" });
@@ -33,8 +33,25 @@ router.post(
 
 // Delete user
 router.del("/", permission({ level: ROLE.ADMIN }), async (ctx: Koa.ParameterizedContext) => {
-  const uuids = ctx.request.body;
+  const uuids: string[] = ctx.request.body;
   try {
+    // Upstream fix #2380: an acting administrator must not be able to delete
+    // their own account, and any deletion set that would zero out the panel's
+    // last administrator must be rejected before touching user data.
+    const operator = getUserFromCtx(ctx);
+    if (operator && uuids.includes(operator.uuid)) {
+      throw new Error($t("TXT_CODE_user_delete_self_forbidden"));
+    }
+    const adminCount = [...userSystem.objects.values()].filter(
+      (u) => Number(u.permission) === ROLE.ADMIN
+    ).length;
+    const deletingAdmins = uuids.filter((uuid) => {
+      const user = userSystem.getUserByUuid(uuid);
+      return user && Number(user.permission) === ROLE.ADMIN;
+    }).length;
+    if (adminCount > 0 && adminCount - deletingAdmins <= 0) {
+      throw new Error($t("TXT_CODE_user_last_admin_forbidden"));
+    }
     for (const iterator of uuids) {
       const user = userSystem.getUserByUuid(iterator);
       operationLogger.log(
@@ -49,6 +66,13 @@ router.del("/", permission({ level: ROLE.ADMIN }), async (ctx: Koa.Parameterized
     }
     ctx.body = true;
   } catch (error: any) {
+    if (
+      error?.message === $t("TXT_CODE_user_delete_self_forbidden") ||
+      error?.message === $t("TXT_CODE_user_last_admin_forbidden")
+    ) {
+      ctx.body = new Error(error.message);
+      return;
+    }
     ctx.throw(500, $t("TXT_CODE_router.user.deleteFailure") as string);
   }
 });
