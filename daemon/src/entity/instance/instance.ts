@@ -23,6 +23,7 @@ import StorageSubsystem from "../../common/system_storage";
 import { STEAM_CMD_PATH } from "../../const";
 import { $t } from "../../i18n";
 import javaManager from "../../service/java_manager";
+import { InstanceConfigFlushGuard } from "../../service/instance_config_flush_guard";
 import logger from "../../service/log";
 import InstanceCommand from "../commands/base/command";
 import { commandStringToArray } from "../commands/base/command_parser";
@@ -299,7 +300,7 @@ export default class Instance extends EventEmitter {
 
     if (persistence) {
       if (!this.config.basePort) this.allocatePort(this.config);
-      StorageSubsystem.store("InstanceConfig", this.instanceUuid, this.config);
+      InstanceConfigFlushGuard.store(this.instanceUuid, this.config);
     }
   }
 
@@ -408,7 +409,7 @@ export default class Instance extends EventEmitter {
       this.instanceStatus = Instance.STATUS_STOP;
       this.startTimestamp = 0;
       this.emit("exit", code);
-      StorageSubsystem.store("InstanceConfig", this.instanceUuid, this.config);
+      InstanceConfigFlushGuard.store(this.instanceUuid, this.config);
     }
 
     this.lifeCycleTaskManager.execLifeCycleTask(0);

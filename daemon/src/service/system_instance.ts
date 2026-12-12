@@ -15,6 +15,7 @@ import Instance, {
 import InstanceConfig from "../entity/instance/Instance_config";
 import { $t } from "../i18n";
 import { sleep } from "../utils/sleep";
+import { InstanceConfigFlushGuard } from "./instance_config_flush_guard";
 import logger from "./log";
 import InstanceControl from "./system_instance_control";
 import takeoverContainer from "./takeover_container";
@@ -122,7 +123,7 @@ class InstanceSubsystem extends EventEmitter {
       globalConfig.processType = "general";
 
       // save config to file
-      StorageSubsystem.store("InstanceConfig", GLOBAL_INSTANCE_UUID_KEY, globalConfig);
+      InstanceConfigFlushGuard.store(GLOBAL_INSTANCE_UUID_KEY, globalConfig);
     }
 
     // create global instance
@@ -261,7 +262,7 @@ class InstanceSubsystem extends EventEmitter {
 
   async exitInstance(instance: Instance, force = true) {
     if (!this.isGlobalInstance(instance))
-      StorageSubsystem.store("InstanceConfig", instance.instanceUuid, instance.config);
+      InstanceConfigFlushGuard.store(instance.instanceUuid, instance.config);
     if (instance.status() === Instance.STATUS_BUSY) {
       logger.info(`Killing ${instance.config.nickname} (${instance.instanceUuid})...`);
       await instance.execPreset("kill");
