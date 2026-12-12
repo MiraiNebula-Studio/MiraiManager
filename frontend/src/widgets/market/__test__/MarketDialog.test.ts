@@ -40,7 +40,10 @@ vi.mock("@/lang/i18n", () => ({
 }));
 
 vi.mock("@/stores/useAppStateStore", () => ({
-  useAppStateStore: () => ({ isAdmin: false })
+  useAppStateStore: () => ({
+    isAdmin: false,
+    state: { settings: { featureToggle: { market: true, steam: false } } }
+  })
 }));
 
 vi.mock("@/widgets/market/useMarketTour", async () => {

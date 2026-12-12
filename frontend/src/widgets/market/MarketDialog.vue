@@ -6,6 +6,7 @@ import { useDialog } from "@/hooks/useDialog";
 import type { ComputedNodeInfo } from "@/hooks/useOverviewInfo";
 import { QUICKSTART_ACTION_TYPE, QUICKSTART_METHOD } from "@/hooks/widgets/quickStartFlow";
 import { t } from "@/lang/i18n";
+import { useAppStateStore } from "@/stores/useAppStateStore";
 import { overviewInfo } from "@/services/apis";
 import { reportErrorMsg } from "@/tools/validator";
 import type { LayoutCard, MountComponent, QuickStartPackages } from "@/types";
@@ -24,6 +25,8 @@ const props = defineProps<{
 }>();
 
 const { isVisible, openDialog, cancel } = useDialog<void>(props);
+const appState = useAppStateStore().state;
+const marketEnabled = computed(() => !!appState.settings?.featureToggle?.market);
 const daemonId = ref<string | undefined>(
   router.currentRoute.value.query.daemonId as string | undefined
 );
@@ -67,6 +70,9 @@ const anyConsoleCategory: QuickStartPackages = {
 const isAnyConsoleCategory = (category?: QuickStartPackages) =>
   category?.key === ANY_CONSOLE_CATEGORY_KEY;
 
+/** Whether the preset-template method is available (requires the template market) */
+const presetEnabled = computed(() => isAnyConsoleCategory(selectedCategory.value) || marketEnabled.value);
+
 /** Cap the dialog height so long card lists scroll inside the body instead of the page */
 const marketBodyStyle: CSSProperties = {
   maxHeight: "80vh",
@@ -109,6 +115,10 @@ const handleSelectMethod = async (method: MarketCreateMethod) => {
     }
 
     if (method === "preset") {
+      if (!presetEnabled.value) {
+        reportErrorMsg(t("TXT_CODE_feature_market_disabled"));
+        return;
+      }
       currentStep.value = MarketStep.PRESET;
       return;
     }
@@ -167,7 +177,10 @@ defineExpose({
   >
     <div class="market-dialog-body">
       <div
-        v-if="currentStep === MarketStep.CATEGORY || currentStep === MarketStep.PRESET"
+        v-if="
+          (currentStep === MarketStep.CATEGORY || currentStep === MarketStep.PRESET) &&
+          marketEnabled
+        "
         class="market-header"
       >
         <a-typography-title :level="4" style="margin-bottom: 8px">
@@ -195,6 +208,7 @@ defineExpose({
         <AppPackages
           v-if="currentStep === MarketStep.CATEGORY"
           :fixed-categories="[anyConsoleCategory]"
+          :skip-template-fetch="!marketEnabled"
           @handle-select-category="handleSelectCategory"
           @handle-select-template="() => {}"
           @handle-back-to-category="() => {}"
@@ -203,6 +217,7 @@ defineExpose({
           v-else-if="currentStep === MarketStep.METHOD"
           :category-title="selectedCategory?.title"
           :console-mode="isAnyConsoleCategory(selectedCategory)"
+          :preset-enabled="presetEnabled"
           @back="backToCategory"
           @select="handleSelectMethod"
         />

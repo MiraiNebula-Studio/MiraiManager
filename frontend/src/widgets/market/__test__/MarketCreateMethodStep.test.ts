@@ -4,7 +4,7 @@ import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 import MarketCreateMethodStep from "../MarketCreateMethodStep.vue";
 
-const mountStep = (props: Record<string, unknown> = { categoryTitle: "Minecraft" }) =>
+const mountStep = (props: Record<string, unknown> = { categoryTitle: "Minecraft", presetEnabled: true }) =>
   mount(MarketCreateMethodStep, {
     props,
     global: {

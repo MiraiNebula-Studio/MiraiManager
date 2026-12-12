@@ -13,6 +13,8 @@ const props = defineProps<{
   showCustomBtn?: boolean;
   onlyDockerTemplate?: boolean;
   fixedCategories?: QuickStartPackages[];
+  /** Skip the template-market list fetch (market feature disabled); only fixed categories render */
+  skipTemplateFetch?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -56,7 +58,9 @@ const onTemplateSelect = (item: QuickStartPackages, type: "normal" | "docker") =
 };
 
 onMounted(() => {
-  fetchTemplate();
+  if (!props.skipTemplateFetch) {
+    fetchTemplate();
+  }
 });
 
 defineExpose({

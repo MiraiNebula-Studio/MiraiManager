@@ -21,6 +21,8 @@ type MarketCreateMethod =
 const props = defineProps<{
   categoryTitle?: string;
   consoleMode?: boolean;
+  /** Whether the preset-template option may be chosen (template market on, or console mode without presets) */
+  presetEnabled?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -97,10 +99,16 @@ const consoleOptions: MethodOption[] = [
   }
 ];
 
-const options = computed(() => (props.consoleMode ? consoleOptions : defaultOptions));
+const options = computed(() => {
+  const list = props.consoleMode ? consoleOptions : defaultOptions;
+  // The preset method needs the template market; hide it when the market is off.
+  return props.presetEnabled === false ? list.filter((o) => o.key !== "preset") : list;
+});
 
 const submit = () => {
-  if (selectedMethod.value) emit("select", selectedMethod.value);
+  if (selectedMethod.value && options.value.some((o) => o.key === selectedMethod.value)) {
+    emit("select", selectedMethod.value);
+  }
 };
 </script>
 
