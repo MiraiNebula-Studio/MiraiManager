@@ -1,6 +1,5 @@
 import { useRemoteNode } from "@/hooks/useRemoteNode";
 import { setSettingInfo, settingInfo } from "@/services/apis";
-import { requestBuyInstance } from "@/services/apis/redeem";
 import { setUserApiKey } from "@/services/apis/user";
 import { useAppConfigStore } from "@/stores/useAppConfigStore";
 import { useAppStateStore } from "@/stores/useAppStateStore";
@@ -14,12 +13,6 @@ export interface RemoteAppDaemon {
   daemonId: string;
   daemonAddr: string;
   daemonKey: string;
-}
-
-interface ReportBuyInstanceData {
-  code: string;
-  username: string;
-  product: IBusinessProductInfo;
 }
 
 export type IframeRouterHandler<T = any> = (
@@ -112,17 +105,5 @@ export const iframeRouters: Record<string, IframeRouterHandler<any>> = {
       }
     });
     return true;
-  },
-
-  BuyInstance: async (data: ReportBuyInstanceData) => {
-    const res = await requestBuyInstance().execute({
-      data: {
-        ...data.product,
-        code: data.code,
-        username: data.username,
-        daemonId: data.product.daemonUuid || ""
-      }
-    });
-    return JSON.parse(JSON.stringify(res.value));
   }
 };
