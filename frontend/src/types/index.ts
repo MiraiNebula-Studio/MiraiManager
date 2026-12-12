@@ -277,6 +277,11 @@ export interface PanelStatus {
   isInstall: boolean;
   language: string;
   settings: {
+    // Optional feature toggles reported by the panel (/overview/status).
+    featureToggle?: {
+      market: boolean;
+      steam: boolean;
+    };
     businessMode: boolean;
     businessId: string;
     // Only returned for logged-in users

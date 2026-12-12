@@ -22,6 +22,10 @@ export const useAppStateStore = createGlobalState(() => {
       panelId: "",
       canFileManager: false,
       allowUsePreset: false,
+      featureToggle: {
+        market: false,
+        steam: false
+      },
       businessMode: false,
       businessId: "",
       allowChangeCmd: false,
