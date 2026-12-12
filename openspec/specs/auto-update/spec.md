@@ -7,47 +7,28 @@ Governs how panel and daemon discover, compare, download and apply self-updates 
 ## Requirements
 
 ### Requirement: Update source resolution
-Panel and daemon SHALL resolve their update source from an ordered candidate list of `updateSourceUrl` (primary) then `updateSourceUrlFallback` (backup): non-empty values win over their defaults; empties skipped, duplicates collapsed. Fetching moves to the next candidate only on fetch-level failure (timeout, connection error, HTTP non-2xx, redirect limit, invalid JSON). If all candidates fail or are empty, no update is offered. The daemon prefers panel-forwarded values over local configuration.
 
-#### Scenario: Default source is the GitHub Release manifest
-- **WHEN** the operator has configured no `updateSourceUrl`
-- **THEN** the system checks for updates against the GitHub Release manifest URL first
+Panel and daemon SHALL resolve their update source from an ordered candidate list of `updateSourceUrl` (primary) then `updateSourceUrlFallback` (backup): non-empty values win over their defaults; empties skipped, duplicates collapsed. Fetching moves to the next candidate only on fetch-level failure (timeout, connection error, HTTP non-2xx, redirect limit, invalid JSON). If all candidates fail or are empty, no update is offered. The daemon prefers panel-forwarded values over local configuration. **The candidate defaults SHALL be empty strings, so update detection is disabled on a fresh install and remains disabled until the operator configures a source.** Legacy-default migrations SHALL map the old official defaults (`https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_update_manifest.json` primary, `https://mcsmanager.com/upgrade/manifest.json` backup) to empty strings and SHALL never rewrite an operator-customized URL.
 
-#### Scenario: Operator override wins
-- **WHEN** the operator sets `updateSourceUrl` to a custom URL
-- **THEN** update information is fetched from that URL first instead of the default
+#### Scenario: Fresh install has update detection disabled
 
-#### Scenario: Default backup source is the legacy manifest
-- **WHEN** the operator has configured no `updateSourceUrlFallback`
-- **THEN** the system uses `https://mcsmanager.com/upgrade/manifest.json` as the backup candidate
+- **WHEN** a fresh panel or daemon configuration is created with no source keys
+- **THEN** both candidates are empty and no update check contacts any external URL
 
-#### Scenario: Primary fetch failure falls back to the backup source
-- **WHEN** fetching or parsing the manifest from the primary source fails with a timeout, connection error, HTTP non-2xx, redirect limit, or invalid JSON, and a backup source is configured
-- **THEN** the system fetches the manifest from the backup source and reports update information from it
+#### Scenario: Upgraded install with official defaults migrates to disabled
 
-#### Scenario: Empty primary source uses the backup source directly
-- **WHEN** `updateSourceUrl` is empty and `updateSourceUrlFallback` is set
-- **THEN** the backup source is the first and only candidate used for update information
+- **WHEN** an existing configuration still carries the old official default source URLs
+- **THEN** migration rewrites them to empty strings (update detection disabled)
 
-#### Scenario: Semantic manifest problems never cross sources
-- **WHEN** a source serves a parseable manifest whose entry for the side being updated is missing or whose version is malformed
-- **THEN** the system reports no update for that side and does not fetch from another source
+#### Scenario: Operator custom source wins
 
-#### Scenario: All sources failing stays silent
-- **WHEN** every configured source fails to yield a parseable manifest
-- **THEN** no update is offered, no download is started, and the error is surfaced instead of an update prompt
+- **WHEN** the operator sets `updateSourceUrl` (or the fallback) to any custom URL
+- **THEN** that URL is used as-is and is never rewritten by migration
 
-#### Scenario: Empty source disables the feature
-- **WHEN** `updateSourceUrl` and `updateSourceUrlFallback` are both empty
-- **THEN** no update information is reported and no update is offered
+#### Scenario: Dual-empty still disables
 
-#### Scenario: Reported update info names the source that answered
-- **WHEN** update information is reported after a successful manifest fetch
-- **THEN** the reported update source is the URL that served the manifest; when no fetch succeeded it is the first configured candidate, and when the feature is disabled it is empty
-
-#### Scenario: Panel-forwarded source reaches the daemon
-- **WHEN** the panel queries a daemon for update information or triggers a daemon update while carrying its own `updateSourceUrl` and/or `updateSourceUrlFallback`
-- **THEN** the daemon fetches the manifest from the forwarded values rather than its local configuration, preferring each forwarded field over its local counterpart
+- **WHEN** both source fields are empty (the new default state)
+- **THEN** no update is offered and upgrade info reports `configured: false`
 
 ### Requirement: Update manifest schema
 An update manifest SHALL carry optional `daemon` and `web` entries; each entry provides `version`, `url`, and optional `notes`. Each side SHALL compare and download through its own entry; a missing entry for the side being updated SHALL yield no update rather than a partial one.
@@ -127,3 +108,17 @@ Panel and daemon SHALL each persist `updateSourceUrlFallback` in their configura
 #### Scenario: Clearing both settings fields disables update checks
 - **WHEN** the operator clears both source fields in the settings form and saves
 - **THEN** update information is disabled for the panel and for daemons updated through it
+
+### Requirement: No outbound telemetry
+
+The panel SHALL NOT make outbound requests to telemetry endpoints (`statistics.mcsmanager.com` or any statistics/reporting host). The legacy business-mode verification call (`checkBusinessMode`) SHALL be removed together with its scheduler, and the `businessMode` config key SHALL be retired (parsed-but-ignored permitted for one release to avoid config-file breakage).
+
+#### Scenario: No statistics beacon
+
+- **WHEN** the panel runs for more than 24 hours
+- **THEN** no HTTP request to any statistics endpoint is emitted
+
+#### Scenario: Business-mode check removed
+
+- **WHEN** the panel starts or settings are saved
+- **THEN** no business-mode verification request is made and `businessMode` remains `false`

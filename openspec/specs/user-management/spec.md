@@ -143,15 +143,23 @@ When an administrator changes a user's password, the system SHALL validate the p
 - **THEN** the request is rejected and both the stored password and the 2FA state remain unchanged
 
 ### Requirement: User Deletion and Assignment Cleanup
-The system SHALL allow only administrators to delete users in bulk by uuid, removing each account's in-memory record and persisted file. Deleting an instance SHALL remove that instance from every user's assignment list, and user deletion SHALL release all of that user's instance assignments.
 
-#### Scenario: Bulk deletion removes stored accounts
-- **WHEN** an administrator submits a list of user uuids for deletion
+The system SHALL allow only administrators to delete users in bulk by uuid, removing each account's in-memory record and persisted file. Deleting an instance SHALL remove that instance from every user's assignment list, and user deletion SHALL release all of that user's instance assignments. **A deletion request SHALL be refused with an explicit localized error when it targets the acting administrator's own account, or when it would remove the last remaining administrator account.**
+
+#### Scenario: Bulk delete removes accounts and cleans assignments
+
+- **WHEN** an administrator bulk-deletes user uuids that include neither their own account nor the last administrator
 - **THEN** each listed account is removed from the user registry and its persisted record is deleted
 
-#### Scenario: Instance deletion unbinds all users
-- **WHEN** an instance is deleted through instance administration
-- **THEN** that (daemonId, instanceUuid) pair is removed from every user's in-memory assignment list (the cleanup is not re-persisted until each user record is next edited — current behavior)
+#### Scenario: Self-deletion refused
+
+- **WHEN** an administrator includes their own uuid in a deletion request
+- **THEN** the request fails with an explicit "cannot delete yourself" error and the account remains
+
+#### Scenario: Last administrator refused
+
+- **WHEN** a deletion request would leave zero administrator accounts
+- **THEN** the request fails with an explicit "last administrator" error
 
 ### Requirement: Credential Exposure Masking
 The system SHALL never return password hashes, salt values, TOTP secrets, SSO subjects, or raw API keys in user-record API responses (audit-log diffs are a known exception for SSO subjects — see User Change Audit Logging). Round-trippable edit views SHALL substitute the secret mask literal `__MCSM_SECRET_DATA__` for populated secret fields and empty strings for cleared ones; safe projections SHALL omit the fields entirely.
