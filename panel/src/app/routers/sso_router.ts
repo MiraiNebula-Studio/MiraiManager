@@ -53,6 +53,50 @@ function hasAnySuperAdmin(): boolean {
 
 // ─── Super-administrator bootstrap (design D6) ───
 
+/**
+ * Install-time variant: when the panel has NO users yet, this public endpoint
+ * accepts the MiraiAccount OAuth2 client credentials, enables SSO, verifies
+ * the issuer, and immediately redirects to the authorize flow. The created
+ * account becomes the super administrator via the normal bootstrap callback.
+ * Once any user exists, the endpoint is closed (use the settings UI).
+ */
+router.post(
+  "/bootstrap-install",
+  permission({ token: false, level: null, speedLimit: false }),
+  validator({ body: { clientId: String, clientSecret: String } }),
+  async (ctx: Koa.ParameterizedContext) => {
+    if (userSystem.objects.size > 0) {
+      ctx.status = 403;
+      ctx.body = $t("TXT_CODE_super_admin_protected");
+      return;
+    }
+    const { verifyIssuer } = await import("../service/sso_service");
+    const clientId = String(ctx.request.body.clientId).trim();
+    const clientSecret = String(ctx.request.body.clientSecret).trim();
+    if (!clientId || !clientSecret) {
+      throw new Error($t("TXT_CODE_sso_bootstrap_needs_config"));
+    }
+    // MiraiAccount is an OIDC provider: discovery must succeed before we
+    // enable SSO, mirroring the settings-flow validation.
+    const issuer = "https://account.mirainebula.top";
+    await verifyIssuer(issuer, clientId, clientSecret);
+
+    if (!systemConfig) throw new Error("System config not initialized");
+    systemConfig.ssoType = "oidc";
+    systemConfig.ssoIssuer = issuer;
+    systemConfig.ssoClientId = clientId;
+    systemConfig.ssoClientSecret = clientSecret;
+    systemConfig.ssoEnabled = true;
+
+    logger.info("[SSO] Install-time bootstrap credentials saved; enabling SSO.");
+
+    // Mark the session and redirect straight into the authorize flow.
+    ctx.session!["ssoBootstrapSuper"] = Date.now();
+    ctx.session!.save();
+    ctx.redirect("/api/auth/sso/authorize");
+  }
+);
+
 // [Bootstrap] Mark the next authorize redirect as a super-admin bootstrap.
 // Fresh install (no "*" holder): public. Replacement/re-bind: the caller must
 // already be an authenticated super administrator.

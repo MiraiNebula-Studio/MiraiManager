@@ -19,7 +19,6 @@ export const useAppStateStore = createGlobalState(() => {
     isInstall: true,
     language: language.value,
     settings: {
-      panelId: "",
       canFileManager: false,
       allowUsePreset: false,
       featureToggle: {

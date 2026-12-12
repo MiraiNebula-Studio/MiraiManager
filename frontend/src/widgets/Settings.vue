@@ -587,24 +587,6 @@ onUnmounted(() => {
                     />
                   </a-form-item>
 
-                  <a-form-item>
-                    <a-typography-title :level="5">Panel ID</a-typography-title>
-                    <a-typography-paragraph type="secondary">
-                      {{ t("TXT_CODE_e2976753") }}
-                      <br />
-                      <span v-if="formData.panelId">
-                        {{ t("TXT_CODE_e56cced3") }}
-                      </span>
-                      <span v-else>
-                        {{ t("TXT_CODE_699b4b66") }}
-                      </span>
-                    </a-typography-paragraph>
-                    <a-input
-                      v-model:value="formData.panelId"
-                      :placeholder="t('TXT_CODE_4ea93630')"
-                    />
-                  </a-form-item>
-
                   <div class="button">
                     <a-button type="primary" :loading="submitIsLoading" @click="submit()">
                       {{ t("TXT_CODE_abfe9512") }}

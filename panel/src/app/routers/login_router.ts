@@ -102,7 +102,6 @@ router.all(
       settings.canFileManager = systemConfig?.canFileManager || false;
       settings.allowUsePreset = systemConfig?.allowUsePreset || false;
       settings.allowChangeCmd = systemConfig?.allowChangeCmd || false;
-      settings.panelId = systemConfig?.panelId || "";
       settings.ssoEnabled = systemConfig?.ssoEnabled || false;
     }
 

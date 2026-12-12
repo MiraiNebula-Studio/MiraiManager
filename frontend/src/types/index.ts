@@ -102,7 +102,9 @@ export interface Settings {
   allowChangeCmd: boolean;
   enableApiKey: boolean | "ONLY_ADMIN";
   registerCode: string;
-  panelId: string;
+  // Deprecated: redeem/exchange platform integration removed; parsed but
+  // never sent by the panel anymore.
+  panelId?: string;
   ssoEnabled: boolean;
   ssoOnlyMode: boolean;
   ssoAutoRedirect: boolean;
@@ -297,7 +299,6 @@ export interface PanelStatus {
     canFileManager?: boolean;
     allowUsePreset?: boolean;
     allowChangeCmd?: boolean;
-    panelId?: string;
     ssoEnabled?: boolean;
   };
 }

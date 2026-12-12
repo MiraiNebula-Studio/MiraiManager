@@ -3,7 +3,6 @@
 import SystemConfig, { DataPlaneMode } from "./entity/setting";
 import StorageSystem from "./common/system_storage";
 import { i18next } from "./i18n";
-import { v4 } from "uuid";
 let systemConfig: SystemConfig | null = null;
 
 // System persistence configuration table
@@ -18,14 +17,10 @@ export function initSystemConfig() {
     systemConfig.dataPlane = DataPlaneMode.Proxy;
     StorageSystem.store("SystemConfig", "config", systemConfig);
   }
-  // Clamp deprecated fields (e.g. businessMode) so a persisted true can never
-  // re-enable a removed integration.
+  // Clamp deprecated fields (e.g. businessMode, panelId) so a persisted value
+  // can never re-enable a removed integration.
   systemConfig.normalizeDeprecatedFields();
   if (systemConfig.language) i18next.changeLanguage(systemConfig.language);
-  if (!systemConfig.panelId) {
-    systemConfig.panelId = v4();
-    saveSystemConfig(systemConfig);
-  }
 }
 
 export function saveSystemConfig(_systemConfig: SystemConfig) {

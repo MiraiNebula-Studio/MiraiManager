@@ -55,7 +55,6 @@ export async function getUserInfo() {
 
 export const iframeRouters: Record<string, IframeRouterHandler<any>> = {
   MainAppInfo: async () => {
-    const { state: panelStatus } = useAppStateStore();
     const { isDarkTheme } = useAppConfigStore();
     try {
       const { apiKey } = await autoOpenUserApiKey();
@@ -63,7 +62,9 @@ export const iframeRouters: Record<string, IframeRouterHandler<any>> = {
       const setting = await settingInfo().execute();
       return {
         isDarkMode: isDarkTheme.value,
-        panelId: setting.value?.panelId || "",
+        // panelId retired with the redeem platform; empty keeps the wire
+        // shape compatible with old embed hosts.
+        panelId: "",
         code: setting.value?.registerCode || "",
         userInfo: { ...JSON.parse(JSON.stringify(userInfo)), apiKey }
       };
@@ -71,7 +72,7 @@ export const iframeRouters: Record<string, IframeRouterHandler<any>> = {
       console.warn(`MainAppInfo error, we will use default config:`, err?.message);
       return {
         isDarkMode: isDarkTheme.value,
-        panelId: panelStatus.settings.panelId,
+        panelId: "",
         code: "",
         userInfo: null
       };
@@ -106,7 +107,7 @@ export const iframeRouters: Record<string, IframeRouterHandler<any>> = {
     await setSettingInfo().execute({
       data: {
         ...originSetting.value,
-        panelId: originSetting.value.panelId || data?.panelId,
+        // panelId is retired server-side; never write an embed-provided value.
         registerCode: originSetting.value.registerCode || data?.registerCode
       }
     });

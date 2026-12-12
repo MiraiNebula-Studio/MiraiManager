@@ -122,9 +122,10 @@ export default class SystemConfig {
   // older config files still parse cleanly. Remove in a future release.
   businessMode = false;
   businessId = "";
+  // Deprecated: only consumed by the removed redeem/exchange integration.
+  // Kept as parsed-but-ignored for config-file compatibility.
   panelId = "";
   registerCode = "";
-  // -----
 
   // SSO / OpenID Connect / OAuth 2.0
   ssoEnabled = false;
@@ -188,5 +189,8 @@ export default class SystemConfig {
     // The redeem/business platform integration has been removed; the property
     // is kept only for config compatibility and is pinned to false.
     this.businessMode = false;
+    // panelId auto-generation removed with the same integration; a stale
+    // stored value is cleared so it can never be reported again.
+    this.panelId = "";
   }
 }

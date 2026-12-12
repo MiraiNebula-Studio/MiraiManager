@@ -76,7 +76,8 @@ router.put(
     if (config.businessId != null) systemConfig.businessId = String(config.businessId);
     if (config.allowChangeCmd != null) systemConfig.allowChangeCmd = Boolean(config.allowChangeCmd);
     if (config.registerCode != null) systemConfig.registerCode = String(config.registerCode);
-    if (config.panelId != null) systemConfig.panelId = String(config.panelId);
+    // panelId is retired with the redeem/exchange integration: parsed but
+    // never written back, so operator values cannot resurrect it.
     if (config.enableApiKey != null) systemConfig.enableApiKey = config.enableApiKey;
 
     // Update source (panel self-update manifest URLs)
