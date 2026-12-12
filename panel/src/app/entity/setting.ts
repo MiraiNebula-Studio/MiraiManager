@@ -151,6 +151,18 @@ export default class SystemConfig {
   // reverseProxyMode is enabled; empty means "trust no request header".
   ssoAllowedRedirectHosts = "";
 
+  // ---- SSO registration allowlist (team onboarding) ----
+  // Administrators pre-register allowed usernames; each entry carries the
+  // permission preset applied when the subject first logs in via SSO and no
+  // account is bound. An empty list disables auto-provisioning entirely.
+  ssoAllowlist: Array<{
+    userName: string;
+    permission: number;
+    permissionPoints?: string[];
+    instances?: Array<{ instanceUuid: string; daemonId: string }>;
+    nodes?: string[];
+  }> = [];
+
   // Whether to enable SSL/TLS (HTTPS)
   ssl = false;
   // SSL certificate file path (.pem)

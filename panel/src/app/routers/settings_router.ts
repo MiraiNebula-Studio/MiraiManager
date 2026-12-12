@@ -37,7 +37,10 @@ router.get("/setting", permission({ level: ROLE.ADMIN }), async (ctx) => {
 
 // [Top-level Permission]
 // Update panel configuration items
-router.put("/setting", permission({ level: ROLE.ADMIN }), async (ctx) => {
+router.put(
+  "/setting",
+  permission({ level: ROLE.ADMIN, points: ["settings:write"] }),
+  async (ctx) => {
   const config = ctx.request.body as Partial<SystemConfig>;
   if (config && systemConfig) {
     // Snapshot for the audit log (masked diff is computed after all mutations)
@@ -314,6 +317,48 @@ router.put("/setting", permission({ level: ROLE.ADMIN }), async (ctx) => {
         if (!ok) throw new Error(`Invalid SSO allowed redirect host: ${h}`);
       }
       systemConfig.ssoAllowedRedirectHosts = hosts.join(",");
+    }
+
+    // SSO registration allowlist (team onboarding): validate structure,
+    // uniqueness, and username format before applying.
+    if (config.ssoAllowlist != null) {
+      const list = config.ssoAllowlist;
+      if (!Array.isArray(list)) throw new Error("Invalid ssoAllowlist: expected an array");
+      const seen = new Set<string>();
+      for (const entry of list) {
+        const name = String(entry?.userName ?? "").trim();
+        if (!userSystem.validateUserName(name)) {
+          throw new Error(`Invalid ssoAllowlist username: ${name}`);
+        }
+        if (seen.has(name)) {
+          throw new Error(`Duplicate ssoAllowlist username: ${name}`);
+        }
+        seen.add(name);
+        const perm = Number(entry?.permission);
+        if (!Number.isFinite(perm) || perm < 0 || perm > 100) {
+          throw new Error(`Invalid ssoAllowlist permission for ${name}`);
+        }
+        if (
+          entry?.permissionPoints != null &&
+          (!Array.isArray(entry.permissionPoints) ||
+            entry.permissionPoints.some((p: any) => typeof p !== "string"))
+        ) {
+          throw new Error(`Invalid ssoAllowlist permissionPoints for ${name}`);
+        }
+        if (
+          entry?.nodes != null &&
+          (!Array.isArray(entry.nodes) || entry.nodes.some((n: any) => typeof n !== "string"))
+        ) {
+          throw new Error(`Invalid ssoAllowlist nodes for ${name}`);
+        }
+      }
+      systemConfig.ssoAllowlist = list.map((entry: any) => ({
+        userName: String(entry.userName).trim(),
+        permission: Number(entry.permission),
+        permissionPoints: entry.permissionPoints ?? undefined,
+        instances: entry.instances ?? undefined,
+        nodes: entry.nodes ?? undefined
+      }));
     }
 
     const diff = diffConfig(systemConfigBefore, JSON.parse(JSON.stringify(systemConfig)));
