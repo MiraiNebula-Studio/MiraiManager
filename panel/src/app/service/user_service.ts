@@ -78,6 +78,24 @@ class UserSubsystem {
     if (config.open2FA != null) instance.open2FA = Boolean(config.open2FA);
     if (config.ssoSub != null && !isMasked(config.ssoSub)) instance.ssoSub = String(config.ssoSub);
     if (config.ssoBound != null) instance.ssoBound = Boolean(config.ssoBound);
+    // Permission points & node grants: validate the point set is a string
+    // array (codes from the mcsmanager-common catalog; "*" included).
+    if (config.permissionPoints != null) {
+      if (
+        !Array.isArray(config.permissionPoints) ||
+        config.permissionPoints.some((p: any) => typeof p !== "string")
+      )
+        throw new Error($t("TXT_CODE_permission_points_invalid"));
+      instance.permissionPoints = config.permissionPoints;
+    }
+    if (config.allowedNodes != null) {
+      if (
+        !Array.isArray(config.allowedNodes) ||
+        config.allowedNodes.some((n: any) => typeof n !== "string")
+      )
+        throw new Error($t("TXT_CODE_permission_points_invalid"));
+      instance.allowedNodes = config.allowedNodes;
+    }
     if (config.instances) this.setUserInstances(uuid, config.instances);
     if (config.passWord) {
       instance.passWordType = UserPassWordType.bcrypt;

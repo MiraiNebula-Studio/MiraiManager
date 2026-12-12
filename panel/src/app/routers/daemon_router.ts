@@ -4,29 +4,47 @@ import { ROLE } from "../entity/user";
 import permission from "../middleware/permission";
 import validator from "../middleware/validator";
 import { getOperationLoggerOperator, operationLogger } from "../service/operation_logger";
+import { isSuperAdmin } from "../service/permission_service";
+import { getUserFromCtx } from "../service/passport_service";
 import RemoteRequest from "../service/remote_command";
 import RemoteServiceSubsystem from "../service/remote_service";
 
 const router = new Router({ prefix: "/service" });
 
+/** Node visibility helper: admins see all; point holders see granted only. */
+function callerNodeFilter(caller: any): { isAdmin: boolean; granted: string[] | undefined } {
+  const isAdmin = caller ? caller.permission >= 10 || isSuperAdmin(caller) : false;
+  return { isAdmin, granted: caller?.allowedNodes };
+}
+
 // [Top-level Permission]
 // Get the list of remote services
 // Contains only service information, not a list of instance information
-router.get("/remote_services_list", permission({ level: ROLE.ADMIN }), async (ctx) => {
-  const result = new Array();
-  for (const iterator of RemoteServiceSubsystem.services.entries()) {
-    const remoteService = iterator[1];
-    result.push({
-      uuid: remoteService.uuid,
-      ip: remoteService.config.ip,
-      port: remoteService.config.port,
-      prefix: remoteService.config.prefix,
-      available: remoteService.available,
-      remarks: remoteService.config.remarks
-    });
+router.get(
+  "/remote_services_list",
+  // Node-granted users may list nodes: administrators see everything,
+  // holders of node:view see only their allowedNodes.
+  permission({ level: ROLE.ADMIN, points: ["node:view"] }),
+  async (ctx) => {
+    const caller = getUserFromCtx(ctx);
+    const { isAdmin, granted } = callerNodeFilter(caller);
+    const result = new Array();
+    for (const iterator of RemoteServiceSubsystem.services.entries()) {
+      const remoteService = iterator[1];
+      // Non-administrators: filter to granted nodes only.
+      if (!isAdmin && !granted?.includes(remoteService.uuid)) continue;
+      result.push({
+        uuid: remoteService.uuid,
+        ip: remoteService.config.ip,
+        port: remoteService.config.port,
+        prefix: remoteService.config.prefix,
+        available: remoteService.available,
+        remarks: remoteService.config.remarks
+      });
+    }
+    ctx.body = result;
   }
-  ctx.body = result;
-});
+);
 
 // [Top-level Permission]
 // Query the daemon for the specified instance
@@ -107,21 +125,28 @@ router.get(
 );
 
 // [Top-level Permission]
-// Get remote server system information
-router.get("/remote_services_system", permission({ level: ROLE.ADMIN }), async (ctx) => {
-  const result = new Array();
-  for (const iterator of RemoteServiceSubsystem.services.entries()) {
-    const remoteService = iterator[1];
-    let instancesInfo = null;
-    try {
-      instancesInfo = await new RemoteRequest(remoteService).request("info/overview");
-    } catch (err) {
-      continue;
+// Get remote server system information (node:view holders see granted nodes)
+router.get(
+  "/remote_services_system",
+  permission({ level: ROLE.ADMIN, points: ["node:view"] }),
+  async (ctx) => {
+    const caller = getUserFromCtx(ctx);
+    const { isAdmin, granted } = callerNodeFilter(caller);
+    const result = new Array();
+    for (const iterator of RemoteServiceSubsystem.services.entries()) {
+      const remoteService = iterator[1];
+      if (!isAdmin && !granted?.includes(remoteService.uuid)) continue;
+      let instancesInfo = null;
+      try {
+        instancesInfo = await new RemoteRequest(remoteService).request("info/overview");
+      } catch (err) {
+        continue;
+      }
+      result.push(instancesInfo);
     }
-    result.push(instancesInfo);
+    ctx.body = result;
   }
-  ctx.body = result;
-});
+);
 
 // [Top-level Permission]
 // Get remote server instance information (browse too large)

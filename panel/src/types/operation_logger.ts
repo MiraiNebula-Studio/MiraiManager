@@ -26,6 +26,7 @@ export enum OperationLoggerAction {
   UserConfigChange = "user_config_change",
   UserApiKeyChange = "user_apikey_change",
   UserLogin = "user_login",
+  UserAssignNodes = "user_assign_nodes",
   SsoUnbind = "sso_unbind",
   SystemConfigChange = "system_config_change"
 }
@@ -147,6 +148,12 @@ export type UserDeleteOptions = {
   target_user_name: string;
 } & GlobalGeneralOptions;
 
+export type UserAssignNodesOptions = {
+  type: "user_assign_nodes";
+  target_user_name: string;
+  nodes: string;
+} & GlobalGeneralOptions;
+
 export type UserConfigChangeOptions = {
   type: "user_config_change";
   target_user_name?: string;
@@ -230,6 +237,7 @@ export type OperationLoggerItem =
   | UserConfigChangeOptions
   | UserApiKeyChangeOptions
   | UserLoginOptions
+  | UserAssignNodesOptions
   | SsoUnbindOptions
   | SystemConfigChangeOptions;
 

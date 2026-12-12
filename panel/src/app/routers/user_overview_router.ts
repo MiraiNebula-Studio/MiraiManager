@@ -5,10 +5,20 @@ import { ICompleteUser } from "../entity/entity_interface";
 import { ROLE } from "../entity/user";
 import { $t } from "../i18n";
 import permission from "../middleware/permission";
+import { isSuperAdmin } from "../service/permission_service";
 import { getOperationLoggerOperator, operationLogger } from "../service/operation_logger";
+import { getUserFromCtx } from "../service/passport_service";
 import userSystem from "../service/user_service";
 
 const router = new Router({ prefix: "/auth" });
+
+function isSuperAdminUser(user: any): boolean {
+  return !!user && (isSuperAdmin(user) || Number(user.permission) >= 100);
+}
+
+function countSuperAdmins(): number {
+  return [...userSystem.objects.values()].filter(isSuperAdminUser).length;
+}
 
 // [Top-level Permission]
 router.put("/", permission({ level: ROLE.ADMIN }), async (ctx: Koa.ParameterizedContext) => {
@@ -16,6 +26,41 @@ router.put("/", permission({ level: ROLE.ADMIN }), async (ctx: Koa.Parameterized
   const { passWord } = config;
   if (passWord && !userSystem.validatePassword(passWord))
     throw new Error($t("TXT_CODE_router.user.passwordCheck"));
+  // Point-grant guard: an administrator may not add permission points they do
+  // not hold themselves (super admins bypass). Removing points is allowed.
+  const caller = getUserFromCtx(ctx);
+  const callerPoints: string[] = caller?.permissionPoints ?? [];
+  const newPoints: string[] | undefined = config?.permissionPoints;
+  const target = userSystem.getInstance(uuid);
+  const oldPoints: string[] = target?.permissionPoints ?? [];
+  if (newPoints && !isSuperAdmin(caller)) {
+    const added = newPoints.filter((p) => !oldPoints.includes(p));
+    const denied = added.filter((p) => !callerPoints.includes(p) && !callerPoints.includes("*"));
+    if (denied.length > 0) {
+      throw new Error($t("TXT_CODE_point_grant_denied"));
+    }
+  }
+  // Super-admin protection: administrators may not promote an account to
+  // super administrator, nor demote/delete the last super administrator's
+  // points or level.
+  const promotingSuper =
+    (Number(config?.permission) >= 100 || config?.permissionPoints?.includes("*") === true) &&
+    !isSuperAdminUser(target);
+  if (promotingSuper && !isSuperAdmin(caller)) {
+    throw new Error($t("TXT_CODE_super_admin_protected"));
+  }
+  if (isSuperAdminUser(target)) {
+    if (!isSuperAdmin(caller)) {
+      throw new Error($t("TXT_CODE_super_admin_protected"));
+    }
+    const stillSuper =
+      (config?.permissionPoints?.includes("*") === true ||
+        (config?.permissionPoints === undefined && target?.permissionPoints?.includes("*"))) &&
+      Number(config?.permission ?? target?.permission) >= 100;
+    if (!stillSuper && countSuperAdmins() <= 1) {
+      throw new Error($t("TXT_CODE_last_super_admin"));
+    }
+  }
   try {
     // If the administrator resets the user's password, 2FA is automatically turned off.
     if (passWord) {
