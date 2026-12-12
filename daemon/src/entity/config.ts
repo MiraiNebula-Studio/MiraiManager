@@ -62,6 +62,16 @@ class Config {
   // primary source cannot be fetched or parsed. Feature disabled only when
   // BOTH source fields are empty.
   public updateSourceUrlFallback = LEGACY_DEFAULT_UPDATE_SOURCE_URL;
+
+  // ---- Instance disk-usage scan tuning ----
+  // Periodic `du` scan of instance working directories for quota enforcement
+  // (see service/disk_limit_service.ts and commands/task/any_stats.ts).
+  // Master switch lets operators disable the scan entirely (e.g. Windows
+  // daemons or huge workspaces); the cadence is in minutes to keep the
+  // default cheap on large node fleets.
+  public diskScanEnabled = true;
+  // Scan cadence in minutes; clamped to [1, 1440] at read time.
+  public diskScanIntervalMinutes = 15;
 }
 
 // daemon configuration class
