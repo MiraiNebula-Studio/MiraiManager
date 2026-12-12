@@ -22,6 +22,12 @@ export interface BaseUserInfo {
   registerTime: string;
   instances: UserInstance[];
   permission: number;
+  // Permission points granted by the panel (["*"] = super administrator);
+  // absent for legacy accounts (numeric permission only).
+  permissionPoints?: string[];
+  // Whole nodes granted to this user; every instance on a granted node is
+  // accessible. Absent/empty = per-instance assignment only.
+  allowedNodes?: string[];
   apiKey: string;
   isInit: boolean;
   secret: string;

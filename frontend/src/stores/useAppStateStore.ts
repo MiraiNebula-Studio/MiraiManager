@@ -40,8 +40,20 @@ export const useAppStateStore = createGlobalState(() => {
     return reactive(tmp);
   };
 
-  const isAdmin = computed(() => state.userInfo?.permission === 10);
+  // Administrator = legacy numeric admin (10) or higher (super admin 100);
+  // point holders of * are surfaced through userCan for fine-grained gating.
+  const isAdmin = computed(() => Number(state.userInfo?.permission) >= 10);
   const isLogged = computed(() => Number(state.userInfo?.permission) > 0);
+
+  /**
+   * Fine-grained point check against the permission set reported by the panel
+   * (login settings payload). "*" (super administrator) passes everything.
+   */
+  const userCan = (point: string): boolean => {
+    const points = (state.userInfo as any)?.permissionPoints as string[] | undefined;
+    if (!points || points.length === 0) return false;
+    return points.includes("*") || points.includes(point);
+  };
 
   const updateUserInfo = async (userInfo?: LoginUserInfo) => {
     const wasLogged = isLogged.value;
@@ -90,6 +102,7 @@ export const useAppStateStore = createGlobalState(() => {
     updatePanelStatus,
     isAdmin,
     isLogged,
+    userCan,
     generatedApiKey,
     state
   };
