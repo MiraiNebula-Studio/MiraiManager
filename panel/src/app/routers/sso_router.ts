@@ -574,29 +574,16 @@ router.post(
   }
 );
 
-// [Admin] Unbind SSO from a user
+// [Admin] Unbind SSO from a user — DISABLED by team policy.
+// SSO binding is the single login identity; no account may lose it.
+// (Provider-change mass-unbind stays available via settings unbindAllSso.)
 router.put(
   "/unbind",
   permission({ level: ROLE.ADMIN }),
   validator({ body: { uuid: String } }),
   async (ctx: Koa.ParameterizedContext) => {
-    const uuid = String(ctx.request.body.uuid);
-    const user = userSystem.getUserByUuid(uuid);
-    if (!user) throw new Error("User not found");
-
-    await userSystem.unbindSso(uuid);
-
-    operationLogger.log(
-      "sso_unbind",
-      {
-        ...getOperationLoggerOperator(ctx),
-        target_user_name: user.userName
-      },
-      "warning"
-    );
-
-    logger.info(`[SSO] Admin unbound SSO for user ${user.userName}`);
-    ctx.body = true;
+    ctx.status = 403;
+    ctx.body = $t("TXT_CODE_sso_unbind_disabled");
   }
 );
 

@@ -53,6 +53,16 @@ router.put("/", permission({ level: ROLE.ADMIN }), async (ctx: Koa.Parameterized
     if (!isSuperAdmin(caller)) {
       throw new Error($t("TXT_CODE_super_admin_protected"));
     }
+    // A super administrator cannot modify their own permission/points —
+    // self-demotion would silently break the panel's authority chain.
+    if (caller && caller.uuid === uuid) {
+      const touchesPrivilege =
+        (config?.permission !== undefined && Number(config.permission) !== Number(target?.permission)) ||
+        config?.permissionPoints !== undefined;
+      if (touchesPrivilege) {
+        throw new Error($t("TXT_CODE_super_admin_self_edit"));
+      }
+    }
     const stillSuper =
       (config?.permissionPoints?.includes("*") === true ||
         (config?.permissionPoints === undefined && target?.permissionPoints?.includes("*"))) &&

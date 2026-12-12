@@ -85,12 +85,10 @@ router.del("/", permission({ level: ROLE.ADMIN }), async (ctx: Koa.Parameterized
     if (targetsSuperAdmin(uuids) && !isSuperAdmin(caller)) {
       throw new Error($t("TXT_CODE_super_admin_protected"));
     }
-    const deletingSuperAdmins = uuids.filter((uuid) => {
-      const user = userSystem.getUserByUuid(uuid);
-      return isSuperAdminUser(user);
-    }).length;
-    if (deletingSuperAdmins > 0 && countSuperAdmins() - deletingSuperAdmins <= 0) {
-      throw new Error($t("TXT_CODE_last_super_admin"));
+    // A super administrator cannot be deleted at all — not even by another
+    // super administrator (the binding chain must stay intact).
+    if (targetsSuperAdmin(uuids)) {
+      throw new Error($t("TXT_CODE_super_admin_protected"));
     }
     // Upstream fix #2380: an acting administrator must not be able to delete
     // their own account, and any deletion set that would zero out the panel's

@@ -133,7 +133,7 @@ describe("manage_user_router — super administrator guards", () => {
     expect((ctx.body as Error).message).toBe(ERR_PROTECTED);
   });
 
-  it("super administrator CAN delete a super administrator (except last)", async () => {
+  it("super administrator deletion is blocked even for another super admin", async () => {
     const s1 = { uuid: "s1", userName: "root1", permission: 100, permissionPoints: ["*"] };
     const s2 = { uuid: "s2", userName: "root2", permission: 100, permissionPoints: ["*"] };
     (userSystem.objects as Map<string, any>).set("s1", s1);
@@ -148,10 +148,11 @@ describe("manage_user_router — super administrator guards", () => {
     } as any);
     const ctx = makeCtx(["s1"], null);
     await dispatch("DEL", "/", ctx);
-    expect(userSystem.deleteInstance).toHaveBeenCalledWith("s1");
+    // Team policy: super admins are undeletable regardless of caller.
+    expect((ctx.body as Error).message).toBe(ERR_PROTECTED);
   });
 
-  it("deleting the last super administrator is refused", async () => {
+  it("deleting the last super administrator is refused (also covered by blanket block)", async () => {
     const s1 = { uuid: "s1", userName: "root1", permission: 100, permissionPoints: ["*"] };
     (userSystem.objects as Map<string, any>).set("s1", s1);
     vi.mocked(userSystem.getUserByUuid).mockImplementation((uuid: string) =>
@@ -164,7 +165,8 @@ describe("manage_user_router — super administrator guards", () => {
     } as any);
     const ctx = makeCtx(["s1"], null);
     await dispatch("DEL", "/", ctx);
-    expect((ctx.body as Error).message).toBe(ERR_LAST);
+    // The blanket super-admin block fires first (same message as last-admin).
+    expect((ctx.body as Error).message).toBe(ERR_PROTECTED);
   });
 
   it("node assignment validates daemon ids and stores the list", async () => {
