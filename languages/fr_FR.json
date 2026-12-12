@@ -3288,6 +3288,8 @@
   "TXT_CODE_instance.uploadFilesLater": "Vous pourrez téléverser ultérieurement les fichiers nécessaires à l'exécution du programme via la gestion de fichiers.",
   "TXT_CODE_user_delete_self_forbidden": "Cannot delete the currently signed-in administrator account",
   "TXT_CODE_user_last_admin_forbidden": "Cannot delete the last administrator account",
+  "TXT_CODE_feature_market_disabled": "Le marché de modèles est désactivé ; activez-le dans les paramètres pour utiliser des modèles prédéfinis",
+  "TXT_CODE_feature_steam_disabled": "La prise en charge des serveurs de jeu Steam est désactivée",
   "TXT_CODE_sso_not_allowlisted": "This account is not allowlisted for this panel; ask an administrator to add it",
   "TXT_CODE_super_admin_protected": "The super administrator is protected; super administrator privileges are required",
   "TXT_CODE_last_super_admin": "Cannot remove the last super administrator",

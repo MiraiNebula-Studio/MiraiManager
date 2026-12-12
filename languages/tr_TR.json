@@ -3288,6 +3288,8 @@
   "TXT_CODE_instance.uploadFilesLater": "Programı çalıştırmak için gereken dosyaları daha sonra Dosya Yönetimi aracılığıyla yükleyebilirsiniz.",
   "TXT_CODE_user_delete_self_forbidden": "Cannot delete the currently signed-in administrator account",
   "TXT_CODE_user_last_admin_forbidden": "Cannot delete the last administrator account",
+  "TXT_CODE_feature_market_disabled": "Şablon pazarı devre dışı; hazır şablonları kullanmak için ayarlardan etkinleştirin",
+  "TXT_CODE_feature_steam_disabled": "Steam oyun sunucusu desteği devre dışı",
   "TXT_CODE_sso_not_allowlisted": "This account is not allowlisted for this panel; ask an administrator to add it",
   "TXT_CODE_super_admin_protected": "The super administrator is protected; super administrator privileges are required",
   "TXT_CODE_last_super_admin": "Cannot remove the last super administrator",

@@ -3288,6 +3288,8 @@
   "TXT_CODE_instance.uploadFilesLater": "프로그램 실행에 필요한 파일은 나중에 파일 관리를 통해 업로드할 수 있습니다.",
   "TXT_CODE_user_delete_self_forbidden": "Cannot delete the currently signed-in administrator account",
   "TXT_CODE_user_last_admin_forbidden": "Cannot delete the last administrator account",
+  "TXT_CODE_feature_market_disabled": "템플릿 마켓이 비활성화되어 있습니다. 설정에서 활성화한 후 프리셋 템플릿을 사용하세요",
+  "TXT_CODE_feature_steam_disabled": "Steam 게임 서버 지원이 비활성화되어 있습니다",
   "TXT_CODE_sso_not_allowlisted": "This account is not allowlisted for this panel; ask an administrator to add it",
   "TXT_CODE_super_admin_protected": "The super administrator is protected; super administrator privileges are required",
   "TXT_CODE_last_super_admin": "Cannot remove the last super administrator",
