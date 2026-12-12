@@ -3,7 +3,7 @@ import LeftMenusPanel from "@/components/LeftMenusPanel.vue";
 import Loading from "@/components/Loading.vue";
 import { useUploadFileDialog } from "@/components/fc";
 import { router } from "@/config/router";
-import { SUPPORTED_LANGS, getCurrentLang, isCN, t } from "@/lang/i18n";
+import { SUPPORTED_LANGS, getCurrentLang, t } from "@/lang/i18n";
 import {
   getPanelUpgradeInfo,
   setSettingInfo,
@@ -26,7 +26,6 @@ import {
   FileProtectOutlined,
   GithubOutlined,
   LockOutlined,
-  MoneyCollectOutlined,
   PicLeftOutlined,
   PlusOutlined,
   ProjectOutlined,
@@ -134,18 +133,6 @@ const menus = arrayFilter([
     title: t("TXT_CODE_SSO_TAB_TITLE"),
     key: "sso",
     icon: ApiOutlined
-  },
-
-  {
-    title: t("TXT_CODE_46cb40d5"),
-    key: "sponsor",
-    icon: MoneyCollectOutlined,
-    condition: () => !isCN(),
-    click: () => {
-      let url = "https://www.patreon.com/mcsmanager";
-      if (isCN()) url = "https://afdian.com/a/mcsmanager";
-      window.open(url, "_blank");
-    }
   },
   {
     title: t("TXT_CODE_3b4b656d"),
@@ -1501,7 +1488,10 @@ onUnmounted(() => {
                           </a-tag>
                         </template>
                       </template>
+                      <!-- Refresh only makes sense when an update source is
+                           configured; hide the button otherwise. -->
                       <a-button
+                        v-if="panelUpgradeInfo?.configured"
                         size="small"
                         :loading="panelUpgradeLoading"
                         @click="refreshPanelUpgradeInfo"
@@ -1614,19 +1604,6 @@ onUnmounted(() => {
                   {{ $t("TXT_CODE_e57bd50f") }}
                 </p>
                 <pre style="font-size: 13px">{{ ApacheLicense }}</pre>
-              </a-typography-paragraph>
-            </div>
-          </template>
-
-          <template #sponsor>
-            <div class="content-box" :style="{ maxHeight: card.height }">
-              <a-typography-title :level="4" class="mb-24">
-                {{ t("TXT_CODE_46cb40d5") }}
-              </a-typography-title>
-              <a-typography-paragraph>
-                <p>
-                  {{ $t("TXT_CODE_d0c670df") }}
-                </p>
               </a-typography-paragraph>
             </div>
           </template>
