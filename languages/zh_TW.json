@@ -3304,5 +3304,14 @@
   "TXT_CODE_sso_allowlist": "SSO 註冊白名單",
   "TXT_CODE_sso_allowlist_desc": "預登記允許通過 MiraiAccount 首次登入自動建號的用戶名及權限預設",
   "TXT_CODE_sso_bootstrap": "超級管理員引導授權",
-  "TXT_CODE_sso_bootstrap_desc": "保存 Client ID 與 Client Secret 後跳轉 MiraiAccount 完成授權，回調即建立超管"
+  "TXT_CODE_sso_bootstrap_desc": "保存 Client ID 與 Client Secret 後跳轉 MiraiAccount 完成授權，回調即建立超管",
+  "TXT_CODE_permission_super_admin": "超級管理員",
+  "TXT_CODE_point_user_manage": "用戶管理",
+  "TXT_CODE_point_instance_create": "建立實例",
+  "TXT_CODE_point_instance_operate": "操作實例",
+  "TXT_CODE_point_node_view": "查看節點",
+  "TXT_CODE_point_node_manage": "管理節點授權",
+  "TXT_CODE_point_settings_write": "修改面板設定",
+  "TXT_CODE_point_market_manage": "管理應用市場",
+  "TXT_CODE_point_telemetry_manage": "管理上報與更新"
 }

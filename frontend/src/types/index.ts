@@ -113,6 +113,15 @@ export interface Settings {
   ssoClientSecret: string;
   ssoTokenAuthMethod: string;
   ssoCallbackUrl: string;
+  // SSO registration allowlist: usernames allowed to auto-provision on first
+  // MiraiAccount login, each with a permission preset (server validates).
+  ssoAllowlist?: Array<{
+    userName: string;
+    permission: number;
+    permissionPoints?: string[];
+    instances?: Array<{ instanceUuid: string; daemonId: string }>;
+    nodes?: string[];
+  }>;
   operationLogEnabled: boolean;
   operationLogMaxLinesPerFile: number;
   operationLogKeepDays: number;

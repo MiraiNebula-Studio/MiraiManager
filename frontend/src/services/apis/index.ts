@@ -203,6 +203,20 @@ export const updateUserInstance = useDefineApi<
   method: "PUT"
 });
 
+// Assign whole nodes (daemonIds) to a user — atomic list replacement.
+export const assignUserNodes = useDefineApi<
+  {
+    data: {
+      uuid: string;
+      nodes: string[];
+    };
+  },
+  boolean
+>({
+  url: "/api/auth/manage_user/nodes",
+  method: "PUT"
+});
+
 export const overviewInfo = useDefineApi<any, IPanelOverviewResponse>({
   url: "/api/overview"
 });

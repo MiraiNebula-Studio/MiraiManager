@@ -1,20 +1,23 @@
 <script setup lang="ts">
 import BetweenMenus from "@/components/BetweenMenus.vue";
 import CardPanel from "@/components/CardPanel.vue";
-import { PERMISSION_MAP } from "@/config/const";
+import { PERMISSION_MAP, PERMISSION_POINTS_MAP } from "@/config/const";
 import { useAppRouters } from "@/hooks/useAppRouters";
 import { t } from "@/lang/i18n";
 import {
   addUser as addUserApi,
+  assignUserNodes,
   deleteUser as deleteUserApi,
   editUserInfo,
   getUserInfo,
+  remoteNodeList,
   ssoUnbind as ssoUnbindApi
 } from "@/services/apis";
 import { useAppStateStore } from "@/stores/useAppStateStore";
 import { reportErrorMsg } from "@/tools/validator";
 import type { LayoutCard } from "@/types/index";
 import type { BaseUserInfo, EditUserInfo } from "@/types/user";
+import type { NodeStatus } from "@/types/index";
 import { DownOutlined, SearchOutlined, UserOutlined } from "@ant-design/icons-vue";
 import { message, Modal, type FormInstance } from "ant-design-vue";
 import type { Key } from "ant-design-vue/es/_util/type";
@@ -224,7 +227,8 @@ const userDialog = ref({
           data: {
             username: formData.value.userName,
             password: formData.value.passWord!,
-            permission: formData.value.permission
+            permission: formData.value.permission,
+            permissionPoints: (formData.value as any).permissionPoints
           }
         });
         message.success(t("TXT_CODE_c855fc29"));
@@ -319,6 +323,54 @@ const handleEditUser = (user: BaseUserInfo) => {
   userDialog.value.show();
 };
 
+// ─── Node grants & permission points (MiraiManager authorization model) ───
+
+const nodeDialog = ref({
+  status: false,
+  confirmBtnLoading: false,
+  targetUuid: "",
+  targetName: ""
+});
+const nodeOptions = ref<Array<{ label: string; value: string }>>([]);
+const nodeSelection = ref<string[]>([]);
+
+const openNodeDialog = async (user: BaseUserInfo) => {
+  nodeDialog.value.targetUuid = user.uuid;
+  nodeDialog.value.targetName = user.userName;
+  nodeSelection.value = [...((user as any).allowedNodes ?? [])];
+  try {
+    const res = await remoteNodeList().execute({ forceRequest: true });
+    const list: NodeStatus[] = res?.value ?? [];
+    nodeOptions.value = list.map((n) => ({
+      label: `${n.remarks || n.uuid}${n.available ? "" : " (offline)"}`,
+      value: n.uuid
+    }));
+  } catch (err: any) {
+    reportErrorMsg(err);
+    return;
+  }
+  nodeDialog.value.status = true;
+};
+
+const saveNodeAssignment = async () => {
+  nodeDialog.value.confirmBtnLoading = true;
+  try {
+    await assignUserNodes().execute({
+      data: {
+        uuid: nodeDialog.value.targetUuid,
+        nodes: nodeSelection.value
+      }
+    });
+    message.success(t("TXT_CODE_d3de39b4"));
+    nodeDialog.value.status = false;
+    await fetchData();
+  } catch (err: any) {
+    reportErrorMsg(err?.message ?? err);
+  } finally {
+    nodeDialog.value.confirmBtnLoading = false;
+  }
+};
+
 const search = throttle(async () => {
   operationForm.value.currentPage = 1;
   await fetchData();
@@ -353,6 +405,29 @@ onMounted(async () => {
         <a-select v-model:value="formData.permission">
           <a-select-option v-for="(item, key, i) in PERMISSION_MAP" :key="i" :value="Number(key)">
             {{ item }}
+          </a-select-option>
+        </a-select>
+      </a-form-item>
+
+      <a-form-item name="permissionPoints" :label="t('TXT_CODE_permission_points')">
+        <a-typography-paragraph>
+          <a-typography-text type="secondary">
+            {{ t("TXT_CODE_permission_points_desc") }}
+          </a-typography-text>
+        </a-typography-paragraph>
+        <a-select
+          v-model:value="(formData as any).permissionPoints"
+          mode="multiple"
+          allow-clear
+          :placeholder="t('TXT_CODE_permission_points')"
+        >
+          <a-select-option value="*">{{ t("TXT_CODE_permission_super_admin") }}</a-select-option>
+          <a-select-option
+            v-for="(label, point) in PERMISSION_POINTS_MAP"
+            :key="point"
+            :value="point"
+          >
+            {{ point }} — {{ label }}
           </a-select-option>
         </a-select>
       </a-form-item>
@@ -392,6 +467,32 @@ onMounted(async () => {
             </a>
           </a-typography-text>
         </a-typography-paragraph>
+      </a-form-item>
+    </a-form>
+  </a-modal>
+
+  <a-modal
+    v-model:open="nodeDialog.status"
+    centered
+    :destroy-on-close="true"
+    :title="`${t('TXT_CODE_node_grants')} — ${nodeDialog.targetName}`"
+    :confirm-loading="nodeDialog.confirmBtnLoading"
+    @ok="saveNodeAssignment"
+  >
+    <a-form layout="vertical">
+      <a-form-item :label="t('TXT_CODE_node_grants')">
+        <a-typography-paragraph>
+          <a-typography-text type="secondary">
+            {{ t("TXT_CODE_node_grants_desc") }}
+          </a-typography-text>
+        </a-typography-paragraph>
+        <a-select
+          v-model:value="nodeSelection"
+          mode="multiple"
+          allow-clear
+          :options="nodeOptions"
+          :placeholder="t('TXT_CODE_node_grants')"
+        />
       </a-form-item>
     </a-form>
   </a-modal>
@@ -501,6 +602,9 @@ onMounted(async () => {
                           </a-menu-item>
                           <a-menu-item key="2" @click="handleToUserResources(record)">
                             {{ t("TXT_CODE_4d934e3a") }}
+                          </a-menu-item>
+                          <a-menu-item key="nodes" @click="openNodeDialog(record)">
+                            {{ t("TXT_CODE_node_grants") }}
                           </a-menu-item>
                           <a-menu-item
                             v-if="appState.settings.ssoEnabled && record.ssoBound"

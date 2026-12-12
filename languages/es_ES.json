@@ -3296,5 +3296,14 @@
   "TXT_CODE_node_grant_unknown": "The assignment contains an unregistered node id",
   "TXT_CODE_permission_points_invalid": "Invalid permission point data format",
   "TXT_CODE_sso_bootstrap_needs_config": "Save the SSO Client ID and Client Secret before starting super-administrator bootstrap",
-  "TXT_CODE_sso_only_bind_refused": "SSO-only login is enabled; password-based binding is refused"
+  "TXT_CODE_sso_only_bind_refused": "SSO-only login is enabled; password-based binding is refused",
+  "TXT_CODE_permission_super_admin": "Super Administrator",
+  "TXT_CODE_point_user_manage": "Manage users",
+  "TXT_CODE_point_instance_create": "Create instances",
+  "TXT_CODE_point_instance_operate": "Operate instances",
+  "TXT_CODE_point_node_view": "View nodes",
+  "TXT_CODE_point_node_manage": "Manage node grants",
+  "TXT_CODE_point_settings_write": "Change panel settings",
+  "TXT_CODE_point_market_manage": "Manage market",
+  "TXT_CODE_point_telemetry_manage": "Manage telemetry & updates"
 }
