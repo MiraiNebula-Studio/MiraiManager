@@ -15,6 +15,23 @@ export const panelInstall = useDefineApi<
   method: "POST"
 });
 
+// Install-time MiraiAccount bootstrap: saves the OAuth2 client credentials
+// (issuer pinned to account.mirainebula.top), enables SSO, then the browser
+// follows the redirect into the IdP authorize flow. Only usable while the
+// panel has zero users.
+export const ssoBootstrapInstall = useDefineApi<
+  {
+    data: {
+      clientId: string;
+      clientSecret: string;
+    };
+  },
+  any
+>({
+  url: "/api/auth/sso/bootstrap-install",
+  method: "POST"
+});
+
 export const updateSettings = useDefineApi<
   {
     data: {

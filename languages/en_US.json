@@ -3313,5 +3313,11 @@
   "TXT_CODE_point_node_manage": "Manage node grants",
   "TXT_CODE_point_settings_write": "Change panel settings",
   "TXT_CODE_point_market_manage": "Manage market",
-  "TXT_CODE_point_telemetry_manage": "Manage telemetry & updates"
+  "TXT_CODE_point_telemetry_manage": "Manage telemetry & updates",
+  "TXT_CODE_install_via_mirai_account": "MiraiAccount authorization",
+  "TXT_CODE_install_local_admin": "Local administrator",
+  "TXT_CODE_sso_client_id": "Client ID",
+  "TXT_CODE_sso_client_secret": "Client Secret",
+  "TXT_CODE_install_mirai_desc": "Enter the Client ID and Client Secret of the app registered on MiraiAccount. After saving you are redirected to authorize; a successful authorization creates the super administrator and logs you in.",
+  "TXT_CODE_install_mirai_authorize": "Authorize at MiraiAccount"
 }

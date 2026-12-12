@@ -3313,5 +3313,11 @@
   "TXT_CODE_point_node_manage": "管理节点授权",
   "TXT_CODE_point_settings_write": "修改面板设置",
   "TXT_CODE_point_market_manage": "管理应用市场",
-  "TXT_CODE_point_telemetry_manage": "管理上报与更新"
+  "TXT_CODE_point_telemetry_manage": "管理上报与更新",
+  "TXT_CODE_install_via_mirai_account": "MiraiAccount 授权",
+  "TXT_CODE_install_local_admin": "本地管理员",
+  "TXT_CODE_sso_client_id": "Client ID",
+  "TXT_CODE_sso_client_secret": "Client Secret",
+  "TXT_CODE_install_mirai_desc": "输入在 MiraiAccount 注册的应用 Client ID 与 Client Secret，保存后跳转授权页，授权成功即创建超级管理员并登录。",
+  "TXT_CODE_install_mirai_authorize": "跳转 MiraiAccount 授权"
 }

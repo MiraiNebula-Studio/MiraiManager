@@ -9,7 +9,7 @@ import {
   t,
   toStandardLang
 } from "@/lang/i18n";
-import { panelInstall } from "@/services/apis";
+import { panelInstall, ssoBootstrapInstall } from "@/services/apis";
 import { useAppStateStore } from "@/stores/useAppStateStore";
 import { reportErrorMsg } from "@/tools/validator";
 import { ArrowRightOutlined } from "@ant-design/icons-vue";
@@ -39,6 +39,17 @@ const formData = reactive({
   language: getInitLanguage()
 });
 
+// MiraiAccount bootstrap (creates the super administrator via IdP login):
+// save Client ID/Secret -> panel enables SSO -> browser follows the redirect
+// into the authorize flow -> callback provisions the * holder.
+const adminMode = ref<"mirai" | "local">("mirai");
+const miraiForm = reactive({
+  clientId: "",
+  clientSecret: ""
+});
+const miraiFormRef = ref<FormInstance>();
+const miraiLoading = ref(false);
+
 const { execute: createAdminUser } = panelInstall();
 const installLoading = ref(false);
 const createUser = async () => {
@@ -59,6 +70,32 @@ const createUser = async () => {
     });
   } finally {
     installLoading.value = false;
+  }
+};
+
+const { execute: bootstrapViaMirai } = ssoBootstrapInstall();
+const createSuperViaMirai = async () => {
+  try {
+    miraiLoading.value = true;
+    await miraiFormRef.value?.validate();
+    // The API redirects the whole page to MiraiAccount; on callback the
+    // super-administrator account is provisioned and the user is logged in.
+    await bootstrapViaMirai({
+      data: {
+        clientId: miraiForm.clientId.trim(),
+        clientSecret: miraiForm.clientSecret.trim()
+      }
+    });
+    window.location.href = "/api/auth/sso/authorize";
+  } catch (err: any) {
+    err.errorFields?.forEach((field: any) => {
+      field?.errors?.forEach((error: any) => {
+        reportErrorMsg(error);
+      });
+    });
+    reportErrorMsg(err?.message ?? err);
+  } finally {
+    miraiLoading.value = false;
   }
 };
 
@@ -182,41 +219,84 @@ const toOverview = () => {
             </a-typography-text>
           </a-typography-paragraph>
         </a-typography>
-        <a-form ref="formRef" :model="formData" :label-col="{ span: 4 }" autocomplete="off">
-          <a-form-item
-            name="username"
-            :rules="[{ required: true, message: t('TXT_CODE_2695488c') }]"
-          >
-            <a-input
-              v-model:value="formData.username"
-              autocomplete="off"
-              :placeholder="t('TXT_CODE_eb9fcdad')"
-            />
-          </a-form-item>
 
-          <a-form-item
-            name="password"
-            :rules="[
-              {
-                required: true,
-                pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{9,36}$/,
-                message: t('TXT_CODE_ad533c70')
-              }
-            ]"
-          >
-            <a-input-password
-              v-model:value="formData.password"
+        <a-tabs v-model:activeKey="adminMode" centered>
+          <a-tab-pane key="mirai" :tab="t('TXT_CODE_install_via_mirai_account')">
+            <a-form
+              ref="miraiFormRef"
+              :model="miraiForm"
+              :label-col="{ span: 6 }"
               autocomplete="off"
-              :placeholder="t('TXT_CODE_551b0348')"
-            />
-          </a-form-item>
+            >
+              <a-form-item :label="t('TXT_CODE_sso_client_id')">
+                <a-input
+                  v-model:value="miraiForm.clientId"
+                  autocomplete="off"
+                  :placeholder="t('TXT_CODE_sso_client_id')"
+                />
+              </a-form-item>
+              <a-form-item :label="t('TXT_CODE_sso_client_secret')">
+                <a-input-password
+                  v-model:value="miraiForm.clientSecret"
+                  autocomplete="new-password"
+                  :placeholder="t('TXT_CODE_sso_client_secret')"
+                />
+              </a-form-item>
+              <a-typography-paragraph type="secondary">
+                {{ t("TXT_CODE_install_mirai_desc") }}
+              </a-typography-paragraph>
+              <a-form-item :wrapper-col="{ span: 16 }">
+                <a-button
+                  :loading="miraiLoading"
+                  type="primary"
+                  style="min-width: 160px"
+                  @click="createSuperViaMirai"
+                >
+                  {{ t("TXT_CODE_install_mirai_authorize") }}
+                  <ArrowRightOutlined />
+                </a-button>
+              </a-form-item>
+            </a-form>
+          </a-tab-pane>
 
-          <a-form-item :wrapper-col="{ span: 16 }">
-            <a-button :loading="installLoading" type="primary" @click="createUser">
-              {{ t("TXT_CODE_11d5caea") }}
-            </a-button>
-          </a-form-item>
-        </a-form>
+          <a-tab-pane key="local" :tab="t('TXT_CODE_install_local_admin')">
+            <a-form ref="formRef" :model="formData" :label-col="{ span: 4 }" autocomplete="off">
+              <a-form-item
+                name="username"
+                :rules="[{ required: true, message: t('TXT_CODE_2695488c') }]"
+              >
+                <a-input
+                  v-model:value="formData.username"
+                  autocomplete="off"
+                  :placeholder="t('TXT_CODE_eb9fcdad')"
+                />
+              </a-form-item>
+
+              <a-form-item
+                name="password"
+                :rules="[
+                  {
+                    required: true,
+                    pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{9,36}$/,
+                    message: t('TXT_CODE_ad533c70')
+                  }
+                ]"
+              >
+                <a-input-password
+                  v-model:value="formData.password"
+                  autocomplete="new-password"
+                  :placeholder="t('TXT_CODE_551b0348')"
+                />
+              </a-form-item>
+
+              <a-form-item :wrapper-col="{ span: 16 }">
+                <a-button :loading="installLoading" type="primary" @click="createUser">
+                  {{ t("TXT_CODE_11d5caea") }}
+                </a-button>
+              </a-form-item>
+            </a-form>
+          </a-tab-pane>
+        </a-tabs>
       </template>
     </CardPanel>
   </div>
