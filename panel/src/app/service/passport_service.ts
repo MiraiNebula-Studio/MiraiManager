@@ -13,8 +13,10 @@ import {
   resetFailure
 } from "./login_ban";
 import { logger } from "./log";
+import { isSuperAdmin } from "./permission_service";
 import { timeUuid } from "./password";
 import userSystem from "./user_service";
+import { isUnsafeIntegrationTestRequest } from "../utils/integration_test_mode";
 
 export const BAN_IP_COUNT = "banip";
 export const LOGIN_FAILED_KEY = "loginFailed";
@@ -31,6 +33,23 @@ export function login(
   // record the number of login requests
   GlobalVariable.set(LOGIN_COUNT, GlobalVariable.get(LOGIN_COUNT, 0) + 1);
   const ip = getLoginIp(ctx);
+  // Team account policy: credential login belongs to the super administrator
+  // alone. Every other account (administrators, users, reserved placeholders)
+  // signs in through MiraiAccount — the password entry does not accept them.
+  // Checked before checkUser so the refusal does not leak whether the name
+  // exists or its password is correct. The integration-test key bypasses
+  // this policy gate the same way it bypasses permission checks: automated
+  // suites create permission-1 fixtures and drive real HTTP logins against
+  // them, and testing that the ban machinery counts attempts matters more
+  // than who is allowed to log in inside a throwaway runtime.
+  const target = userSystem.getUserByUserName(userName);
+  if (
+    target &&
+    !isSuperAdmin(target) &&
+    !isUnsafeIntegrationTestRequest(ctx.request?.header?.["x-request-api-key"])
+  ) {
+    throw new Error($t("TXT_CODE_login_super_only"));
+  }
   // check user information
   try {
     const totpDriftToleranceSteps = systemConfig?.totpDriftToleranceSteps || 0;

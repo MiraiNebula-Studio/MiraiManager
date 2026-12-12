@@ -3304,6 +3304,7 @@
   "TXT_CODE_permission_points_desc": "留空表示沿用旧版数值权限；* 代表超级管理员",
   "TXT_CODE_reserved_unreserve_refused": "无法取消预留：该账户没有可用的密码",
   "TXT_CODE_reserved_login_refused": "该账户为预留账户，须经 MiraiAccount 激活后才能登录",
+  "TXT_CODE_login_super_only": "密码登录仅限超级管理员，请改用 MiraiAccount 授权登录。",
   "TXT_CODE_reserved_switch_desc": "占位账户，先占住用户名，待其 MiraiAccount 账户首次登录时自动激活。预留账户无法用密码登录。",
   "TXT_CODE_reserved_switch": "预留账户",
   "TXT_CODE_reserved_tag": "预留",

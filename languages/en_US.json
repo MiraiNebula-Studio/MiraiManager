@@ -3304,6 +3304,7 @@
   "TXT_CODE_permission_points_desc": "Empty keeps the legacy numeric permission; * denotes super administrator",
   "TXT_CODE_reserved_unreserve_refused": "Cannot clear the reserved flag: this account has no usable password",
   "TXT_CODE_reserved_login_refused": "This account is reserved and cannot log in until activated via MiraiAccount",
+  "TXT_CODE_login_super_only": "Password sign-in accepts only the super administrator; sign in through MiraiAccount instead.",
   "TXT_CODE_reserved_switch_desc": "Placeholder that holds the username until its MiraiAccount owner first logs in (then auto-activated). Reserved accounts cannot log in with a password.",
   "TXT_CODE_reserved_switch": "Reserved account",
   "TXT_CODE_reserved_tag": "Reserved",

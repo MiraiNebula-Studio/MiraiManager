@@ -126,10 +126,14 @@ router.all(
       if (!userSystem.validatePassword(passWord))
         throw new Error($t("TXT_CODE_router.user.passwordCheck"));
       logger.info($t("TXT_CODE_router.login.init", { userName }));
+      // The local first-run install creates the credential super
+      // administrator (level 100): the only account allowed to sign in with
+      // a password under the team account policy. The MiraiAccount
+      // bootstrap tab creates the "*" holder instead.
       await userSystem.create({
         userName,
         passWord,
-        permission: 10
+        permission: 100
       });
       operationLogger.log("user_create", {
         operator_ip: ctx.ip,
