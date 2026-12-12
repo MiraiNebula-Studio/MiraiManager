@@ -78,6 +78,44 @@ describe("StorageSubsystem.store atomicity", () => {
   });
 });
 
+describe("StorageSubsystem.file permissions", () => {
+  // POSIX permission bits are meaningless on win32; skip mode assertions there.
+  (process.platform === "win32" ? it.skip : it)(
+    "store() persists data files with owner-only mode 0o600",
+    () => {
+      StorageSubsystem.store("perm_category", "perm-uuid", { name: "secret" });
+      const filePath = path.join(tmpDir, "data", "perm_category", "perm-uuid.json");
+      const mode = fs.statSync(filePath).mode & 0o777;
+      expect(mode).toBe(0o600);
+    }
+  );
+
+  (process.platform === "win32" ? it.skip : it)(
+    "store() tightens a legacy 0o644 file back to 0o600 on rewrite",
+    () => {
+      const dirPath = path.join(tmpDir, "data", "perm_category");
+      fs.mkdirsSync(dirPath);
+      const filePath = path.join(dirPath, "legacy-uuid.json");
+      fs.writeFileSync(filePath, "{}", { mode: 0o644 });
+      fs.chmodSync(filePath, 0o644);
+      StorageSubsystem.store("perm_category", "legacy-uuid", { name: "upgraded" });
+      const mode = fs.statSync(filePath).mode & 0o777;
+      expect(mode).toBe(0o600);
+    }
+  );
+
+  (process.platform === "win32" ? it.skip : it)(
+    "writeFile() persists plain files with owner-only mode 0o600",
+    () => {
+      fs.mkdirsSync(path.join(tmpDir, "data"));
+      StorageSubsystem.writeFile("secret.txt", "hello");
+      const filePath = path.join(tmpDir, "data", "secret.txt");
+      const mode = fs.statSync(filePath).mode & 0o777;
+      expect(mode).toBe(0o600);
+    }
+  );
+});
+
 describe("StorageSubsystem.list", () => {
   it("only returns identifiers for JSON files", () => {
     const dirPath = path.join(tmpDir, "data", "dummy_category");

@@ -17,8 +17,11 @@ export default class StorageSubsystem {
   public writeFile(name: string, data: string) {
     const targetPath = path.normalize(path.join(StorageSubsystem.DATA_PATH, name));
     const tmpPath = `${targetPath}.tmp`;
-    fs.writeFileSync(tmpPath, data, { encoding: "utf-8" });
+    // Restrict persisted data files to owner-only access (0o600), also
+    // tightening files written by older versions with the default mode.
+    fs.writeFileSync(tmpPath, data, { encoding: "utf-8", mode: 0o600 });
     fs.renameSync(tmpPath, targetPath);
+    fs.chmodSync(targetPath, 0o600);
   }
 
   public readFile(name: string) {
@@ -52,8 +55,11 @@ export default class StorageSubsystem {
     const filePath = path.join(dirPath, `${uuid}.json`);
     const tmpPath = `${filePath}.tmp`;
     const data = JSON.stringify(object, null, 4);
-    fs.writeFileSync(tmpPath, data, { encoding: "utf-8" });
+    // Restrict persisted data files to owner-only access (0o600), also
+    // tightening files written by older versions with the default mode.
+    fs.writeFileSync(tmpPath, data, { encoding: "utf-8", mode: 0o600 });
     fs.renameSync(tmpPath, filePath);
+    fs.chmodSync(filePath, 0o600);
   }
 
   // deep copy of the primitive type with the copy target as the prototype

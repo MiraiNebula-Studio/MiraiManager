@@ -25,7 +25,13 @@ export class DataStructure {
     if (!fs.existsSync(this.__filename__)) {
       fs.mkdirsSync(path.dirname(this.__filename__));
     }
-    fs.writeFileSync(this.__filename__, JSON.stringify(this, null, 4), { encoding: "utf-8" });
+    // Restrict persisted model files to owner-only access (0o600), also
+    // tightening files written by older versions with the default mode.
+    fs.writeFileSync(this.__filename__, JSON.stringify(this, null, 4), {
+      encoding: "utf-8",
+      mode: 0o600
+    });
+    fs.chmodSync(this.__filename__, 0o600);
   }
 
   del() {
