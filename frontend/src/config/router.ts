@@ -89,14 +89,22 @@ const originRouterConfig: RouterConfig[] = [
     meta: {
       mainMenu: true,
       redirect: (user) => {
-        if (user?.permission === ROLE.ADMIN) {
-          return "/instances";
-        }
+        // Home is the data-monitoring page for everyone with panel access.
         if (user?.permission && user.permission >= ROLE.USER) {
-          return "/customer";
+          return "/overview";
         }
         return "/login";
       },
+      permission: ROLE.USER
+    }
+  },
+  {
+    path: "/overview",
+    name: t("TXT_CODE_84fbe277"),
+    component: LayoutContainer,
+    meta: {
+      mainMenu: true,
+      icon: AreaChartOutlined,
       permission: ROLE.USER
     }
   },
@@ -183,16 +191,6 @@ const originRouterConfig: RouterConfig[] = [
         }
       }
     ]
-  },
-  {
-    path: "/overview",
-    name: t("TXT_CODE_84fbe277"),
-    component: LayoutContainer,
-    meta: {
-      mainMenu: true,
-      icon: AreaChartOutlined,
-      permission: ROLE.ADMIN
-    }
   },
   {
     path: "/users",
