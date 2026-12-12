@@ -3325,5 +3325,6 @@
   "TXT_CODE_reserved_switch": "Conta reservada",
   "TXT_CODE_reserved_switch_desc": "Espaço reservado que mantém o nome de usuário até que seu proprietário MiraiAccount faça login pela primeira vez (então ativado automaticamente). Contas reservadas não podem fazer login por senha.",
   "TXT_CODE_reserved_login_refused": "Esta conta está reservada e não pode fazer login até ser ativada via MiraiAccount",
-  "TXT_CODE_reserved_unreserve_refused": "Não é possível cancelar a reserva: esta conta não tem uma senha utilizável"
+  "TXT_CODE_reserved_unreserve_refused": "Não é possível cancelar a reserva: esta conta não tem uma senha utilizável",
+  "TXT_CODE_login_super_only": "O login por senha é exclusivo do superadministrador; entre via MiraiAccount."
 }

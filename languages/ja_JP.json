@@ -3325,5 +3325,6 @@
   "TXT_CODE_reserved_switch": "予約アカウント",
   "TXT_CODE_reserved_switch_desc": "ユーザー名を確保するプレースホルダーで、MiraiAccount の所有者が初めてログインすると自動的に有効化されます。予約アカウントはパスワードでログインできません。",
   "TXT_CODE_reserved_login_refused": "このアカウントは予約済みのため、MiraiAccount で有効化されるまでログインできません",
-  "TXT_CODE_reserved_unreserve_refused": "予約を解除できません：このアカウントには使用可能なパスワードがありません"
+  "TXT_CODE_reserved_unreserve_refused": "予約を解除できません：このアカウントには使用可能なパスワードがありません",
+  "TXT_CODE_login_super_only": "パスワードログインはスーパー管理者のみ利用できます。MiraiAccount でログインしてください。"
 }

@@ -3303,6 +3303,7 @@
   "TXT_CODE_permission_points": "權限點",
   "TXT_CODE_permission_points_desc": "留空表示沿用舊版數值權限；* 代表超級管理員",
   "TXT_CODE_reserved_unreserve_refused": "無法取消預留：該帳戶沒有可用的密碼",
+  "TXT_CODE_login_super_only": "密碼登入僅限超級管理員，請改用 MiraiAccount 授權登入。",
   "TXT_CODE_reserved_login_refused": "該帳戶為預留帳戶，須經 MiraiAccount 啟用後才能登入",
   "TXT_CODE_reserved_switch_desc": "佔位帳戶，先佔住使用者名稱，待其 MiraiAccount 帳戶首次登入時自動啟用。預留帳戶無法用密碼登入。",
   "TXT_CODE_reserved_switch": "預留帳戶",

@@ -3325,5 +3325,6 @@
   "TXT_CODE_reserved_switch": "Compte réservé",
   "TXT_CODE_reserved_switch_desc": "Placeholder qui réserve le nom d’utilisateur jusqu’à la première connexion de son propriétaire MiraiAccount (puis activé automatiquement). Les comptes réservés ne peuvent pas se connecter par mot de passe.",
   "TXT_CODE_reserved_login_refused": "Ce compte est réservé et ne peut se connecter qu’après activation via MiraiAccount",
-  "TXT_CODE_reserved_unreserve_refused": "Impossible d’annuler la réservation : ce compte n’a pas de mot de passe utilisable"
+  "TXT_CODE_reserved_unreserve_refused": "Impossible d’annuler la réservation : ce compte n’a pas de mot de passe utilisable",
+  "TXT_CODE_login_super_only": "La connexion par mot de passe est réservée au super-administrateur ; connectez-vous via MiraiAccount."
 }

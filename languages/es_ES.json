@@ -3325,5 +3325,6 @@
   "TXT_CODE_reserved_switch": "Cuenta reservada",
   "TXT_CODE_reserved_switch_desc": "Marcador que retiene el nombre de usuario hasta que su propietario de MiraiAccount inicie sesión por primera vez (entonces se activa automáticamente). Las cuentas reservadas no pueden iniciar sesión con contraseña.",
   "TXT_CODE_reserved_login_refused": "Esta cuenta está reservada y no puede iniciar sesión hasta activarse mediante MiraiAccount",
-  "TXT_CODE_reserved_unreserve_refused": "No se puede quitar la reserva: esta cuenta no tiene una contraseña utilizable"
+  "TXT_CODE_reserved_unreserve_refused": "No se puede quitar la reserva: esta cuenta no tiene una contraseña utilizable",
+  "TXT_CODE_login_super_only": "El inicio de sesión con contraseña está reservado al superadministrador; inicie sesión mediante MiraiAccount."
 }

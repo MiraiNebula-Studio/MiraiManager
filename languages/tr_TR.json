@@ -3325,5 +3325,6 @@
   "TXT_CODE_reserved_switch": "Rezerve hesap",
   "TXT_CODE_reserved_switch_desc": "MiraiAccount sahibi ilk kez giriş yapana kadar kullanıcı adını tutan yer tutucu (sonra otomatik etkinleşir). Rezerve hesaplar şifreyle giriş yapamaz.",
   "TXT_CODE_reserved_login_refused": "Bu hesap rezerve edilmiştir ve MiraiAccount ile etkinleştirilene kadar giriş yapamaz",
-  "TXT_CODE_reserved_unreserve_refused": "Rezervasyon kaldırılamaz: bu hesabın kullanılabilir bir şifresi yok"
+  "TXT_CODE_reserved_unreserve_refused": "Rezervasyon kaldırılamaz: bu hesabın kullanılabilir bir şifresi yok",
+  "TXT_CODE_login_super_only": "Şifreyle giriş yalnızca süper yöneticiye açıktır; lütfen MiraiAccount ile giriş yapın."
 }

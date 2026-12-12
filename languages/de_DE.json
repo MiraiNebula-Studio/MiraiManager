@@ -3325,5 +3325,6 @@
   "TXT_CODE_reserved_switch": "Reserviertes Konto",
   "TXT_CODE_reserved_switch_desc": "Platzhalter, der den Benutzernamen hält, bis sich der MiraiAccount-Besitzer erstmals anmeldet (dann automatisch aktiviert). Reservierte Konten können sich nicht per Passwort anmelden.",
   "TXT_CODE_reserved_login_refused": "Dieses Konto ist reserviert und kann erst nach Aktivierung über MiraiAccount angemeldet werden",
-  "TXT_CODE_reserved_unreserve_refused": "Reservierung kann nicht aufgehoben werden: Dieses Konto hat kein brauchbares Passwort"
+  "TXT_CODE_reserved_unreserve_refused": "Reservierung kann nicht aufgehoben werden: Dieses Konto hat kein brauchbares Passwort",
+  "TXT_CODE_login_super_only": "Die Passwort-Anmeldung ist nur dem Super-Administrator erlaubt; bitte über MiraiAccount anmelden."
 }
