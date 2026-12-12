@@ -12,6 +12,7 @@ import {
   type IUpgradeInfo
 } from "@/services/apis";
 import { useAppConfigStore } from "@/stores/useAppConfigStore";
+import { useAppStateStore } from "@/stores/useAppStateStore";
 import { useLayoutConfigStore } from "@/stores/useLayoutConfig";
 import { useLayoutContainerStore } from "@/stores/useLayoutContainerStore";
 import { arrayFilter } from "@/tools/array";
@@ -76,6 +77,10 @@ See the License for the specific language governing permissions and
 limitations under the License.`;
 
 const formData = ref<MySettings>();
+
+const appState = useAppStateStore().state;
+/** Template market off = hide the preset-pack editor block entirely */
+const marketEnabled = computed(() => !!appState.settings?.featureToggle?.market);
 
 const ssoSnapshot = ref({
   ssoType: "",
@@ -541,7 +546,7 @@ onUnmounted(() => {
                     />
                   </a-form-item>
 
-                  <a-form-item>
+                  <a-form-item v-if="marketEnabled">
                     <a-typography-title :level="5">{{ t("TXT_CODE_6265ae47") }}</a-typography-title>
                     <a-typography-paragraph type="secondary">
                       {{ t("TXT_CODE_24c4768a") }}

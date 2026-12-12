@@ -32,7 +32,14 @@ vi.mock("@/services/apis", () => ({
   settingInfo: () => ({ execute: mocks.settingExecute, isReady: true, isLoading: false }),
   setSettingInfo: () => ({ execute: mocks.submitExecute, isLoading: false }),
   getPanelUpgradeInfo: () => ({ execute: mocks.upgradeInfoExecute }),
-  upgradePanel: () => ({ execute: mocks.upgradePanelExecute })
+  upgradePanel: () => ({ execute: mocks.upgradePanelExecute }),
+  userInfoApi: () => ({ execute: async () => ({ value: null }) })
+}));
+
+vi.mock("@/stores/useAppStateStore", () => ({
+  useAppStateStore: () => ({
+    state: { settings: { featureToggle: { market: true, steam: false } } }
+  })
 }));
 
 vi.mock("@/stores/useLayoutConfig", () => ({
