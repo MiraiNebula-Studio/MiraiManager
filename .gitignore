@@ -133,3 +133,6 @@ src/public/1.png
 */.idea/*
 
 .turbo
+
+# Claude Code local settings (PR #2444 hygiene)
+.claude/settings.local.json
