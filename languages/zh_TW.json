@@ -3287,5 +3287,22 @@
   "TXT_CODE_market.noFilesRequired": "無需任何檔案",
   "TXT_CODE_instance.uploadFilesLater": "您可以後續透過檔案管理上傳執行程式所需的檔案。",
   "TXT_CODE_user_delete_self_forbidden": "無法刪除當前登入的管理員帳號",
-  "TXT_CODE_user_last_admin_forbidden": "無法刪除最後一個管理員帳號"
+  "TXT_CODE_user_last_admin_forbidden": "無法刪除最後一個管理員帳號",
+  "TXT_CODE_sso_not_allowlisted": "該賬號未被授權訪問本面板，請聯絡管理員新增白名單",
+  "TXT_CODE_super_admin_protected": "超級管理員受保護，需要超級管理員權限才能執行此操作",
+  "TXT_CODE_last_super_admin": "無法移除最後一名超級管理員",
+  "TXT_CODE_point_grant_denied": "無法授予自己不持有的權限點",
+  "TXT_CODE_node_grant_outside": "無法授予自己未被授權的節點",
+  "TXT_CODE_node_grant_unknown": "存在未註冊的節點 ID",
+  "TXT_CODE_permission_points_invalid": "權限點資料格式不合法",
+  "TXT_CODE_sso_bootstrap_needs_config": "請先保存 SSO Client ID 與 Client Secret 再發起超管授權",
+  "TXT_CODE_sso_only_bind_refused": "面板已啟用僅 SSO 登入，禁止使用密碼綁定賬戶",
+  "TXT_CODE_permission_points": "權限點",
+  "TXT_CODE_permission_points_desc": "留空表示沿用舊版數值權限；* 代表超級管理員",
+  "TXT_CODE_node_grants": "節點授權",
+  "TXT_CODE_node_grants_desc": "授予整個節點後，該用戶可見並操作該節點全部實例",
+  "TXT_CODE_sso_allowlist": "SSO 註冊白名單",
+  "TXT_CODE_sso_allowlist_desc": "預登記允許通過 MiraiAccount 首次登入自動建號的用戶名及權限預設",
+  "TXT_CODE_sso_bootstrap": "超級管理員引導授權",
+  "TXT_CODE_sso_bootstrap_desc": "保存 Client ID 與 Client Secret 後跳轉 MiraiAccount 完成授權，回調即建立超管"
 }

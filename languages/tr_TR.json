@@ -3287,5 +3287,14 @@
   "TXT_CODE_market.noFilesRequired": "Dosya gerekmez",
   "TXT_CODE_instance.uploadFilesLater": "Programı çalıştırmak için gereken dosyaları daha sonra Dosya Yönetimi aracılığıyla yükleyebilirsiniz.",
   "TXT_CODE_user_delete_self_forbidden": "Cannot delete the currently signed-in administrator account",
-  "TXT_CODE_user_last_admin_forbidden": "Cannot delete the last administrator account"
+  "TXT_CODE_user_last_admin_forbidden": "Cannot delete the last administrator account",
+  "TXT_CODE_sso_not_allowlisted": "This account is not allowlisted for this panel; ask an administrator to add it",
+  "TXT_CODE_super_admin_protected": "The super administrator is protected; super administrator privileges are required",
+  "TXT_CODE_last_super_admin": "Cannot remove the last super administrator",
+  "TXT_CODE_point_grant_denied": "Cannot grant permission points you do not hold",
+  "TXT_CODE_node_grant_outside": "Cannot grant nodes you have not been granted yourself",
+  "TXT_CODE_node_grant_unknown": "The assignment contains an unregistered node id",
+  "TXT_CODE_permission_points_invalid": "Invalid permission point data format",
+  "TXT_CODE_sso_bootstrap_needs_config": "Save the SSO Client ID and Client Secret before starting super-administrator bootstrap",
+  "TXT_CODE_sso_only_bind_refused": "SSO-only login is enabled; password-based binding is refused"
 }
