@@ -78,8 +78,9 @@ const createSuperViaMirai = async () => {
   try {
     miraiLoading.value = true;
     await miraiFormRef.value?.validate();
-    // The API redirects the whole page to MiraiAccount; on callback the
-    // super-administrator account is provisioned and the user is logged in.
+    // The API only SAVES the credentials and enables SSO (its 302 would be
+    // followed by XHR, breaking CORS) — after it succeeds we navigate the
+    // browser ourselves, the same way LoginCard initiates SSO login.
     await bootstrapViaMirai({
       data: {
         clientId: miraiForm.clientId.trim(),

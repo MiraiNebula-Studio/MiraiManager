@@ -90,10 +90,12 @@ router.post(
 
     logger.info("[SSO] Install-time bootstrap credentials saved; enabling SSO.");
 
-    // Mark the session and redirect straight into the authorize flow.
+    // Mark the session so the next /authorize provisions the super admin.
+    // We return JSON (not a 302): an XHR follow of a cross-origin authorize
+    // redirect would trip CORS in dev. The frontend navigates itself.
     ctx.session!["ssoBootstrapSuper"] = Date.now();
     ctx.session!.save();
-    ctx.redirect("/api/auth/sso/authorize");
+    ctx.body = true;
   }
 );
 
