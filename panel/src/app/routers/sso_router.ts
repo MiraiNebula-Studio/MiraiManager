@@ -291,10 +291,30 @@ router.get(
         if (userSystem.existUserName(userName)) {
           // Account exists: bind the subject to it and promote to super admin
           // only in the fresh-install case; with an existing super admin the
-          // /bootstrap entry gate already required one.
+          // /bootstrap entry gate already required one. A reserved placeholder
+          // matching the name is activated instead of blindly binding — this
+          // is the intended "my admin account was pre-created" path.
           const target = userSystem.getUserByUserName(userName);
           if (!target) {
             redirectToFrontend(ctx, "#/login?sso_error=bootstrap_refused");
+            return;
+          }
+          if ((target as any).reserved && !(target as any).ssoBound) {
+            if (!hasAnySuperAdmin()) {
+              await userSystem.edit(target.uuid, {
+                permission: ROLE.SUPER_ADMIN,
+                permissionPoints: [PERMISSION_SUPER]
+              });
+            }
+            await userSystem.activateReserved(target.uuid, sub);
+            loginSuccess(ctx, target.userName);
+            operationLogger.info("user_login", {
+              operator_ip: ctx.ip,
+              operator_name: target.userName,
+              login_result: true,
+              login_method: "sso_reserved_activation"
+            });
+            redirectToFrontend(ctx, "#/sso/callback");
             return;
           }
           if (!hasAnySuperAdmin()) {
@@ -351,10 +371,45 @@ router.get(
         return;
       }
 
-      // Not bound yet — try the registration allowlist before the manual
-      // bind flow (design D4). A matching preferred_username auto-provisions
-      // the account with the entry's preset; no match keeps the bind flow.
+      // Not bound yet — reserved-placeholder activation runs before the
+      // allowlist gate so it works with or without entries: a name held by
+      // an unbound reserved account activates that account instead of
+      // creating a second one. An allowlist entry (if any) supplies the
+      // permission preset via edit(); without one the reserved-time
+      // permission stands.
       const allowlist = systemConfig?.ssoAllowlist ?? [];
+      const preClaims = ssoClaims ?? {};
+      const preName = String(preClaims.preferred_username || preClaims.name || "").trim();
+      const preReserved =
+        preName &&
+        userSystem.validateUserName(preName) &&
+        userSystem.existUserName(preName)
+          ? userSystem.getUserByUserName(preName)
+          : undefined;
+      if (preReserved && (preReserved as any).reserved && !(preReserved as any).ssoBound) {
+        const preEntry = allowlist.find((e) => e.userName === preReserved.userName);
+        if (preEntry) {
+          await userSystem.edit(preReserved.uuid, {
+            permission: preEntry.permission,
+            permissionPoints: preEntry.permissionPoints,
+            instances: preEntry.instances,
+            allowedNodes: preEntry.nodes
+          } as any);
+        }
+        await userSystem.activateReserved(preReserved.uuid, sub);
+        logger.info(
+          `[SSO] Reserved account activated ${preReserved.userName} (${preReserved.uuid})`
+        );
+        operationLogger.info("user_login", {
+          operator_ip: ctx.ip,
+          operator_name: preReserved.userName,
+          login_result: true,
+          login_method: "sso_reserved_activation"
+        });
+        loginSuccess(ctx, preReserved.userName);
+        redirectToFrontend(ctx, "#/sso/callback");
+        return;
+      }
       if (allowlist.length > 0) {
         const claims = ssoClaims ?? {};
         const candidateName = String(claims.preferred_username || claims.name || "").trim();
@@ -362,6 +417,9 @@ router.get(
           candidateName && userSystem.validateUserName(candidateName)
             ? allowlist.find((e) => e.userName === candidateName)
             : undefined;
+        // Reserved placeholders never reach this branch: the pre-allowlist
+        // activation above handles any unbound reserved name (with or
+        // without an entry). What remains is plain provisioning.
         if (entry && !userSystem.existUserName(entry.userName)) {
           const created = await userSystem.create({
             userName: entry.userName,

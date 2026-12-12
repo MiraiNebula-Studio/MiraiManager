@@ -33,6 +33,18 @@ router.put("/", permission({ level: ROLE.ADMIN }), async (ctx: Koa.Parameterized
   const newPoints: string[] | undefined = config?.permissionPoints;
   const target = userSystem.getInstance(uuid);
   const oldPoints: string[] = target?.permissionPoints ?? [];
+  // Reserved flag transition rules: setting the flag is always allowed;
+  // clearing it requires the account to hold usable stored credentials —
+  // otherwise un-reserving would turn a credential-less placeholder into a
+  // password-login-capable hollow account. Reserved accounts are created with
+  // a policy-passing password by the editor, so the practical hazard is an
+  // operator clearing the flag on an SSO-activated-but-never-credentialled
+  // row; any stored hash passes here, empty does not.
+  if (config?.reserved === false && target?.reserved === true) {
+    if (!target.passWord) {
+      throw new Error($t("TXT_CODE_reserved_unreserve_refused"));
+    }
+  }
   // A super administrator cannot assign instances to their own account: the
   // "*" holder already holds implicit access to every instance, and editing
   // one's own assignment list weakens the audit chain.

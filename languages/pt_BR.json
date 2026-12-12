@@ -3320,5 +3320,10 @@
   "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "Panel accounts are unified under MiraiAccount; use the button above for daily sign-in. Password login is an administrator-only fallback.",
   "TXT_CODE_super_admin_self_edit": "A super administrator cannot change their own permission or points",
   "TXT_CODE_super_admin_self_resource": "Um superadministrador não pode atribuir nós ou instâncias à própria conta",
-  "TXT_CODE_sso_unbind_disabled": "Accounts are unified under MiraiAccount login; unbinding is disabled"
+  "TXT_CODE_sso_unbind_disabled": "Accounts are unified under MiraiAccount login; unbinding is disabled",
+  "TXT_CODE_reserved_tag": "Reservado",
+  "TXT_CODE_reserved_switch": "Conta reservada",
+  "TXT_CODE_reserved_switch_desc": "Espaço reservado que mantém o nome de usuário até que seu proprietário MiraiAccount faça login pela primeira vez (então ativado automaticamente). Contas reservadas não podem fazer login por senha.",
+  "TXT_CODE_reserved_login_refused": "Esta conta está reservada e não pode fazer login até ser ativada via MiraiAccount",
+  "TXT_CODE_reserved_unreserve_refused": "Não é possível cancelar a reserva: esta conta não tem uma senha utilizável"
 }

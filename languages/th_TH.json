@@ -3320,5 +3320,10 @@
   "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "Panel accounts are unified under MiraiAccount; use the button above for daily sign-in. Password login is an administrator-only fallback.",
   "TXT_CODE_super_admin_self_edit": "A super administrator cannot change their own permission or points",
   "TXT_CODE_super_admin_self_resource": "ผู้ดูแลระบบสูงสุดไม่สามารถมอบหมายโหนดหรืออินสแตนซ์ให้บัญชีของตนเองได้",
-  "TXT_CODE_sso_unbind_disabled": "Accounts are unified under MiraiAccount login; unbinding is disabled"
+  "TXT_CODE_sso_unbind_disabled": "Accounts are unified under MiraiAccount login; unbinding is disabled",
+  "TXT_CODE_reserved_tag": "สงวนไว้",
+  "TXT_CODE_reserved_switch": "บัญชีสงวนไว้",
+  "TXT_CODE_reserved_switch_desc": "ตัวยึดชื่อผู้ใช้จนกว่าเจ้าของ MiraiAccount จะเข้าสู่ระบบครั้งแรก (จากนั้นจะเปิดใช้งานอัตโนมัติ) บัญชีที่สงวนไว้จะเข้าสู่ระบบด้วยรหัสผ่านไม่ได้",
+  "TXT_CODE_reserved_login_refused": "บัญชีนี้ถูกสงวนไว้และจะเข้าสู่ระบบไม่ได้จนกว่าจะเปิดใช้งานผ่าน MiraiAccount",
+  "TXT_CODE_reserved_unreserve_refused": "ไม่สามารถยกเลิกการสงวนได้: บัญชีนี้ไม่มีรหัสผ่านที่ใช้ได้"
 }

@@ -70,6 +70,14 @@ const columns = computed(() => {
     },
     {
       align: "center",
+      title: t("TXT_CODE_reserved_tag"),
+      dataIndex: "reserved",
+      key: "reserved",
+      minWidth: 110,
+      condition: () => !isPhone.value
+    },
+    {
+      align: "center",
       title: t("TXT_CODE_511aea70"),
       dataIndex: "permission",
       key: "permission",
@@ -229,7 +237,8 @@ const userDialog = ref({
             username: formData.value.userName,
             password: formData.value.passWord!,
             permission: formData.value.permission,
-            permissionPoints: (formData.value as any).permissionPoints
+            permissionPoints: (formData.value as any).permissionPoints,
+            reserved: (formData.value as any).reserved === true
           }
         });
         message.success(t("TXT_CODE_c855fc29"));
@@ -280,7 +289,8 @@ const formDataOrigin: EditUserInfo = {
   secret: "",
   open2FA: false,
   ssoSub: "",
-  ssoBound: false
+  ssoBound: false,
+  reserved: false
 };
 
 const formRef = ref<FormInstance>();
@@ -456,6 +466,15 @@ onMounted(async () => {
         <a-input v-model:value="formData.userName" :placeholder="t('TXT_CODE_4ea93630')" />
       </a-form-item>
 
+      <a-form-item name="reserved" :label="t('TXT_CODE_reserved_switch')">
+        <a-typography-paragraph>
+          <a-typography-text type="secondary">
+            {{ t("TXT_CODE_reserved_switch_desc") }}
+          </a-typography-text>
+        </a-typography-paragraph>
+        <a-switch v-model:checked="(formData as any).reserved" />
+      </a-form-item>
+
       <a-form-item :required="isAddMode" name="passWord" :label="t('TXT_CODE_551b0348')">
         <a-typography-paragraph>
           <a-typography-text type="secondary">
@@ -600,6 +619,11 @@ onMounted(async () => {
                 "
               >
                 <template #bodyCell="{ column, record }: AntTableCell">
+                  <template v-if="column.key === 'reserved'">
+                    <a-tag v-if="record.reserved" color="orange">
+                      {{ t("TXT_CODE_reserved_tag") }}
+                    </a-tag>
+                  </template>
                   <template v-if="column.key === 'ssoBound'">
                     <a-tag v-if="record.ssoBound" color="green">
                       {{ t("TXT_CODE_SSO_BOUND_YES") }}

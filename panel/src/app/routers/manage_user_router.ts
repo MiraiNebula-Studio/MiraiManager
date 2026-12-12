@@ -60,8 +60,18 @@ router.post(
     });
     const created = await register(ctx, userName, passWord, permission);
     ctx.body = created;
-    if (points && created && typeof created === "object" && "uuid" in created) {
-      await userSystem.edit((created as { uuid: string }).uuid, { permissionPoints: points });
+    if (created && typeof created === "object" && "uuid" in created) {
+      const newUuid = (created as { uuid: string }).uuid;
+      // Reserved placeholder flag: passthrough on create (the editor requires
+      // a policy-passing password even for placeholders; the reserved gate
+      // makes it unusable while the flag is set).
+      const reserved = ctx.request.body.reserved;
+      if (reserved != null) {
+        await userSystem.edit(newUuid, { reserved: Boolean(reserved) });
+      }
+      if (points) {
+        await userSystem.edit(newUuid, { permissionPoints: points });
+      }
     }
   }
 );

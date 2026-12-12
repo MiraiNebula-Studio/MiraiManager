@@ -78,6 +78,7 @@ class UserSubsystem {
     if (config.open2FA != null) instance.open2FA = Boolean(config.open2FA);
     if (config.ssoSub != null && !isMasked(config.ssoSub)) instance.ssoSub = String(config.ssoSub);
     if (config.ssoBound != null) instance.ssoBound = Boolean(config.ssoBound);
+    if (config.reserved != null) instance.reserved = Boolean(config.reserved);
     // Permission points & node grants: validate the point set is a string
     // array (codes from the mcsmanager-common catalog; "*" included).
     if (config.permissionPoints != null) {
@@ -133,6 +134,11 @@ class UserSubsystem {
     const inputPassword = info.passWord || "";
     for (const [uuid, user] of this.objects) {
       if (user.userName === info.userName) {
+        // Reserved placeholder accounts have no usable credentials: refuse
+        // before the 2FA and password branches so a reserved name can never
+        // authenticate (password login AND SSO credential binding share this
+        // gate).
+        if (user.reserved) throw new Error($t("TXT_CODE_reserved_login_refused"));
         if (
           user.open2FA &&
           user.secret &&
@@ -259,6 +265,28 @@ class UserSubsystem {
     instance.ssoSub = ssoSub;
     instance.ssoBound = true;
     await Storage.getStorage().store("User", uuid, instance);
+  }
+
+  /**
+   * Activate a reserved placeholder account: bind the first-login subject and
+   * clear the reserved flag. Used by the SSO flows (bootstrap, allowlist
+   * provisioning) when the incoming preferred_username matches a reserved
+   * account. Callers MUST verify the account is reserved and unbound first —
+   * an already-bound reserved account falls through to the double-binding
+   * refusal instead of re-binding.
+   */
+  async activateReserved(uuid: string, ssoSub: string) {
+    const instance = this.getInstance(uuid);
+    if (!instance) throw new Error("User not found");
+    if (!instance.reserved) throw new Error("User is not reserved");
+    // A reserved account that already carries a binding (operator pre-bound
+    // it manually) must not be re-bound to a different subject — refuse and
+    // let the SSO flow surface its double-binding refusal instead.
+    if (instance.ssoBound && instance.ssoSub) {
+      throw new Error("This account is already bound to another SSO provider");
+    }
+    await this.bindSso(uuid, ssoSub);
+    await this.edit(uuid, { reserved: false });
   }
 
   getQueryWrapper() {

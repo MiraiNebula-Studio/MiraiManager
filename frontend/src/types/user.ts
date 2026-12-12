@@ -34,6 +34,9 @@ export interface BaseUserInfo {
   open2FA: boolean;
   ssoSub: string;
   ssoBound: boolean;
+  // Placeholder account holding a username until the matching MiraiAccount
+  // subject first logs in (then auto-activated). Absent/false = normal.
+  reserved?: boolean;
 }
 
 export interface EditUserInfo extends BaseUserInfo {

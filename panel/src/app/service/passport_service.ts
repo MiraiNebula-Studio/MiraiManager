@@ -244,6 +244,9 @@ export function getUuidByApiKey(unsafeApiKey: string) {
     1
   );
   if (pageData.total === 1) {
+    // Reserved placeholder accounts authenticate nothing via API key: the
+    // placeholder must not become a working credential side door.
+    if ((pageData.data[0] as any)?.reserved) return null;
     return pageData.data[0];
   }
   return null;

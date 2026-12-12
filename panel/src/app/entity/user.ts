@@ -33,6 +33,11 @@ export class User implements IUser {
   open2FA = false;
   ssoSub = "";
   ssoBound = false;
+  // Reserved placeholder accounts: an administrator pre-creates the account to
+  // hold a username until the matching MiraiAccount subject first logs in.
+  // While reserved, every credential-based login is refused (see checkUser)
+  // and API keys authenticate nothing; SSO activation clears the flag.
+  reserved = false;
 }
 
 export enum ROLE {

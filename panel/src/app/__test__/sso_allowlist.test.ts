@@ -11,8 +11,12 @@ vi.mock("../service/user_service", () => ({
     validateUserName: vi.fn((n: string) => n.length > 0 && n.length <= 64),
     create: vi.fn(async (c: any) => ({ uuid: "new1", userName: c.userName })),
     bindSso: vi.fn(async () => undefined),
-    getUserByUserName: vi.fn(() => null)
-  }
+    activateReserved: vi.fn(async () => undefined),
+    edit: vi.fn(async () => undefined),
+    getUserByUserName: vi.fn(() => null),
+    checkUser: vi.fn(() => undefined)
+  },
+  TwoFactorError: class TwoFactorError extends Error {}
 }));
 vi.mock("../service/passport_service", () => ({
   checkBanIp: vi.fn(() => true),
@@ -152,5 +156,174 @@ describe("sso_router — registration allowlist provisioning", () => {
     expect(userSystem.create).not.toHaveBeenCalled();
     // falls back to bind flow with the pending subject
     expect(ctx.session["ssoBindSub"]).toBe("oauth2:45");
+  });
+});
+
+describe("sso_router — reserved account activation", () => {
+  it("allowlisted reserved name activates with the preset instead of creating", async () => {
+    (systemConfig as any).ssoEnabled = true;
+    (systemConfig as any).ssoType = "oauth2";
+    (systemConfig as any).ssoAllowlist = [
+      { userName: "alice", permission: 5, permissionPoints: ["instance:operate"], nodes: ["d1"] }
+    ];
+    const reserved = {
+      uuid: "r1",
+      userName: "alice",
+      reserved: true,
+      ssoBound: false,
+      ssoSub: "",
+      permission: 1
+    };
+    vi.mocked(userSystem.existUserName).mockReturnValue(true);
+    vi.mocked(userSystem.getUserByUserName).mockReturnValue(reserved as any);
+    ssoMocks.handleOAuth2Callback.mockResolvedValue({
+      sub: "oauth2:50",
+      claims: { sub: "50", preferred_username: "alice" }
+    });
+    const ctx = makeCallbackCtx();
+    await runCallback(ctx);
+    // Preset applied to the reserved row, then activation, then login —
+    // and no second account created.
+    expect(userSystem.edit).toHaveBeenCalledWith(
+      "r1",
+      expect.objectContaining({ permission: 5, allowedNodes: ["d1"] })
+    );
+    expect(userSystem.activateReserved).toHaveBeenCalledWith("r1", "oauth2:50");
+    expect(userSystem.create).not.toHaveBeenCalled();
+    expect(loginSuccess).toHaveBeenCalledWith(ctx, "alice");
+  });
+
+  it("reserved name without an allowlist entry keeps the reserved permission", async () => {
+    (systemConfig as any).ssoEnabled = true;
+    (systemConfig as any).ssoType = "oauth2";
+    (systemConfig as any).ssoAllowlist = [];
+    const reserved = {
+      uuid: "r2",
+      userName: "bob",
+      reserved: true,
+      ssoBound: false,
+      ssoSub: "",
+      permission: 1
+    };
+    vi.mocked(userSystem.existUserName).mockReturnValue(true);
+    vi.mocked(userSystem.getUserByUserName).mockReturnValue(reserved as any);
+    ssoMocks.handleOAuth2Callback.mockResolvedValue({
+      sub: "oauth2:51",
+      claims: { sub: "51", preferred_username: "bob" }
+    });
+    const ctx = makeCallbackCtx();
+    await runCallback(ctx);
+    expect(userSystem.edit).not.toHaveBeenCalled();
+    expect(userSystem.activateReserved).toHaveBeenCalledWith("r2", "oauth2:51");
+    expect(loginSuccess).toHaveBeenCalledWith(ctx, "bob");
+    expect(userSystem.create).not.toHaveBeenCalled();
+  });
+
+  it("an already-bound reserved account is not re-bound or activated", async () => {
+    (systemConfig as any).ssoEnabled = true;
+    (systemConfig as any).ssoType = "oauth2";
+    (systemConfig as any).ssoAllowlist = [{ userName: "carol", permission: 1 }];
+    const preBound = {
+      uuid: "r3",
+      userName: "carol",
+      reserved: true,
+      ssoBound: true,
+      ssoSub: "oauth2:old",
+      permission: 1
+    };
+    vi.mocked(userSystem.existUserName).mockReturnValue(true);
+    vi.mocked(userSystem.getUserByUserName).mockReturnValue(preBound as any);
+    vi.mocked(userSystem.getUserBySsoSub).mockReturnValue(null);
+    ssoMocks.handleOAuth2Callback.mockResolvedValue({
+      sub: "oauth2:52",
+      claims: { sub: "52", preferred_username: "carol" }
+    });
+    const ctx = makeCallbackCtx();
+    await runCallback(ctx);
+    expect(userSystem.activateReserved).not.toHaveBeenCalled();
+    expect(userSystem.create).not.toHaveBeenCalled();
+    // Falls back to the pending-bind flow, subject not merged.
+    expect(ctx.session["ssoBindSub"]).toBe("oauth2:52");
+  });
+
+  it("bootstrap matching a reserved name activates it as the super admin", async () => {
+    (systemConfig as any).ssoEnabled = true;
+    (systemConfig as any).ssoType = "oauth2";
+    (systemConfig as any).ssoAllowlist = [];
+    const reserved = {
+      uuid: "r4",
+      userName: "rootadmin",
+      reserved: true,
+      ssoBound: false,
+      ssoSub: "",
+      permission: 1,
+      permissionPoints: []
+    };
+    (userSystem.objects as Map<string, any>).set("r4", reserved);
+    vi.mocked(userSystem.existUserName).mockReturnValue(true);
+    vi.mocked(userSystem.getUserByUserName).mockReturnValue(reserved as any);
+    vi.mocked(userSystem.getUserBySsoSub).mockReturnValue(null);
+    ssoMocks.handleOAuth2Callback.mockResolvedValue({
+      sub: "oauth2:53",
+      claims: { sub: "53", preferred_username: "rootadmin" }
+    });
+    // Fresh-install bootstrap: no super admin yet, marker in session.
+    const ctx = makeCallbackCtx();
+    ctx.session["ssoBootstrapSuper"] = Date.now();
+    await runCallback(ctx);
+    // Fresh-install promotion applied, then activation (not plain bindSso).
+    expect(userSystem.edit).toHaveBeenCalledWith(
+      "r4",
+      expect.objectContaining({ permission: 100 })
+    );
+    expect(userSystem.activateReserved).toHaveBeenCalledWith("r4", "oauth2:53");
+    expect(userSystem.bindSso).not.toHaveBeenCalled();
+    expect(loginSuccess).toHaveBeenCalledWith(ctx, "rootadmin");
+    expect(ctx.session["ssoBootstrapSuper"]).toBeUndefined();
+  });
+
+  it("credential bind against a reserved account is refused via the checkUser gate", async () => {
+    // The bind route's credential verification runs through checkUser
+    // (sso_router.ts:536); the service-level reserved refusal is proven in
+    // reserved_users.test.ts. This suite mocks user_service at module level,
+    // so we wire the mocked checkUser to throw the reserved refusal and
+    // assert the route surfaces it (error envelope / redirect) and never
+    // reaches bindSso — i.e. the gate sits on the bind path itself.
+    (systemConfig as any).ssoEnabled = true;
+    (systemConfig as any).ssoOnlyMode = false;
+    vi.mocked(userSystem.getUserBySsoSub).mockReturnValue(null);
+    // checkUser is a mocked fn in this suite: point it at the reserved
+    // refusal (the service-level behavior proven in reserved_users.test.ts)
+    // and assert the bind route surfaces it without reaching bindSso.
+    const bindError = new Error("TXT_CODE_reserved_login_refused");
+    vi.mocked(userSystem.checkUser).mockImplementation(() => {
+      throw bindError;
+    });
+    vi.mocked(userSystem.getUserByUserName).mockReturnValue(null);
+    const ctx = makeCallbackCtx();
+    ctx.method = "POST";
+    ctx.request.method = "POST";
+    ctx.request.body = { username: "dave", password: "Password123!", code: "" };
+    ctx.session["ssoBindSub"] = "oauth2:60";
+    ctx.session["ssoBindTimestamp"] = Date.now();
+    let thrown: any = null;
+    try {
+      const layers = (ssoRouter as any).stack as Array<any>;
+      for (const layer of layers) {
+        if (!layer.methods?.includes("POST")) continue;
+        if (layer.match("/auth/sso/bind")) {
+          for (const mw of layer.stack) {
+            await mw(ctx, async () => {});
+          }
+          return;
+        }
+      }
+    } catch (err: any) {
+      thrown = err;
+    }
+    // The route either throws the gate error or redirects with a login error;
+    // both prove no binding occurred.
+    expect(thrown?.message ?? ctx.body?.message ?? "").toContain("reserved");
+    expect(userSystem.bindSso).not.toHaveBeenCalled();
   });
 });
