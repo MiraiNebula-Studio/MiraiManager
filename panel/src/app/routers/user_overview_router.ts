@@ -33,6 +33,12 @@ router.put("/", permission({ level: ROLE.ADMIN }), async (ctx: Koa.Parameterized
   const newPoints: string[] | undefined = config?.permissionPoints;
   const target = userSystem.getInstance(uuid);
   const oldPoints: string[] = target?.permissionPoints ?? [];
+  // A super administrator cannot assign instances to their own account: the
+  // "*" holder already holds implicit access to every instance, and editing
+  // one's own assignment list weakens the audit chain.
+  if (caller && caller.uuid === uuid && isSuperAdmin(caller) && config?.instances !== undefined) {
+    throw new Error($t("TXT_CODE_super_admin_self_resource"));
+  }
   if (newPoints && !isSuperAdmin(caller)) {
     const added = newPoints.filter((p) => !oldPoints.includes(p));
     const denied = added.filter((p) => !callerPoints.includes(p) && !callerPoints.includes("*"));
@@ -42,12 +48,14 @@ router.put("/", permission({ level: ROLE.ADMIN }), async (ctx: Koa.Parameterized
   }
   // Super-admin protection: administrators may not promote an account to
   // super administrator, nor demote/delete the last super administrator's
-  // points or level.
+  // points or level. Uniqueness: only one "*" holder may exist — a promotion
+  // is refused once any super administrator already exists, even for a
+  // super-administrator caller.
   const promotingSuper =
     (Number(config?.permission) >= 100 || config?.permissionPoints?.includes("*") === true) &&
     !isSuperAdminUser(target);
-  if (promotingSuper && !isSuperAdmin(caller)) {
-    throw new Error($t("TXT_CODE_super_admin_protected"));
+  if (promotingSuper && countSuperAdmins() > 0) {
+    throw new Error($t("TXT_CODE_super_admin_unique"));
   }
   if (isSuperAdminUser(target)) {
     if (!isSuperAdmin(caller)) {

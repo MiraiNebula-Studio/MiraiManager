@@ -3292,6 +3292,7 @@
   "TXT_CODE_feature_steam_disabled": "Steam 遊戲伺服器支援已關閉",
   "TXT_CODE_sso_not_allowlisted": "該賬號未被授權訪問本面板，請聯絡管理員新增白名單",
   "TXT_CODE_super_admin_protected": "超級管理員受保護，需要超級管理員權限才能執行此操作",
+  "TXT_CODE_super_admin_unique": "系統中只允許存在一名超級管理員",
   "TXT_CODE_last_super_admin": "無法移除最後一名超級管理員",
   "TXT_CODE_point_grant_denied": "無法授予自己不持有的權限點",
   "TXT_CODE_node_grant_outside": "無法授予自己未被授權的節點",
@@ -3326,5 +3327,6 @@
   "TXT_CODE_LOGIN_PASSWORD_WARN_TITLE": "密碼登入僅限管理員應急使用",
   "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "面板賬戶已統一綁定 MiraiAccount，日常請使用上方按鈕授權登入；密碼登入僅作為管理員應急通道。",
   "TXT_CODE_super_admin_self_edit": "超級管理員不能修改自己的權限或權限點",
+  "TXT_CODE_super_admin_self_resource": "超級管理員不能給自己分配節點或實例資源",
   "TXT_CODE_sso_unbind_disabled": "賬戶已統一綁定 MiraiAccount 登入，禁止解綁"
 }

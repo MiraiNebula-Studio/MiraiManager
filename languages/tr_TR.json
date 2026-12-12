@@ -3292,6 +3292,7 @@
   "TXT_CODE_feature_steam_disabled": "Steam oyun sunucusu desteği devre dışı",
   "TXT_CODE_sso_not_allowlisted": "This account is not allowlisted for this panel; ask an administrator to add it",
   "TXT_CODE_super_admin_protected": "The super administrator is protected; super administrator privileges are required",
+  "TXT_CODE_super_admin_unique": "Bu panelde yalnızca bir süper yöneticiye izin verilir",
   "TXT_CODE_last_super_admin": "Cannot remove the last super administrator",
   "TXT_CODE_point_grant_denied": "Cannot grant permission points you do not hold",
   "TXT_CODE_node_grant_outside": "Cannot grant nodes you have not been granted yourself",
@@ -3318,5 +3319,6 @@
   "TXT_CODE_LOGIN_PASSWORD_WARN_TITLE": "Password login is for administrator emergencies only",
   "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "Panel accounts are unified under MiraiAccount; use the button above for daily sign-in. Password login is an administrator-only fallback.",
   "TXT_CODE_super_admin_self_edit": "A super administrator cannot change their own permission or points",
+  "TXT_CODE_super_admin_self_resource": "Bir süper yönetici kendi hesabına düğüm veya örnek atayamaz",
   "TXT_CODE_sso_unbind_disabled": "Accounts are unified under MiraiAccount login; unbinding is disabled"
 }

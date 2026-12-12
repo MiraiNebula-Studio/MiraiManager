@@ -30,14 +30,6 @@ function mayGrantPoints(caller: any, points: string[] | undefined): boolean {
   return points.every((p) => callerPoints.includes(p) || callerPoints.includes(PERMISSION_SUPER));
 }
 
-function isSuperAdminUser(user: any): boolean {
-  return !!user && (isSuperAdmin(user) || Number(user.permission) >= 100);
-}
-
-function countSuperAdmins(): number {
-  return [...userSystem.objects.values()].filter(isSuperAdminUser).length;
-}
-
 // Add user
 router.post(
   "/",
@@ -56,12 +48,11 @@ router.post(
     if (!mayGrantPoints(getUserFromCtx(ctx), points)) {
       throw new Error($t("TXT_CODE_point_grant_denied"));
     }
-    // Creating another super administrator is reserved for super admins; the
-    // FIRST one is created via the MiraiAccount bootstrap flow instead.
+    // Super administrator uniqueness: ordinary routes NEVER create a super
+    // administrator — the only legitimate source is the MiraiAccount
+    // bootstrap flow (and its own uniqueness check). Refuse unconditionally.
     if (permission >= 100 || points?.includes(PERMISSION_SUPER)) {
-      if (!isSuperAdmin(getUserFromCtx(ctx))) {
-        throw new Error($t("TXT_CODE_super_admin_protected"));
-      }
+      throw new Error($t("TXT_CODE_super_admin_unique"));
     }
     operationLogger.log("user_create", {
       ...getOperationLoggerOperator(ctx),
@@ -182,6 +173,13 @@ router.put(
     const caller = getUserFromCtx(ctx);
     const user = userSystem.getUserByUuid(uuid);
     if (!user) throw new Error($t("TXT_CODE_903b6c50"));
+
+    // A super administrator cannot assign nodes to their own account: the
+    // "*" holder already holds implicit access to every node, and editing
+    // one's own assignment list weakens the audit chain.
+    if (caller && caller.uuid === uuid && isSuperAdmin(caller)) {
+      throw new Error($t("TXT_CODE_super_admin_self_resource"));
+    }
 
     // A caller without node:manage grant (or "*") may only grant nodes they
     // themselves hold; legacy numeric admins without points keep the old

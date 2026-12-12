@@ -36,6 +36,8 @@ vi.mock("../i18n", () => ({
   $t: (key: string) => {
     const map: Record<string, string> = {
       TXT_CODE_super_admin_protected: "super protected",
+      TXT_CODE_super_admin_unique: "super unique",
+      TXT_CODE_super_admin_self_resource: "self resource",
       TXT_CODE_last_super_admin: "last super",
       TXT_CODE_point_grant_denied: "grant denied",
       TXT_CODE_node_grant_outside: "node outside",
@@ -75,6 +77,8 @@ async function dispatch(method: "POST" | "DEL" | "PUT", path: string, ctx: any):
 }
 
 const ERR_PROTECTED = "super protected";
+const ERR_UNIQUE = "super unique";
+const ERR_SELF_RESOURCE = "self resource";
 const ERR_LAST = "last super";
 const ERR_GRANT = "grant denied";
 
@@ -85,10 +89,24 @@ describe("manage_user_router — super administrator guards", () => {
     vi.mocked(getUserFromCtx).mockReset();
   });
 
+  it("no caller can create a super administrator once one exists via POST /", async () => {
+    // Super-administrator uniqueness: even a super-administrator caller is
+    // refused — the single "*" holder comes from the bootstrap flow only.
+    const s1 = { uuid: "s1", userName: "root", permission: 100, permissionPoints: ["*"] };
+    (userSystem.objects as Map<string, any>).set("s1", s1);
+    vi.mocked(getUserFromCtx).mockReturnValue({
+      uuid: "s1",
+      permission: 100,
+      permissionPoints: ["*"]
+    } as any);
+    const ctx = makeCtx({ username: "bob", password: "x", permission: 100 }, null);
+    await expect(dispatch("POST", "/", ctx)).rejects.toThrow(ERR_UNIQUE);
+  });
+
   it("administrator cannot create a super administrator via POST /", async () => {
     vi.mocked(getUserFromCtx).mockReturnValue({ permission: 10, permissionPoints: [] } as any);
     const ctx = makeCtx({ username: "bob", password: "x", permission: 100 }, null);
-    await expect(dispatch("POST", "/", ctx)).rejects.toThrow(ERR_PROTECTED);
+    await expect(dispatch("POST", "/", ctx)).rejects.toThrow(ERR_UNIQUE);
   });
 
   it("administrator cannot grant points they do not hold", async () => {
@@ -175,5 +193,18 @@ describe("manage_user_router — super administrator guards", () => {
     const ctx = makeCtx({ uuid: "u1", nodes: ["d1", "d2"] }, null);
     await dispatch("PUT", "/nodes", ctx);
     expect(userSystem.edit).toHaveBeenCalledWith("u1", { allowedNodes: ["d1", "d2"] });
+  });
+
+  it("super administrator cannot assign nodes to their own account", async () => {
+    const s1 = { uuid: "s1", userName: "root", permission: 100, permissionPoints: ["*"] };
+    (userSystem.objects as Map<string, any>).set("s1", s1);
+    vi.mocked(getUserFromCtx).mockReturnValue({ uuid: "s1", permission: 100, permissionPoints: ["*"] } as any);
+    // The route resolves the target via getUserByUuid — the mock returns null
+    // unless configured, so point it at the super admin itself.
+    vi.mocked(userSystem.getUserByUuid).mockImplementation((uuid: string) =>
+      uuid === "s1" ? s1 : null
+    );
+    const ctx = makeCtx({ uuid: "s1", nodes: ["d1"] }, null);
+    await expect(dispatch("PUT", "/nodes", ctx)).rejects.toThrow(ERR_SELF_RESOURCE);
   });
 });

@@ -57,3 +57,22 @@ The panel SHALL provide a super-administrator bootstrap flow that saves an OAuth
 
 - **WHEN** a `*` holder exists and a callback with a bootstrap marker arrives whose marker was not set by an authenticated super-administrator session
 - **THEN** no account is created or modified and the marker is cleared
+
+### Requirement: Super Administrator Uniqueness
+
+The panel SHALL keep at most one super administrator (`*` holder): ordinary routes SHALL refuse to create or promote any account to super administrator once a `*` holder exists — regardless of the caller's privileges (the only legitimate source of the first `*` holder is the bootstrap flow above). Resource self-grant SHALL also be closed for the `*` holder: a super administrator SHALL NOT assign nodes or instances to their own account through the assignment routes (they already hold implicit access to everything).
+
+#### Scenario: Creating a second super administrator is refused
+
+- **WHEN** a `*` holder exists and any caller attempts to create an account with `permission = 100` or the `*` point
+- **THEN** the creation is rejected with a localized uniqueness error
+
+#### Scenario: Promoting a second super administrator is refused
+
+- **WHEN** a `*` holder exists and any caller attempts to raise an existing account to `permission = 100` or grant it the `*` point
+- **THEN** the mutation is rejected with the same uniqueness error
+
+#### Scenario: Super administrator cannot self-assign resources
+
+- **WHEN** the `*` holder attempts to change their own node assignment list or instance assignment list
+- **THEN** the mutation is rejected (implicit access makes self-assignment unnecessary and it weakens the audit chain)
