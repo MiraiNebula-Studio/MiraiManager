@@ -175,6 +175,11 @@ export function checkInstanceAdvancedParams(
  * @returns IQuickStartTemplate
  */
 export async function getAppMarketList() {
+  // The template market is an optional feature; reject before any network or
+  // cache access when the operator has disabled it.
+  if (!systemConfig?.featureToggle?.market) {
+    throw new Error(t("TXT_CODE_feature_market_disabled"));
+  }
   const presetUrl = systemConfig?.presetPackAddr;
   if (!presetUrl) throw new Error("Preset Addr is empty!");
 

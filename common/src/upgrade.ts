@@ -21,27 +21,39 @@ const compressing: any = require("compressing");
 
 type LogFn = (msg: string) => void;
 
-/** Default update source: the manifest asset of the official GitHub Release. */
-export const DEFAULT_UPDATE_SOURCE_URL =
-  "https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_update_manifest.json";
-
 /**
- * Default BACKUP update source: the legacy mcsmanager.com manifest hosting.
- * Used as the second candidate when the primary source cannot be fetched or
- * parsed (see `fetchJsonFromSources`). It is also the value that
- * `migrateLegacyUpdateSourceUrl` rewrites away from a persisted PRIMARY field.
+ * Default update sources for this private deployment: EMPTY.
+ *
+ * Both source fields default to "" so update detection is disabled out of the
+ * box — the panel/daemon never contacts any official or third-party host until
+ * the operator explicitly sets their own manifest URL (Settings → Auto Update).
+ * Setting a URL re-enables the feature with the same manifest schema.
  */
-export const LEGACY_DEFAULT_UPDATE_SOURCE_URL = "https://mcsmanager.com/upgrade/manifest.json";
+export const DEFAULT_UPDATE_SOURCE_URL = "";
 
 /**
- * Migrate a persisted `updateSourceUrl` (the PRIMARY source) to the current
- * default when it still holds the legacy mcsmanager.com hosting. That URL is
- * now the default backup source (`updateSourceUrlFallback`), not a valid
- * primary value. Operator-customized URLs are returned unchanged.
+ * Default BACKUP update source: also EMPTY for the same reason. It is the
+ * value that `migrateLegacyUpdateSourceUrl` rewrites away from a persisted
+ * PRIMARY field that still holds an official hosting URL.
+ */
+export const LEGACY_DEFAULT_UPDATE_SOURCE_URL = "";
+
+/** Official primary source URLs that migration must neutralize on upgrade. */
+export const OFFICIAL_UPDATE_SOURCE_URLS = [
+  "https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_update_manifest.json",
+  "https://mcsmanager.com/upgrade/manifest.json"
+];
+
+/**
+ * Migrate a persisted `updateSourceUrl` (the PRIMARY source). Any URL that
+ * still points at an official hosting host (GitHub Release manifest or the
+ * legacy mcsmanager.com hosting) is rewritten to "" — update detection stays
+ * disabled unless the operator configures their own source. Operator-
+ * customized URLs are returned unchanged.
  */
 export function migrateLegacyUpdateSourceUrl(current?: string): string {
   const url = String(current ?? "").trim();
-  return url === LEGACY_DEFAULT_UPDATE_SOURCE_URL ? DEFAULT_UPDATE_SOURCE_URL : url;
+  return OFFICIAL_UPDATE_SOURCE_URLS.includes(url) ? DEFAULT_UPDATE_SOURCE_URL : url;
 }
 
 /**

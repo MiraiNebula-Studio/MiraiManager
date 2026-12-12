@@ -188,16 +188,20 @@ describe("isComparableVersion", () => {
 });
 
 describe("migrateLegacyUpdateSourceUrl", () => {
-  it("rewrites the deprecated mcsmanager.com default to the GitHub Release manifest", () => {
+  it("rewrites official hosting URLs (GitHub manifest / mcsmanager.com) to empty", () => {
     expect(migrateLegacyUpdateSourceUrl(LEGACY_DEFAULT_UPDATE_SOURCE_URL)).toBe(
       DEFAULT_UPDATE_SOURCE_URL
     );
     expect(migrateLegacyUpdateSourceUrl(`  ${LEGACY_DEFAULT_UPDATE_SOURCE_URL}  `)).toBe(
       DEFAULT_UPDATE_SOURCE_URL
     );
-    expect(DEFAULT_UPDATE_SOURCE_URL).toBe(
-      "https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_update_manifest.json"
-    );
+    expect(DEFAULT_UPDATE_SOURCE_URL).toBe("");
+    expect(
+      migrateLegacyUpdateSourceUrl(
+        "https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_update_manifest.json"
+      )
+    ).toBe("");
+    expect(migrateLegacyUpdateSourceUrl("https://mcsmanager.com/upgrade/manifest.json")).toBe("");
   });
 
   it("leaves operator-customized URLs and empty values untouched", () => {
@@ -209,8 +213,8 @@ describe("migrateLegacyUpdateSourceUrl", () => {
     expect(migrateLegacyUpdateSourceUrl(undefined)).toBe("");
   });
 
-  it("pins the legacy URL as the default backup source value", () => {
-    expect(LEGACY_DEFAULT_UPDATE_SOURCE_URL).toBe("https://mcsmanager.com/upgrade/manifest.json");
+  it("pins the default backup source value as empty (feature off by default)", () => {
+    expect(LEGACY_DEFAULT_UPDATE_SOURCE_URL).toBe("");
   });
 });
 

@@ -7,11 +7,11 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 // from mcsmanager-common) because a static import of that package would bind
 // StorageSubsystem.DATA_PATH at collection time �?before this file's
 // beforeAll() chdirs into the throw-away temp dir.
-const DEFAULT_UPDATE_SOURCE_URL =
-  "https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_update_manifest.json";
-// Contract pin: the default BACKUP update source (legacy mcsmanager.com
-// manifest hosting) — same no-import rule as above.
-const LEGACY_DEFAULT_UPDATE_SOURCE_URL = "https://mcsmanager.com/upgrade/manifest.json";
+// Contract pins for this private deployment: both update-source defaults are
+// EMPTY — update detection is disabled until the operator configures their
+// own manifest URL. Migration rewrites official hosting URLs to "".
+const DEFAULT_UPDATE_SOURCE_URL = "";
+const LEGACY_DEFAULT_UPDATE_SOURCE_URL = "";
 
 // noOp logger: config.ts warns through it when chmod fails (must never throw).
 vi.mock("../../service/log", () => {
@@ -96,8 +96,8 @@ describe("config file permission (access key lives in data/Config/global.json)",
   });
 });
 
-describe("update source default (GitHub Release manifest)", () => {
-  it("fresh config defaults to the official GitHub Release manifest", () => {
+describe("update source default (empty — update detection off)", () => {
+  it("fresh config defaults to an empty primary source", () => {
     globalConfiguration.load();
     expect(globalConfiguration.config.updateSourceUrl).toBe(DEFAULT_UPDATE_SOURCE_URL);
   });
@@ -119,15 +119,13 @@ describe("update source default (GitHub Release manifest)", () => {
   });
 });
 
-describe("backup update source default (legacy mcsmanager.com manifest)", () => {
-  it("fresh config defaults to the legacy backup manifest", () => {
+describe("backup update source default (empty)", () => {
+  it("fresh config defaults to an empty backup source", () => {
     globalConfiguration.load();
     expect(globalConfiguration.config.updateSourceUrlFallback).toBe(
       LEGACY_DEFAULT_UPDATE_SOURCE_URL
     );
-    expect(globalConfiguration.config.updateSourceUrlFallback).toBe(
-      "https://mcsmanager.com/upgrade/manifest.json"
-    );
+    expect(globalConfiguration.config.updateSourceUrlFallback).toBe("");
   });
 
   it("load() keeps the class default when the persisted config predates the field", () => {

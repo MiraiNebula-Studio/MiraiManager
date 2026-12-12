@@ -58,6 +58,13 @@ router.post(
     try {
       const daemonId = String(ctx.query.daemonId);
       const config = ctx.request.body;
+      // Steam game servers are an optional feature; reject steam/* instance
+      // types at the panel-side creation choke point when disabled.
+      const instanceType = String(config?.type ?? "");
+      if (instanceType.startsWith("steam/") && !systemConfig?.featureToggle?.steam) {
+        ctx.body = new Error($t("TXT_CODE_feature_steam_disabled"));
+        return;
+      }
       const remoteService = RemoteServiceSubsystem.getInstance(daemonId);
       const result = await new RemoteRequest(remoteService).request("instance/new", config);
       ctx.body = result;
@@ -84,6 +91,13 @@ router.post(
       const daemonId = String(ctx.query.daemonId);
       // const uploadDir = String(ctx.query.upload_dir);
       const config = ctx.request.body;
+      // Steam game servers are an optional feature; reject steam/* instance
+      // types at the panel-side creation choke point when disabled.
+      const uploadInstanceType = String(config?.type ?? "");
+      if (uploadInstanceType.startsWith("steam/") && !systemConfig?.featureToggle?.steam) {
+        ctx.body = new Error($t("TXT_CODE_feature_steam_disabled"));
+        return;
+      }
       const remoteService = RemoteServiceSubsystem.getInstance(daemonId);
       if (!remoteService) throw new Error($t("TXT_CODE_dd559000") + ` Daemon ID: ${daemonId}`);
       const result = await new RemoteRequest(remoteService).request("instance/new", config);
@@ -317,6 +331,13 @@ router.post("/multi_restart", permission({ level: ROLE.ADMIN }), async (ctx) => 
 // [Top-level Permission]
 // Get quick install list
 router.get("/quick_install_list", permission({ level: ROLE.USER }), async (ctx) => {
+  // The template market is an optional feature; reject before any network or
+  // cache access when the operator has disabled it.
+  if (!systemConfig?.featureToggle?.market) {
+    ctx.status = 403;
+    ctx.body = new Error($t("TXT_CODE_feature_market_disabled"));
+    return;
+  }
   if (systemConfig?.allowUsePreset === false && !isTopPermissionByUuid(getUserUuid(ctx))) {
     ctx.status = 403;
     ctx.body = new Error($t("TXT_CODE_b5a47731"));

@@ -23,34 +23,35 @@ explicit**; nothing is downloaded or applied in the background.
 | Daemon | Node card → operator button group → "Update Daemon" | daemon `app.js`, `package.json`, etc. — target-specific `lib/` binaries (PTY/Zip-Tools) are never replaced |
 
 Both flows download an update package from an operator-configured **update
-source** (`updateSourceUrl`, a manifest URL — by default the manifest published
-on the official GitHub Release) and overlay the whole package onto the
-install directory. The new build takes effect only after a **manual restart**:
-the UI shows a "restart to apply" modal and the process log records a
-reminder — nothing restarts by itself.
+source** (`updateSourceUrl`, a manifest URL — empty by default in this private
+deployment) and overlay the whole package onto the install directory. The new
+build takes effect only after a **manual restart**: the UI shows a "restart to
+apply" modal and the process log records a reminder — nothing restarts by
+itself.
 
-> **Update source (since the GitHub Release pipeline):** the default
-> `updateSourceUrl` is the update manifest asset of the official release,
-> `https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_update_manifest.json`.
-> Each release publishes `mcsmanager_update_manifest.json` plus the code-only
-> packages `mcsmanager_web_update.tar.gz` and `mcsmanager_daemon_update.tar.gz`
-> (built `app.js`/`package.json`/`public/` only — no dependency trees, no
-> PTY/Zip-Tools binaries, no runtimes). The manifest's `url` fields are pinned
-> to the release tag that produced them. Installs that still carry the legacy
-> mcsmanager.com source as their *primary* are migrated to the new default on
-> startup (`migrateLegacyUpdateSourceUrl`); operator-customized source URLs are
-> never touched. Zip packages remain supported for custom sources.
+> **Update source (private deployment default):** both source fields default
+> to **empty**, so update detection is disabled out of the box — the panel and
+> daemon never contact any official or third-party host until the operator
+> sets their own manifest URL (Settings → Auto Update). Setting a URL
+> re-enables the feature with the same manifest schema (each release of the
+> source you mirror must publish `mcsmanager_update_manifest.json` plus the
+> code-only packages `mcsmanager_web_update.tar.gz` and
+> `mcsmanager_daemon_update.tar.gz`; the manifest's `url` fields are pinned to
+> the release tag that produced them). On startup
+> (`migrateLegacyUpdateSourceUrl`), a persisted *primary* that still points at
+> an official hosting URL (the GitHub Release manifest or the legacy
+> mcsmanager.com hosting) is rewritten to "" — operator-customized source URLs
+> are never touched. Zip packages remain supported for custom sources.
 
 > **Backup update source (`updateSourceUrlFallback`):** every side resolves its
 > manifest through an ordered two-candidate list — `updateSourceUrl` first,
-> then `updateSourceUrlFallback` (default:
-> `https://mcsmanager.com/upgrade/manifest.json`, the legacy mcsmanager.com
-> hosting). A fetch-level failure of the primary (timeout, connection error,
-> HTTP non-2xx, redirect limit, invalid JSON) moves on to the backup; a
-> parseable manifest is used as-is (semantic problems never cross sources).
-> The feature is disabled **only when both fields are empty** — clearing just
-> the primary does not disable update checks. Both fields are editable on the
-> Settings → Auto Update page and persisted in the config files.
+> then `updateSourceUrlFallback` (empty by default). A fetch-level failure of
+> the primary (timeout, connection error, HTTP non-2xx, redirect limit,
+> invalid JSON) moves on to the backup; a parseable manifest is used as-is
+> (semantic problems never cross sources). The feature is disabled **only when
+> both fields are empty** — which is also the shipped default. Both fields are
+> editable on the Settings → Auto Update page and persisted in the config
+> files.
 >
 > Ops note: the backup manifest + zips are hosted outside the GitHub Release
 > pipeline and must be refreshed when a release ships, otherwise a fallback
@@ -141,7 +142,7 @@ untouched (`string | Record<string, string>`).
 | panel | `panel/src/app/routers/upgrade_router.ts` | `/api/upgrade/panel_info`, `/api/upgrade/panel`, `/api/upgrade/daemon_info`, `/api/upgrade/daemon` (ADMIN only); forwards the panel's source URLs (primary + backup) to daemons |
 | daemon | `daemon/src/service/upgrade_service.ts` | same as panel side, for the `daemon` entry; each forwarded source field wins over its daemon-local counterpart |
 | daemon | `daemon/src/routers/upgrade_router.ts` | socket.io `upgrade/info`, `upgrade/daemon` |
-| config | `panel/src/app/entity/setting.ts`, `daemon/src/entity/config.ts` | `updateSourceUrl` + `updateSourceUrlFallback` (defaults: GitHub Release manifest URL / legacy mcsmanager.com manifest URL; both empty ⇒ feature disabled); legacy *primary* migrated in both `version_adapter`s |
+| config | `panel/src/app/entity/setting.ts`, `daemon/src/entity/config.ts` | `updateSourceUrl` + `updateSourceUrlFallback` (defaults: both empty ⇒ feature disabled; operator sets their own manifest URL to enable); official *primary* URLs migrated to "" in both `version_adapter`s |
 | release | `scripts/build-release-update-packages.mjs`, `.github/workflows/release.yml` | packs `mcsmanager_{daemon,web}_update.tar.gz` + writes `mcsmanager_update_manifest.json` as release assets |
 | frontend API | `frontend/src/services/apis/index.ts` | `IUpgradeInfo` / `IUpgradeResult`, `getPanelUpgradeInfo`, `upgradePanel`, `getDaemonUpgradeInfo`, `upgradeDaemon` |
 | frontend UI | `frontend/src/widgets/Settings.vue` | auto-update tab: status tags, source URL inputs (primary + backup), update button, localized release-notes box |
@@ -208,12 +209,13 @@ untouched (`string | Record<string, string>`).
   the panel; every node is updated from them even if its own config is empty.
   Each forwarded field wins over its daemon-local counterpart
   (`effectiveSourceUrls` in `daemon/src/service/upgrade_service.ts`).
-- **Legacy source migration.** On startup, panel and daemon `version_adapter`s
-  rewrite a persisted *primary* `updateSourceUrl` still equal to the legacy
-  mcsmanager.com default to the GitHub Release manifest URL
-  (`migrateLegacyUpdateSourceUrl` in `common/src/upgrade.ts`) — the same URL
-  remains valid as the default *backup* value. Any other value is an operator
-  choice and is left untouched.
+- **Official-source migration.** On startup, panel and daemon `version_adapter`s
+  rewrite a persisted *primary* `updateSourceUrl` that still points at an
+  official hosting URL (the GitHub Release manifest or the legacy
+  mcsmanager.com default) to "" via
+  `migrateLegacyUpdateSourceUrl` in `common/src/upgrade.ts` — update detection
+  stays disabled unless the operator configures their own source. Any other
+  value is an operator choice and is left untouched.
 - **Version reporting** comes from `package.json` at runtime
   (`getVersion()`); an update that only replaces `package.json` still reports
   the new version after restart.
