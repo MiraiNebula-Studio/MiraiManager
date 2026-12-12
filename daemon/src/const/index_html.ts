@@ -4,7 +4,7 @@ export const DAEMON_INDEX_HTML = `<!DOCTYPE html>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MCSManager Daemon</title>
+    <title>MiraiManager-Panel Daemon</title>
     <style>
       body {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
@@ -163,34 +163,34 @@ export const DAEMON_INDEX_HTML = `<!DOCTYPE html>
     <script>
       const translations = {
         "zh-CN": {
-          title: "MCSManager Daemon 程序运行中",
+          title: "MiraiManager-Panel Daemon 程序运行中",
           desc1:
-            "此端口上正在运行的是 MCSManager 的 Daemon 程序，你可以使用 MCSManager 的 Web 端来连接它！",
+            "此端口上正在运行的是 MiraiManager-Panel 的 Daemon 程序，你可以使用 MiraiManager-Panel 的 Web 端来连接它！",
           desc2:
-            "连接协议为 WebSocket，需要配合密钥使用，具体请参考 MCSManager 的文档。如果此端口存在反向代理，内网映射等中间层，则需要确保 Websocket 协议能够正常使用。",
+            "连接协议为 WebSocket，需要配合密钥使用，具体请参考面板文档。如果此端口存在反向代理，内网映射等中间层，则需要确保 Websocket 协议能够正常使用。",
           "doc-title": "文档地址："
         },
         "en-US": {
-          title: "MCSManager Daemon is Running",
-          desc1: "The MCSManager Daemon is running on this port. Connect using the MCSManager Web!",
+          title: "MiraiManager-Panel Daemon is Running",
+          desc1: "The MiraiManager-Panel Daemon is running on this port. Connect using the MiraiManager-Panel Web!",
           desc2:
-            "Uses WebSocket protocol with key authentication. Check MCSManager docs for details. Ensure WebSocket works through any reverse proxies or network mappings.",
+            "Uses WebSocket protocol with key authentication. Check the panel documentation for details. Ensure WebSocket works through any reverse proxies or network mappings.",
           "doc-title": "Documentation:"
         },
         "ru-RU": {
-          title: "MCSManager Daemon работает",
+          title: "MiraiManager-Panel Daemon работает",
           desc1:
-            "На этом порту работает MCSManager Daemon. Подключитесь через веб-интерфейс MCSManager!",
+            "На этом порту работает MiraiManager-Panel Daemon. Подключитесь через веб-интерфейс MiraiManager-Panel!",
           desc2:
-            "Протокол подключения - WebSocket, требуется ключ. Подробности в документации MCSManager. Убедитесь, что WebSocket работает через прокси или сетевые отображения.",
+            "Протокол подключения - WebSocket, требуется ключ. Подробности в документации панели. Убедитесь, что WebSocket работает через прокси или сетевые отображения.",
           "doc-title": "Документация:"
         },
         "fr-FR": {
-          title: "MCSManager Daemon fonctionne",
+          title: "MiraiManager-Panel Daemon fonctionne",
           desc1:
-            "Le programme MCSManager Daemon fonctionne sur ce port. Connectez-vous via l'interface web MCSManager !",
+            "Le programme MiraiManager-Panel Daemon fonctionne sur ce port. Connectez-vous via l'interface web MiraiManager-Panel !",
           desc2:
-            "Protocole de connexion WebSocket avec clé d'authentification. Consultez la documentation MCSManager pour plus de détails. Assurez-vous que WebSocket fonctionne à travers les proxies ou mappages réseau.",
+            "Protocole de connexion WebSocket avec clé d'authentification. Consultez la documentation du panel pour plus de détails. Assurez-vous que WebSocket fonctionne à travers les proxies ou mappages réseau.",
           "doc-title": "Documentation :"
         }
       };

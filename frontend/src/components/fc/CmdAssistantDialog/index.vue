@@ -7,6 +7,7 @@ import { BuildFilled, DropboxSquareFilled, SwitcherFilled } from "@ant-design/ic
 import { QUICKSTART_ACTION_TYPE } from "@/hooks/widgets/quickStartFlow";
 import FadeUpAnimation from "@/components/FadeUpAnimation.vue";
 import { useStartCmdBuilder } from "@/hooks/useGenerateStartCmd";
+import { useAppStateStore } from "@/stores/useAppStateStore";
 import { reportErrorMsg } from "@/tools/validator";
 import {
   TYPE_MINECRAFT_BEDROCK,
@@ -20,6 +21,9 @@ import type { Component } from "vue";
 
 const { minecraftJava, buildCmd, setGameType, gameType, appType, anyAppForm } =
   useStartCmdBuilder();
+
+// Steam command building is hidden when the steam feature toggle is off.
+const steamEnabled = useAppStateStore().state.settings?.featureToggle?.steam;
 
 enum STEP {
   SELECT_TYPE = "A",
@@ -81,6 +85,7 @@ const actions = [
   {
     icon: BuildFilled,
     title: t("TXT_CODE_f2deb1d0"),
+    condition: () => true,
     click: () => {
       setGameType(QUICKSTART_ACTION_TYPE.Minecraft);
       handleNext();
@@ -89,6 +94,7 @@ const actions = [
   {
     icon: SwitcherFilled,
     title: t("TXT_CODE_dd8d27ce"),
+    condition: () => steamEnabled === true,
     click: () => {
       setGameType(QUICKSTART_ACTION_TYPE.SteamGameServer);
       handleNext();
@@ -97,12 +103,13 @@ const actions = [
   {
     icon: DropboxSquareFilled,
     title: t("TXT_CODE_4600deb7"),
+    condition: () => true,
     click: () => {
       setGameType(QUICKSTART_ACTION_TYPE.AnyApp);
       handleNext();
     }
   }
-];
+].filter((a) => a.condition());
 </script>
 
 <template>

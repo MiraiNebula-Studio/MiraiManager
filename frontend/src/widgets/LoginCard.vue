@@ -230,8 +230,8 @@ onMounted(async () => {
                     v-html="markdownToHTML(pageInfoResult?.loginInfo || '')"
                   ></div>
                   Powered by
-                  <a href="https://mcsmanager.com" target="_blank" rel="noopener noreferrer">
-                    MCSManager
+                  <a href="https://github.com/MiraiNebula-Studio/MCSManager" target="_blank" rel="noopener noreferrer">
+                    MiraiManager-Panel
                   </a>
                 </div>
                 <div class="justify-end">

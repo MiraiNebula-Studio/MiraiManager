@@ -22,6 +22,7 @@ import { computed, h, onMounted, ref } from "vue";
 import BetweenMenus from "@/components/BetweenMenus.vue";
 import { openMarketDialog } from "@/components/fc";
 import { router } from "@/config/router";
+import { useAppStateStore } from "@/stores/useAppStateStore";
 import { useInstanceTagSearch, useInstanceTagTips } from "@/hooks/useInstanceTag";
 import { useScreen } from "@/hooks/useScreen";
 import { remoteInstances, remoteInstancesGlobal, remoteNodeList } from "@/services/apis";
@@ -54,6 +55,8 @@ defineProps<{
 }>();
 
 const { isPhone } = useScreen();
+const appState = useAppStateStore().state;
+const marketEnabled = computed(() => !!appState.settings?.featureToggle?.market);
 const operationForm = ref({
   instanceName: "",
   currentPage: 1,
@@ -589,6 +592,7 @@ onMounted(async () => {
               </a-button>
             </a-dropdown>
             <a-button
+              v-if="marketEnabled"
               type="primary"
               :disabled="!currentRemoteNode?.available"
               @click="toMarketPage"

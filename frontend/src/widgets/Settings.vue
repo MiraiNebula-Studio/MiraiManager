@@ -20,15 +20,12 @@ import { reportErrorMsg } from "@/tools/validator";
 import { DataPlaneMode, type LayoutCard, type Settings } from "@/types";
 import {
   ApiOutlined,
-  BankOutlined,
-  BookOutlined,
   BugOutlined,
   CloudUploadOutlined,
   EditOutlined,
   FileProtectOutlined,
   GithubOutlined,
   LockOutlined,
-  MessageOutlined,
   MoneyCollectOutlined,
   PicLeftOutlined,
   PlusOutlined,
@@ -64,6 +61,8 @@ const sidebarPositionOptions = [
 ];
 
 const ApacheLicense = `Copyright ${new Date().getFullYear()} MCSManager
+
+Developed by MiraiNebula-Studio (fork of MCSManager)
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -213,30 +212,15 @@ const aboutLinks = arrayFilter([
   {
     title: "GitHub",
     icon: GithubOutlined,
-    url: "https://github.com/MCSManager/MCSManager"
-  },
-  {
-    title: "Discord",
-    icon: MessageOutlined,
-    url: "https://discord.gg/BNpYMVX7Cd"
+    url: "https://github.com/MiraiNebula-Studio/MCSManager"
   }
 ]);
 
 const contacts = arrayFilter([
   {
-    title: t("TXT_CODE_41dd4d19"),
-    icon: BankOutlined,
-    url: "https://mcsmanager.com/"
-  },
-  {
-    title: t("TXT_CODE_74c3d3e5"),
-    icon: BookOutlined,
-    url: "https://docs.mcsmanager.com/"
-  },
-  {
     title: t("TXT_CODE_26407d1f"),
     icon: BugOutlined,
-    url: "https://github.com/MCSManager/MCSManager/issues"
+    url: "https://github.com/MiraiNebula-Studio/MCSManager/issues"
   }
 ]);
 

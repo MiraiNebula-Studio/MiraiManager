@@ -19,6 +19,9 @@ vi.mock("@/services/apis", async () => {
       execute: getInstances,
       state: ref({ data: [], maxPage: 4, allTags: [] }),
       isLoading: ref(false)
+    }),
+    userInfoApi: () => ({
+      execute: async () => ({ value: null })
     })
   };
 });
@@ -27,7 +30,11 @@ vi.mock("@/hooks/useInstance", () => ({ TYPE_UNIVERSAL: "universal" }));
 vi.mock("@/hooks/useScreen", () => ({ useScreen: () => ({ isPhone: false }) }));
 vi.mock("@/components/fc", () => ({ openMarketDialog: vi.fn() }));
 vi.mock("@/config/router", () => ({ router: { push: vi.fn() } }));
-vi.mock("@/lang/i18n", () => ({ t: (key: string) => key }));
+vi.mock("@/lang/i18n", () => ({
+  t: (key: string) => key,
+  LANGUAGE_KEY: "lang",
+  toStandardLang: (v: string) => v
+}));
 vi.mock("@/tools/validator", () => ({ reportErrorMsg: vi.fn() }));
 vi.mock("@/widgets/instance/InstanceLine.vue", () => ({ default: {} }));
 vi.mock("@/widgets/instance/Shortcut.vue", () => ({ default: {} }));

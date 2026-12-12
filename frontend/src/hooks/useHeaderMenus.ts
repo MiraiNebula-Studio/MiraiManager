@@ -84,7 +84,7 @@ export function useHeaderMenus() {
   };
 
   const onClickIcon = () => {
-    window.open("https://github.com/MCSManager/MCSManager", "_blank");
+    window.open("https://github.com/MiraiNebula-Studio/MCSManager", "_blank");
   };
 
   const menus = computed(() => {
@@ -116,7 +116,7 @@ export function useHeaderMenus() {
         customClass: r.meta.customClass ?? []
       }));
 
-    if (isAdmin.value) {
+    if (isAdmin.value && appState.settings?.featureToggle?.market) {
       routeEntries.splice(1, 0, {
         name: t("TXT_CODE_27594db8"),
         path: "/market",
