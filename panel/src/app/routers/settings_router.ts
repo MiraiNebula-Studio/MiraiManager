@@ -21,7 +21,7 @@ import remoteService from "../service/remote_service";
 import userSystem from "../service/user_service";
 import { saveSystemConfig, systemConfig } from "../setting";
 import { checkFileName } from "../utils/safe";
-import { checkBusinessMode } from "../version";
+
 
 const router = new Router({ prefix: "/overview" });
 
@@ -68,7 +68,8 @@ router.put("/setting", permission({ level: ROLE.ADMIN }), async (ctx) => {
     if (config.canFileManager != null) systemConfig.canFileManager = Boolean(config.canFileManager);
     if (config.allowUsePreset != null) systemConfig.allowUsePreset = Boolean(config.allowUsePreset);
 
-    if (config.businessMode != null) systemConfig.businessMode = Boolean(config.businessMode);
+    // businessMode is deprecated and pinned to false; ignore persisted values.
+    if (config.businessMode != null) systemConfig.businessMode = false;
     if (config.businessId != null) systemConfig.businessId = String(config.businessId);
     if (config.allowChangeCmd != null) systemConfig.allowChangeCmd = Boolean(config.allowChangeCmd);
     if (config.registerCode != null) systemConfig.registerCode = String(config.registerCode);
@@ -99,6 +100,20 @@ router.put("/setting", permission({ level: ROLE.ADMIN }), async (ctx) => {
       systemConfig.operationLogRecordUser = config.operationLogRecordUser;
     if (config.operationLogRecordSystem != null)
       systemConfig.operationLogRecordSystem = config.operationLogRecordSystem;
+
+    // Optional feature toggles (market / steam). Only boolean values accepted;
+    // omitted keys keep their current value.
+    if (config.featureToggle != null) {
+      const incoming = config.featureToggle as Record<string, unknown>;
+      if (incoming.market != null) {
+        if (typeof incoming.market !== "boolean") throw new Error("featureToggle.market must be a boolean");
+        systemConfig.featureToggle.market = incoming.market;
+      }
+      if (incoming.steam != null) {
+        if (typeof incoming.steam !== "boolean") throw new Error("featureToggle.steam must be a boolean");
+        systemConfig.featureToggle.steam = incoming.steam;
+      }
+    }
 
     if (config.presetPackAddr != null) {
       // clear cache
@@ -316,7 +331,6 @@ router.put("/setting", permission({ level: ROLE.ADMIN }), async (ctx) => {
     }
 
     saveSystemConfig(systemConfig);
-    checkBusinessMode();
     operationLogger.runRetention();
     ctx.body = "OK";
     return;
@@ -392,15 +406,5 @@ router.post("/upload_assets", permission({ level: ROLE.ADMIN }), async (ctx) => 
     }
   }
 });
-
-router.post(
-  "/refresh_business_mode",
-  speedLimit(5),
-  permission({ level: ROLE.ADMIN }),
-  async (ctx) => {
-    await checkBusinessMode();
-    ctx.body = "OK";
-  }
-);
 
 export default router;

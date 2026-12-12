@@ -3285,5 +3285,7 @@
   "TXT_CODE_market.uploadProgramZip": "Subir archivo zip del programa",
   "TXT_CODE_market.deployWithDockerImage": "Desplegar con imagen de Docker",
   "TXT_CODE_market.noFilesRequired": "No se requieren archivos",
-  "TXT_CODE_instance.uploadFilesLater": "Puede subir más tarde los archivos necesarios para ejecutar el programa mediante la gestión de archivos."
+  "TXT_CODE_instance.uploadFilesLater": "Puede subir más tarde los archivos necesarios para ejecutar el programa mediante la gestión de archivos.",
+  "TXT_CODE_user_delete_self_forbidden": "Cannot delete the currently signed-in administrator account",
+  "TXT_CODE_user_last_admin_forbidden": "Cannot delete the last administrator account"
 }

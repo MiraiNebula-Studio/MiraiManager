@@ -3285,5 +3285,7 @@
   "TXT_CODE_market.uploadProgramZip": "อัปโหลดไฟล์ zip ของโปรแกรม",
   "TXT_CODE_market.deployWithDockerImage": "ปรับใช้ด้วยอิมเมจ Docker",
   "TXT_CODE_market.noFilesRequired": "ไม่ต้องใช้ไฟล์",
-  "TXT_CODE_instance.uploadFilesLater": "คุณสามารถอัปโหลดไฟล์ที่จำเป็นสำหรับการรันโปรแกรมได้ในภายหลังผ่านการจัดการไฟล์"
+  "TXT_CODE_instance.uploadFilesLater": "คุณสามารถอัปโหลดไฟล์ที่จำเป็นสำหรับการรันโปรแกรมได้ในภายหลังผ่านการจัดการไฟล์",
+  "TXT_CODE_user_delete_self_forbidden": "Cannot delete the currently signed-in administrator account",
+  "TXT_CODE_user_last_admin_forbidden": "Cannot delete the last administrator account"
 }

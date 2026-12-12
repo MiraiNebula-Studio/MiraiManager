@@ -3285,5 +3285,7 @@
   "TXT_CODE_market.uploadProgramZip": "Загрузить zip-файл программы",
   "TXT_CODE_market.deployWithDockerImage": "Развернуть с образом Docker",
   "TXT_CODE_market.noFilesRequired": "Файлы не требуются",
-  "TXT_CODE_instance.uploadFilesLater": "Вы можете позже загрузить необходимые для запуска программы файлы через управление файлами."
+  "TXT_CODE_instance.uploadFilesLater": "Вы можете позже загрузить необходимые для запуска программы файлы через управление файлами.",
+  "TXT_CODE_user_delete_self_forbidden": "Cannot delete the currently signed-in administrator account",
+  "TXT_CODE_user_last_admin_forbidden": "Cannot delete the last administrator account"
 }

@@ -90,8 +90,12 @@ router.all(
     }
 
     const settings: Partial<SystemConfig> = {
-      businessMode: systemConfig?.businessMode || false,
-      businessId: systemConfig?.businessId || ""
+      // Deprecated redeem/business platform: always report disabled so any
+      // stale frontend logic sees the feature as off.
+      businessMode: false,
+      businessId: "",
+      // Optional feature toggles drive frontend menu visibility.
+      featureToggle: systemConfig?.featureToggle
     };
     const user = getUserFromCtx(ctx);
     if (user && user.permission >= ROLE.USER) {

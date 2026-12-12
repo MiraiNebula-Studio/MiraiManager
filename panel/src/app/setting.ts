@@ -18,6 +18,9 @@ export function initSystemConfig() {
     systemConfig.dataPlane = DataPlaneMode.Proxy;
     StorageSystem.store("SystemConfig", "config", systemConfig);
   }
+  // Clamp deprecated fields (e.g. businessMode) so a persisted true can never
+  // re-enable a removed integration.
+  systemConfig.normalizeDeprecatedFields();
   if (systemConfig.language) i18next.changeLanguage(systemConfig.language);
   if (!systemConfig.panelId) {
     systemConfig.panelId = v4();

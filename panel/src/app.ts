@@ -29,7 +29,7 @@ import {
   getUnsafeIntegrationTestModeKey,
   parseUnsafeIntegrationTestModeArg
 } from "./app/utils/integration_test_mode";
-import { checkBusinessMode, getVersion, initVersionManager } from "./app/version";
+import { getVersion, initVersionManager } from "./app/version";
 
 function hasParams(name: string) {
   return process.argv.includes(name);
@@ -125,21 +125,19 @@ async function main() {
   initVersionManager();
   const VERSION = getVersion();
 
-  console.log(`______  _______________________  ___                                         
-___   |/  /_  ____/_  ___/__   |/  /_____ _____________ _______ _____________
-__  /|_/ /_  /    _____ \\__  /|_/ /_  __ \`/_  __ \\  __ \`/_  __ \`/  _ \\_  ___/
-_  /  / / / /___  ____/ /_  /  / / / /_/ /_  / / / /_/ /_  /_/ //  __/  /    
-/_/  /_/  \\____/  /____/ /_/  /_/  \\__,_/ /_/ /_/\\__,_/ _\\__, / \\___//_/     
-                                                        /____/     
+  console.log(`  __  ___      __         __
+ /  |/  /_ __/ /_____ ___/ /_____ _
+/  |/  /  \` /  /  __/  _/ /  __/  \` /
+/  /  /  /  /  /  /  /  /  /  /  /  /
+\__/   /_/  /_/  /_/  /_/  /_/  /_/
 
- + Copyright ${new Date().getFullYear()} MCSManager Dev <https://github.com/MCSManager>
+ + MiraiManager-Panel (fork of MCSManager, https://github.com/MCSManager/MCSManager)
+ + Copyright ${new Date().getFullYear()} MiraiNebula-Studio
  + Version ${VERSION}
 `);
 
   // Detect whether the configuration file is from an older version and update it if so.
   versionAdapter.detectConfig();
-
-  checkBusinessMode();
 
   // Initialize services
   await SystemUser.initialize();

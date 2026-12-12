@@ -80,15 +80,13 @@ describe("SystemConfig.dataPlane �?install-aware default", () => {
 });
 
 describe("SystemConfig.updateSourceUrl �?GitHub Release default", () => {
-  it("class-level default points at the official GitHub Release manifest", () => {
+  it("class-level default is empty (no official contact until configured)", () => {
     const cfg = new SystemConfig();
     expect(cfg.updateSourceUrl).toBe(DEFAULT_UPDATE_SOURCE_URL);
-    expect(cfg.updateSourceUrl).toBe(
-      "https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_update_manifest.json"
-    );
+    expect(cfg.updateSourceUrl).toBe("");
   });
 
-  it("upgrade: a persisted config with no updateSourceUrl key falls back to the new default", () => {
+  it("upgrade: a persisted config with no updateSourceUrl key falls back to the empty default", () => {
     writeConfig({ httpPort: 23333 });
     const loaded = StorageSystem.load(CATEGORY, SystemConfig, "config");
     expect(loaded, "config must load").toBeTruthy();
@@ -104,10 +102,10 @@ describe("SystemConfig.updateSourceUrl �?GitHub Release default", () => {
 });
 
 describe("SystemConfig.updateSourceUrlFallback �?legacy backup default", () => {
-  it("class-level default points at the legacy mcsmanager.com manifest", () => {
+  it("class-level default is empty", () => {
     const cfg = new SystemConfig();
     expect(cfg.updateSourceUrlFallback).toBe(LEGACY_DEFAULT_UPDATE_SOURCE_URL);
-    expect(cfg.updateSourceUrlFallback).toBe("https://mcsmanager.com/upgrade/manifest.json");
+    expect(cfg.updateSourceUrlFallback).toBe("");
   });
 
   it("upgrade: a persisted config with no updateSourceUrlFallback key keeps the default", () => {
@@ -135,5 +133,48 @@ describe("SystemConfig.updateSourceUrlFallback �?legacy backup default", () =>
     expect(loaded, "config must load").toBeTruthy();
     expect(loaded.updateSourceUrl).toBe("");
     expect(loaded.updateSourceUrlFallback).toBe("");
+  });
+});
+
+describe("SystemConfig.featureToggle — optional feature switches", () => {
+  it("class-level defaults are all disabled (market/steam false)", () => {
+    const cfg = new SystemConfig();
+    expect(cfg.featureToggle.market).toBe(false);
+    expect(cfg.featureToggle.steam).toBe(false);
+  });
+
+  it("upgrade: a config without featureToggle keys keeps the disabled defaults", () => {
+    writeConfig({ httpPort: 23333 });
+    const loaded = StorageSystem.load(CATEGORY, SystemConfig, "config");
+    expect(loaded, "config must load").toBeTruthy();
+    expect(loaded.featureToggle.market).toBe(false);
+    expect(loaded.featureToggle.steam).toBe(false);
+  });
+
+  it("upgrade: explicitly enabled toggles are preserved", () => {
+    writeConfig({ httpPort: 23333, featureToggle: { market: true, steam: true } });
+    const loaded = StorageSystem.load(CATEGORY, SystemConfig, "config");
+    expect(loaded, "config must load").toBeTruthy();
+    expect(loaded.featureToggle.market).toBe(true);
+    expect(loaded.featureToggle.steam).toBe(true);
+  });
+});
+
+describe("SystemConfig.businessMode — deprecated, pinned to false", () => {
+  it("class-level default is false", () => {
+    const cfg = new SystemConfig();
+    expect(cfg.businessMode).toBe(false);
+  });
+
+  it("upgrade: a persisted businessMode=true is clamped to false after load", () => {
+    writeConfig({ httpPort: 23333, businessMode: true });
+    const loaded = StorageSystem.load(CATEGORY, SystemConfig, "config");
+    expect(loaded, "config must load").toBeTruthy();
+    // The loader copies persisted values over the class defaults, so the raw
+    // load result still carries true; the clamp happens at the config seam.
+    expect(loaded.businessMode).toBe(true);
+    // Post-load normalization (see setting.ts normalizeSystemConfig) pins it.
+    loaded.normalizeDeprecatedFields();
+    expect(loaded.businessMode).toBe(false);
   });
 });

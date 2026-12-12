@@ -106,9 +106,20 @@ export default class SystemConfig {
   operationLogRecordSystem = true;
 
   // -----
-  // After it is enabled, you can connect to the redeem.mcsmanager.com platform
-  // to sell instances based on redeem
-  // (this feature may not be available in some countries)
+  // Optional feature toggles. Disabled features hide their frontend entries
+  // AND are rejected by the corresponding panel APIs, so a disabled feature
+  // is enforced server-side, not merely hidden.
+  featureToggle = {
+    // Template market (preset pack browser under /market)
+    market: false,
+    // Steam game server instances (steam/universal, steam/terraria types)
+    steam: false
+  };
+
+  // -----
+  // Deprecated: the redeem/business platform integration has been removed.
+  // The property is kept (pinned to false, persisted values are ignored) so
+  // older config files still parse cleanly. Remove in a future release.
   businessMode = false;
   businessId = "";
   panelId = "";
@@ -155,4 +166,15 @@ export default class SystemConfig {
   // primary source cannot be fetched or parsed. Feature disabled only when
   // BOTH source fields are empty.
   updateSourceUrlFallback = LEGACY_DEFAULT_UPDATE_SOURCE_URL;
+
+  /**
+   * Clamp fields that are deprecated and must never be enabled again.
+   * Called after the persisted config is loaded so older files still parse
+   * cleanly while the removed integrations stay permanently disabled.
+   */
+  public normalizeDeprecatedFields() {
+    // The redeem/business platform integration has been removed; the property
+    // is kept only for config compatibility and is pinned to false.
+    this.businessMode = false;
+  }
 }
