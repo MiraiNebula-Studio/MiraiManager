@@ -3319,5 +3319,10 @@
   "TXT_CODE_sso_client_id": "Client ID",
   "TXT_CODE_sso_client_secret": "Client Secret",
   "TXT_CODE_install_mirai_desc": "输入在 MiraiAccount 注册的应用 Client ID 与 Client Secret，保存后跳转授权页，授权成功即创建超级管理员并登录。",
-  "TXT_CODE_install_mirai_authorize": "跳转 MiraiAccount 授权"
+  "TXT_CODE_install_mirai_authorize": "跳转 MiraiAccount 授权",
+  "TXT_CODE_LOGIN_SWITCH_PASSWORD": "使用账户密码登录",
+  "TXT_CODE_LOGIN_PASSWORD_WARN_TITLE": "密码登录仅限管理员应急使用",
+  "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "面板账户已统一绑定 MiraiAccount，日常请使用上方按钮授权登录；密码登录仅作为管理员应急通道。",
+  "TXT_CODE_super_admin_self_edit": "超级管理员不能修改自己的权限或权限点",
+  "TXT_CODE_sso_unbind_disabled": "账户已统一绑定 MiraiAccount 登录，禁止解绑"
 }

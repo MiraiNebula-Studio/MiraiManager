@@ -184,7 +184,8 @@ const handleSsoUnbind = async (user: BaseUserInfo) => {
     message.success(t("TXT_CODE_SSO_UNBIND_SUCCESS"));
     await fetchData();
   } catch (error: any) {
-    reportErrorMsg(error.message);
+    // Backend now refuses all unbinds (403) — surface the policy message.
+    reportErrorMsg(error.message || t("TXT_CODE_sso_unbind_disabled"));
   }
 };
 
@@ -233,6 +234,20 @@ const userDialog = ref({
         });
         message.success(t("TXT_CODE_c855fc29"));
       } else {
+        // A super administrator cannot change their own privilege level or
+        // permission points (mirrors the backend self-edit guard).
+        const isSelf =
+          formData.value.uuid === appState.userInfo?.uuid &&
+          Number(formData.value.permission) >= 100;
+        const touchesPrivilege =
+          (formData.value as any).permissionPoints !== undefined ||
+          (formData.value.permission !== undefined &&
+            Number(formData.value.permission) < 100);
+        if (isSelf && touchesPrivilege) {
+          message.error(t("TXT_CODE_super_admin_self_edit"));
+          userDialog.value.confirmBtnLoading = false;
+          return;
+        }
         await editUserInfo().execute({
           data: {
             config: formData.value,
@@ -606,13 +621,8 @@ onMounted(async () => {
                           <a-menu-item key="nodes" @click="openNodeDialog(record)">
                             {{ t("TXT_CODE_node_grants") }}
                           </a-menu-item>
-                          <a-menu-item
-                            v-if="appState.settings.ssoEnabled && record.ssoBound"
-                            key="sso_unbind"
-                            @click="showSsoUnbindConfirm(record)"
-                          >
-                            {{ t("TXT_CODE_SSO_UNBIND") }}
-                          </a-menu-item>
+                          <!-- Unbind entry removed: SSO binding is the unified
+                               login identity and may not be detached. -->
                           <a-menu-item key="3" @click="showDeleteConfirm(record)">
                             {{ t("TXT_CODE_ecbd7449") }}
                           </a-menu-item>
