@@ -3184,7 +3184,7 @@
   "TXT_CODE_AUTOUPDATE_WEB_SUCCESS": "Панель обновлена до v{v}. Перезапустите панель вручную, чтобы применить изменения.",
   "TXT_CODE_AUTOUPDATE_WEB_FAILED": "Не удалось запустить обновление панели.",
   "TXT_CODE_AUTOUPDATE_WEB_TITLE": "Обновление панели",
-  "TXT_CODE_AUTOUPDATE_WEB_NOT_CONFIGURED": "Автообновление не настроено (укажите updateSourceUrl)",
+  "TXT_CODE_AUTOUPDATE_WEB_NOT_CONFIGURED": "Автообновление не настроено",
   "TXT_CODE_AUTOUPDATE_WEB_LATEST": "Доступна новая версия: {v}",
   "TXT_CODE_AUTOUPDATE_WEB_NOTES": "Примечания к выпуску",
   "TXT_CODE_AUTOUPDATE_UP_TO_DATE": "Актуально",

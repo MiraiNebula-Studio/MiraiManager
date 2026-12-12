@@ -3169,7 +3169,7 @@
   "TXT_CODE_AUTOUPDATE_WEB_SUCCESS": "อัปเดตแผงเป็น v{v} แล้ว รีสตาร์ทแผงด้วยตนเองเพื่อให้มีผล",
   "TXT_CODE_AUTOUPDATE_WEB_FAILED": "ไม่สามารถเริ่มการอัปเดตแผงควบคุมได้",
   "TXT_CODE_AUTOUPDATE_WEB_TITLE": "อัปเดตแผงควบคุม",
-  "TXT_CODE_AUTOUPDATE_WEB_NOT_CONFIGURED": "ยังไม่ได้ตั้งค่าการอัปเดตอัตโนมัติ (กำหนด updateSourceUrl)",
+  "TXT_CODE_AUTOUPDATE_WEB_NOT_CONFIGURED": "ยังไม่ได้ตั้งค่าการอัปเดตอัตโนมัติ",
   "TXT_CODE_AUTOUPDATE_WEB_LATEST": "มีเวอร์ชันใหม่: {v}",
   "TXT_CODE_AUTOUPDATE_WEB_NOTES": "บันทึกประจำรุ่น",
   "TXT_CODE_AUTOUPDATE_UP_TO_DATE": "เป็นเวอร์ชันล่าสุดแล้ว",

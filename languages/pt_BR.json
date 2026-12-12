@@ -3169,7 +3169,7 @@
   "TXT_CODE_AUTOUPDATE_WEB_SUCCESS": "Painel atualizado para v{v}. Reinicie o painel manualmente para aplicar as alterações.",
   "TXT_CODE_AUTOUPDATE_WEB_FAILED": "Falha ao iniciar a atualização do painel.",
   "TXT_CODE_AUTOUPDATE_WEB_TITLE": "Atualização do painel",
-  "TXT_CODE_AUTOUPDATE_WEB_NOT_CONFIGURED": "A atualização automática não está configurada (defina updateSourceUrl)",
+  "TXT_CODE_AUTOUPDATE_WEB_NOT_CONFIGURED": "A atualização automática não está configurada",
   "TXT_CODE_AUTOUPDATE_WEB_LATEST": "Nova versão disponível: {v}",
   "TXT_CODE_AUTOUPDATE_WEB_NOTES": "Notas da versão",
   "TXT_CODE_AUTOUPDATE_UP_TO_DATE": "Atualizado",

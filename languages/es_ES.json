@@ -3169,7 +3169,7 @@
   "TXT_CODE_AUTOUPDATE_WEB_SUCCESS": "Panel actualizado a v{v}. Reinicie el panel manualmente para aplicar los cambios.",
   "TXT_CODE_AUTOUPDATE_WEB_FAILED": "No se pudo iniciar la actualización del panel.",
   "TXT_CODE_AUTOUPDATE_WEB_TITLE": "Actualización del panel",
-  "TXT_CODE_AUTOUPDATE_WEB_NOT_CONFIGURED": "La actualización automática no está configurada (establece updateSourceUrl)",
+  "TXT_CODE_AUTOUPDATE_WEB_NOT_CONFIGURED": "La actualización automática no está configurada",
   "TXT_CODE_AUTOUPDATE_WEB_LATEST": "Nueva versión disponible: {v}",
   "TXT_CODE_AUTOUPDATE_WEB_NOTES": "Notas de la versión",
   "TXT_CODE_AUTOUPDATE_UP_TO_DATE": "Actualizado",

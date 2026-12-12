@@ -3169,7 +3169,7 @@
   "TXT_CODE_AUTOUPDATE_WEB_SUCCESS": "Panneau mis à jour vers v{v}. Redémarrez le panneau manuellement pour appliquer les modifications.",
   "TXT_CODE_AUTOUPDATE_WEB_FAILED": "Échec du lancement de la mise à jour du panneau.",
   "TXT_CODE_AUTOUPDATE_WEB_TITLE": "Mise à jour du panneau",
-  "TXT_CODE_AUTOUPDATE_WEB_NOT_CONFIGURED": "La mise à jour automatique n'est pas configurée (définir updateSourceUrl)",
+  "TXT_CODE_AUTOUPDATE_WEB_NOT_CONFIGURED": "La mise à jour automatique n'est pas configurée",
   "TXT_CODE_AUTOUPDATE_WEB_LATEST": "Nouvelle version disponible : {v}",
   "TXT_CODE_AUTOUPDATE_WEB_NOTES": "Notes de version",
   "TXT_CODE_AUTOUPDATE_UP_TO_DATE": "À jour",
