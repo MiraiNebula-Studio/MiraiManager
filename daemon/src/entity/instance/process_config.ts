@@ -24,6 +24,19 @@ export class ProcessConfig {
     iProcessConfig.path = path.normalize(iProcessConfig.path);
   }
 
+  // Upstream fix #2400: BigInt values (e.g. smol-toml integersAsBigInt from
+  // velocity.toml round-trips, or converted "<__long__>" values) crash
+  // JSON.stringify with "Do not know how to serialize a BigInt". Serialize
+  // them as their decimal string form instead; non-BigInt output is unchanged.
+  private static safeStringifyReplacer(_key: string, value: any) {
+    if (typeof value === "bigint") return value.toString();
+    return value;
+  }
+
+  private static safeStringify(value: any, space?: number): string {
+    return JSON.stringify(value, ProcessConfig.safeStringifyReplacer, space);
+  }
+
   // Automatically parse the local file according to the type and return the configuration object
   read(): any {
     const text = fs.readFileSync(this.iProcessConfig.path, { encoding: CONFIG_FILE_ENCODE });
@@ -63,12 +76,16 @@ export class ProcessConfig {
       text = yaml.stringify(object);
     }
     if (this.iProcessConfig.type === "toml") {
-      const newObject = JSON.parse(JSON.stringify(object));
+      const newObject = JSON.parse(
+        ProcessConfig.safeStringify(object)
+      );
       const converted = convertTomlWriteValues(newObject);
       text = toml.stringify(converted, { numbersAsFloat: true });
     }
     if (this.iProcessConfig.type === "properties") {
-      const newObject = JSON.parse(JSON.stringify(object));
+      const newObject = JSON.parse(
+        ProcessConfig.safeStringify(object)
+      );
       const converted = convertPropertiesWriteValues(newObject);
       text = properties.stringify(converted, {
         unicode: true
@@ -79,7 +96,9 @@ export class ProcessConfig {
       }
     }
     if (this.iProcessConfig.type === "properties_not_unicode") {
-      const newObject = JSON.parse(JSON.stringify(object));
+      const newObject = JSON.parse(
+        ProcessConfig.safeStringify(object)
+      );
       const converted = convertPropertiesWriteValues(newObject);
       text = properties.stringify(converted, {
         unicode: false
@@ -88,7 +107,7 @@ export class ProcessConfig {
       text = text.replace(/\\\\u/gim, "\\u");
     }
     if (this.iProcessConfig.type === "json") {
-      text = JSON.stringify(object, null, 4);
+      text = ProcessConfig.safeStringify(object, 4);
     }
     if (this.iProcessConfig.type === "txt") {
       text = object.toString();
@@ -121,12 +140,25 @@ function convertPropertiesWriteValues(obj: any): any {
   return obj;
 }
 
+function isPlainTable(obj: any): boolean {
+  // smol-toml parse() returns null-prototype tables ([Object: null prototype]),
+  // whose `.constructor` is undefined — so `obj.constructor === Object` misses
+  // every nested table and leaves raw BigInt values unconverted (upstream
+  // #2400). Accept both plain objects and null-prototype tables here.
+  return (
+    typeof obj === "object" &&
+    obj !== null &&
+    !Array.isArray(obj) &&
+    (obj.constructor === Object || Object.getPrototypeOf(obj) === null)
+  );
+}
+
 function convertTomlReadValues(obj: any): any {
   if (obj == null) return null;
   if (Array.isArray(obj)) {
     return obj.map(convertTomlReadValues);
   }
-  if (typeof obj === "object" && obj.constructor === Object) {
+  if (isPlainTable(obj)) {
     for (const key in obj) {
       obj[key] = convertTomlReadValues(obj[key]);
     }
@@ -149,7 +181,7 @@ function convertTomlWriteValues(obj: any): any {
   if (Array.isArray(obj)) {
     return obj.map(convertTomlWriteValues);
   }
-  if (typeof obj === "object" && obj.constructor === Object) {
+  if (isPlainTable(obj)) {
     for (const key in obj) {
       obj[key] = convertTomlWriteValues(obj[key]);
     }
