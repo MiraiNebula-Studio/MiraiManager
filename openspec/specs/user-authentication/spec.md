@@ -135,19 +135,28 @@ When an account has 2FA enforcement enabled and a stored secret, login and SSO p
 - **THEN** the bind endpoint answers with the need-2FA challenge
 
 ### Requirement: SSO Login
-The system SHALL support federated login via OIDC or OAuth2 with PKCE, storing state, nonce, and code verifier in the session with a bounded time-to-live, validating the state on callback (nonce is additionally checked for OIDC), and deriving the external subject identifier. A callback whose subject is already bound to an account SHALL log that account in; an unbound subject SHALL enter the binding flow. When SSO is enabled and SSO-only mode is configured, password login SHALL be disabled.
+
+The system SHALL support federated login via OIDC or OAuth2 with PKCE, storing state, nonce, and code verifier in the session with a bounded time-to-live, validating the state on callback (nonce is additionally checked for OIDC), and deriving the external subject identifier. A callback whose subject is already bound to an account SHALL log that account in; an unbound subject whose `preferred_username` matches the SSO registration allowlist SHALL be auto-provisioned, bound, and logged in; any other unbound subject SHALL enter the binding flow. When SSO is enabled and SSO-only mode is configured, password login SHALL be disabled and credential-based binding SHALL also be refused.
 
 #### Scenario: Bound subject logs in
+
 - **WHEN** an SSO callback validates and its subject is already bound to an account
 - **THEN** that account is logged in and a session token is issued
 
-#### Scenario: Unbound subject enters binding
-- **WHEN** an SSO callback validates and its subject is not bound to any account
+#### Scenario: Allowlisted unbound subject auto-provisions
+
+- **WHEN** an SSO callback validates for an unbound subject whose username matches the allowlist
+- **THEN** the account is created per the allowlist preset, bound, and logged in
+
+#### Scenario: Unlisted unbound subject enters binding
+
+- **WHEN** an SSO callback validates for an unbound subject not matching the allowlist
 - **THEN** the session enters the pending-bind state and no account is logged in
 
-#### Scenario: Stale or forged callback data is rejected
-- **WHEN** an SSO callback presents state that does not match the session or exceeds the time-to-live
-- **THEN** the login is rejected
+#### Scenario: SSO-only refuses credential binding
+
+- **WHEN** SSO-only mode is enabled and a pending subject attempts username/password binding
+- **THEN** the binding is refused with a localized error
 
 ### Requirement: SSO Account Binding and Unbinding
 The system SHALL let a pending SSO subject bind to an existing account by username and password (plus TOTP code when that account enforces 2FA), or bind to the currently logged-in account without a password, and SHALL refuse binding when the subject or the account is already bound. Only administrators SHALL be able to unbind SSO from an account. Changing identity-critical SSO configuration SHALL unbind all SSO-bound accounts.
