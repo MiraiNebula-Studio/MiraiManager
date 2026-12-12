@@ -8,6 +8,7 @@ import { useMountComponent } from "@/hooks/useMountComponent";
 import { useScreen } from "@/hooks/useScreen";
 import { t } from "@/lang/i18n";
 import { updateUserInstance, userInfoApiAdvanced } from "@/services/apis";
+import { useAppStateStore } from "@/stores/useAppStateStore";
 import { arrayFilter } from "@/tools/array";
 import { reportErrorMsg } from "@/tools/validator";
 import type { LayoutCard } from "@/types";
@@ -24,6 +25,17 @@ const props = defineProps<{
 }>();
 
 const { isPhone } = useScreen();
+
+const appState = useAppStateStore().state;
+// Backend guard (PUT /auth): a super administrator cannot assign instances to
+// their own account — implicit full access makes it redundant and weakens the
+// audit chain. Hide the mutation entries instead of letting the request fail.
+const isSelfSuperAdmin = computed(
+  () =>
+    userUuid === appState.userInfo?.uuid &&
+    (Number(appState.userInfo?.permission) >= 100 ||
+      appState.userInfo?.permissionPoints?.includes("*") === true)
+);
 
 const dataSource = ref<UserInstance[]>([]);
 const { getMetaOrRouteValue } = useLayoutCardTools(props.card);
@@ -186,7 +198,7 @@ const columns = computed(() => {
             <a-button @click="refreshTableData()">
               {{ t("TXT_CODE_b76d94e0") }}
             </a-button>
-            <a-button type="primary" @click="assignApp">
+            <a-button v-if="!isSelfSuperAdmin" type="primary" @click="assignApp">
               {{ t("TXT_CODE_9393b484") }}
             </a-button>
           </template>
@@ -199,7 +211,11 @@ const columns = computed(() => {
             <a-table :scroll="{ x: 'max-content' }" :data-source="dataSource" :columns="columns">
               <template #bodyCell="{ column, record }: AntTableCell">
                 <template v-if="column.key === 'operation'">
-                  <a-popconfirm :title="t('TXT_CODE_71155575')" @confirm="handleDelete(record)">
+                  <a-popconfirm
+                    v-if="!isSelfSuperAdmin"
+                    :title="t('TXT_CODE_71155575')"
+                    @confirm="handleDelete(record)"
+                  >
                     <a-button danger size="large">
                       {{ t("TXT_CODE_ecbd7449") }}
                     </a-button>

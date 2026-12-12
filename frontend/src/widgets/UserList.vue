@@ -189,6 +189,12 @@ const isSelfDelete = (user: BaseUserInfo) => user.uuid === appState.userInfo?.uu
 const isSuperAdminRow = (user: BaseUserInfo) =>
   Number(user.permission) >= 100 || user.permissionPoints?.includes("*") === true;
 
+// Backend guard (PUT /auth/nodes and PUT /auth): a super administrator cannot
+// assign nodes or instances to their own account — implicit full access makes
+// the explicit assignment redundant and weakens the audit chain. Hide the
+// entries instead of letting the request fail.
+const isSelfSuperRow = (user: BaseUserInfo) => isSelfDelete(user) && isSuperAdminRow(user);
+
 const canDeleteUser = (user: BaseUserInfo) => {
   if (isSelfDelete(user) || isSuperAdminRow(user)) return false;
   return adminCount() > 1;
@@ -670,10 +676,18 @@ onMounted(async () => {
                           <a-menu-item key="1" @click="handleEditUser(record)">
                             {{ t("TXT_CODE_236f70aa") }}
                           </a-menu-item>
-                          <a-menu-item key="2" @click="handleToUserResources(record)">
+                          <a-menu-item
+                            v-if="!isSelfSuperRow(record)"
+                            key="2"
+                            @click="handleToUserResources(record)"
+                          >
                             {{ t("TXT_CODE_4d934e3a") }}
                           </a-menu-item>
-                          <a-menu-item key="nodes" @click="openNodeDialog(record)">
+                          <a-menu-item
+                            v-if="!isSelfSuperRow(record)"
+                            key="nodes"
+                            @click="openNodeDialog(record)"
+                          >
                             {{ t("TXT_CODE_node_grants") }}
                           </a-menu-item>
                           <!-- Unbind entry removed: SSO binding is the unified
