@@ -10,8 +10,7 @@ import {
   deleteUser as deleteUserApi,
   editUserInfo,
   getUserInfo,
-  remoteNodeList,
-  ssoUnbind as ssoUnbindApi
+  remoteNodeList
 } from "@/services/apis";
 import { useAppStateStore } from "@/stores/useAppStateStore";
 import { reportErrorMsg } from "@/tools/validator";
@@ -178,32 +177,40 @@ const handleDeleteUser = async (user: BaseUserInfo) => {
   await deleteUser([user.uuid]);
 };
 
+// Mirror of the backend DELETE /auth guards (manage_user_router.ts): a
+// caller cannot delete their own account, any super administrator, or the
+// last administrator — render the entry only when the request could pass,
+// per the conditional-gating-over-disabled-display doctrine.
+const adminCount = () =>
+  (dataSource.value ?? []).filter(
+    (u) => Number(u.permission) >= 10 || u.permissionPoints?.includes("*") === true
+  ).length;
+const isSelfDelete = (user: BaseUserInfo) => user.uuid === appState.userInfo?.uuid;
+const isSuperAdminRow = (user: BaseUserInfo) =>
+  Number(user.permission) >= 100 || user.permissionPoints?.includes("*") === true;
+
+const canDeleteUser = (user: BaseUserInfo) => {
+  if (isSelfDelete(user) || isSuperAdminRow(user)) return false;
+  return adminCount() > 1;
+};
+
+const canBatchDelete = () => {
+  const list = selectedUsers.value
+    .map((uuid) => (dataSource.value ?? []).find((u) => u.uuid === uuid))
+    .filter((u): u is BaseUserInfo => !!u);
+  if (list.length === 0) return true;
+  if (list.some((u) => isSelfDelete(u) || isSuperAdminRow(u))) return false;
+  const deletingAdmins = list.filter(
+    (u) => Number(u.permission) >= 10 || u.permissionPoints?.includes("*") === true
+  ).length;
+  return adminCount() - deletingAdmins > 0;
+};
+
 const handleBatchDelete = async () => {
   if (selectedUsers.value.length === 0) {
     return message.warn(t("TXT_CODE_d78ad17a"));
   }
   await deleteUser(selectedUsers.value);
-};
-
-const handleSsoUnbind = async (user: BaseUserInfo) => {
-  try {
-    const { execute } = ssoUnbindApi();
-    await execute({ data: { uuid: user.uuid } });
-    message.success(t("TXT_CODE_SSO_UNBIND_SUCCESS"));
-    await fetchData();
-  } catch (error: any) {
-    // Backend now refuses all unbinds (403) — surface the policy message.
-    reportErrorMsg(error.message || t("TXT_CODE_sso_unbind_disabled"));
-  }
-};
-
-const showSsoUnbindConfirm = (user: BaseUserInfo) => {
-  Modal.confirm({
-    title: t("TXT_CODE_SSO_UNBIND_CONFIRM", { userName: user.userName } as any),
-    okType: "danger",
-    onOk: () => handleSsoUnbind(user),
-    maskClosable: true
-  });
 };
 
 const showDeleteConfirm = (user: BaseUserInfo) => {
@@ -243,17 +250,41 @@ const userDialog = ref({
         });
         message.success(t("TXT_CODE_c855fc29"));
       } else {
-        // A super administrator cannot change their own privilege level or
-        // permission points (mirrors the backend self-edit guard).
-        const isSelf =
-          formData.value.uuid === appState.userInfo?.uuid &&
-          Number(formData.value.permission) >= 100;
+        // Mirror of the backend PUT /auth guards (user_overview_router.ts):
+        // nobody may edit a super administrator unless they are one, a super
+        // administrator cannot change their own privilege level/points, and
+        // promotion is refused once a super administrator already exists.
+        // Frontend checks here keep the dialog honest; the backend stays the
+        // authority.
+        const targetIsSuper =
+          Number(formData.value.permission) >= 100 ||
+          (formData.value as any).permissionPoints?.includes("*") === true;
+        const callerIsSuper =
+          Number(appState.userInfo?.permission) >= 100 ||
+          appState.userInfo?.permissionPoints?.includes("*") === true;
         const touchesPrivilege =
           (formData.value as any).permissionPoints !== undefined ||
           (formData.value.permission !== undefined &&
-            Number(formData.value.permission) < 100);
-        if (isSelf && touchesPrivilege) {
+            Number(formData.value.permission) !==
+              Number(appState.userInfo && formData.value.uuid === appState.userInfo.uuid
+                ? appState.userInfo.permission
+                : formData.value.permission));
+        if (targetIsSuper && !callerIsSuper) {
+          message.error(t("TXT_CODE_super_admin_protected"));
+          userDialog.value.confirmBtnLoading = false;
+          return;
+        }
+        if (
+          targetIsSuper &&
+          formData.value.uuid === appState.userInfo?.uuid &&
+          touchesPrivilege
+        ) {
           message.error(t("TXT_CODE_super_admin_self_edit"));
+          userDialog.value.confirmBtnLoading = false;
+          return;
+        }
+        if (targetIsSuper && callerIsSuper && formData.value.uuid !== appState.userInfo?.uuid) {
+          message.error(t("TXT_CODE_super_admin_unique"));
           userDialog.value.confirmBtnLoading = false;
           return;
         }
@@ -551,7 +582,7 @@ onMounted(async () => {
                   <a-menu-item key="1" @click="handleAddUser">
                     {{ t("TXT_CODE_e83ffa03") }}
                   </a-menu-item>
-                  <a-menu-item key="2" @click="handleBatchDelete()">
+                  <a-menu-item v-if="canBatchDelete()" key="2" @click="handleBatchDelete()">
                     {{ t("TXT_CODE_ecbd7449") }}
                   </a-menu-item>
                 </a-menu>
@@ -647,7 +678,11 @@ onMounted(async () => {
                           </a-menu-item>
                           <!-- Unbind entry removed: SSO binding is the unified
                                login identity and may not be detached. -->
-                          <a-menu-item key="3" @click="showDeleteConfirm(record)">
+                          <a-menu-item
+                            v-if="canDeleteUser(record)"
+                            key="3"
+                            @click="showDeleteConfirm(record)"
+                          >
                             {{ t("TXT_CODE_ecbd7449") }}
                           </a-menu-item>
                         </a-menu>
