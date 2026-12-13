@@ -1,8 +1,18 @@
 name: Release Build
 
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing v* tag to build and release (defaults to the latest v* tag)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -10,6 +20,15 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Resolve release tag
+        id: tag
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Releasing tag: $TAG"
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -27,9 +46,9 @@ jobs:
         run: wget --input-file=lib-urls.txt --directory-prefix=production-code/daemon/lib/
 
       - name: Create update packages and manifest
-        run: node scripts/build-release-update-packages.mjs --tag "${GITHUB_REF_NAME}"
+        run: node scripts/build-release-update-packages.mjs --tag "${{ steps.tag.outputs.tag }}"
         env:
-          RELEASE_BODY: ${{ github.event.release.body }}
+          RELEASE_BODY: "MiraiManager ${{ steps.tag.outputs.tag }}"
 
       - name: Create linux and windows build
         run: |
@@ -51,9 +70,6 @@ jobs:
           wget https://nodejs.org/download/release/latest-v22.x/win-x64/node.exe -O dist_windows/daemon/node_app.exe
           cp dist_windows/daemon/node_app.exe dist_windows/web/node_app.exe
 
-      - name: Download MCSManager Desktop to windows build
-        run: wget https://github.com/MCSManager/MCSManager-Desktop/releases/latest/download/mcsmanager-desktop.exe -O dist_windows/mcsmanager-desktop.exe
-
       - name: Create archive
         run: |
           mv dist_linux/ mcsmanager/
@@ -62,13 +78,14 @@ jobs:
           rm -rf mcsmanager/
           mv dist_windows/ mcsmanager/
           zip -r mcsmanager_windows_release.zip mcsmanager/
-          # desktop launcher ships in the full windows package only
-          rm mcsmanager/mcsmanager-desktop.exe
           zip -r mcsmanager_windows_daemon_only_release.zip mcsmanager/ -x "mcsmanager/web/*"
 
-      - name: Upload assets to release
+      - name: Create GitHub release and upload assets
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
           files: |
             mcsmanager_windows_release.zip
             mcsmanager_windows_daemon_only_release.zip
@@ -77,3 +94,4 @@ jobs:
             mcsmanager_daemon_update.tar.gz
             mcsmanager_web_update.tar.gz
             mcsmanager_update_manifest.json
+            prod-scripts/setup.sh
