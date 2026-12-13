@@ -297,11 +297,13 @@ export const connectNode = useDefineApi<
 });
 
 export interface SsoPublicConfig {
+  // Disabled state: the panel answers { enabled: false } instead of null
+  // (a null body would surface as HTTP 500 through the response protocol).
   enabled: boolean;
-  onlyMode: boolean;
-  autoRedirect: boolean;
-  providerName: string;
-  iconUrl: string;
+  onlyMode?: boolean;
+  autoRedirect?: boolean;
+  providerName?: string;
+  iconUrl?: string;
 }
 
 export const ssoConfig = useDefineApi<any, SsoPublicConfig | null>({

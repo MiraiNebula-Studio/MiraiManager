@@ -122,12 +122,17 @@ router.get(
   }
 );
 
-// [Public] Return SSO configuration (no secrets)
+// [Public] Return SSO configuration (no secrets). When SSO is disabled the
+// response is an explicit disabled object rather than null: the response
+// protocol middleware maps a null body to HTTP 500 ("processing failed"),
+// and the login card polls this endpoint on every visit, so a plain
+// disabled state must not look like a server error.
 router.get(
   "/config",
   permission({ token: false, level: null, speedLimit: false }),
   async (ctx: Koa.ParameterizedContext) => {
-    ctx.body = getPublicSsoConfig();
+    const config = getPublicSsoConfig();
+    ctx.body = config ?? { enabled: false };
   }
 );
 
