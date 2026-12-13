@@ -34,13 +34,19 @@ function mayGrantPoints(caller: any, points: string[] | undefined): boolean {
 router.post(
   "/",
   permission({ level: ROLE.ADMIN }),
-  validator({ body: { username: String, password: String, permission: Number } }),
+  validator({ body: { username: String, password: String, permission: Number, reserved: Boolean } }),
   async (ctx: Koa.ParameterizedContext) => {
     const userName = String(ctx.request.body.username);
     const passWord = String(ctx.request.body.password);
     const permission = Number(ctx.request.body.permission);
     const points: string[] | undefined = ctx.request.body.permissionPoints;
-    if (!userSystem.validatePassword(passWord))
+    const reserved = ctx.request.body.reserved === true;
+    // Reserved placeholders are created passwordless: their MiraiAccount
+    // owner sets credentials at first SSO login (activation), and the
+    // credential-login policy refuses reserved accounts anyway. Only a
+    // non-reserved account (potential rescue credential) must pass the
+    // password policy.
+    if (!reserved && !userSystem.validatePassword(passWord))
       throw new Error($t("TXT_CODE_router.user.invalidPassword"));
     if (userSystem.existUserName(userName))
       throw new Error($t("TXT_CODE_router.user.existsUserName"));
@@ -62,12 +68,11 @@ router.post(
     ctx.body = created;
     if (created && typeof created === "object" && "uuid" in created) {
       const newUuid = (created as { uuid: string }).uuid;
-      // Reserved placeholder flag: passthrough on create (the editor requires
-      // a policy-passing password even for placeholders; the reserved gate
-      // makes it unusable while the flag is set).
-      const reserved = ctx.request.body.reserved;
-      if (reserved != null) {
-        await userSystem.edit(newUuid, { reserved: Boolean(reserved) });
+      // Reserved placeholder flag: passthrough on create (see the password
+      // check above — reserved accounts are created passwordless).
+      const reservedEdit = ctx.request.body.reserved;
+      if (reservedEdit != null) {
+        await userSystem.edit(newUuid, { reserved: Boolean(reservedEdit) });
       }
       if (points) {
         await userSystem.edit(newUuid, { permissionPoints: points });

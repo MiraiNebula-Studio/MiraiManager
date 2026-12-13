@@ -248,7 +248,9 @@ const userDialog = ref({
         await addUserApi().execute({
           data: {
             username: formData.value.userName,
-            password: formData.value.passWord!,
+            // Reserved placeholders ship passwordless; only a rescue account
+            // (reserved off) carries a credential.
+            password: (formData.value as any).reserved ? "" : formData.value.passWord!,
             permission: formData.value.permission,
             permissionPoints: (formData.value as any).permissionPoints,
             reserved: (formData.value as any).reserved === true
@@ -343,9 +345,12 @@ const addUserRules: Record<string, Rule[]> = {
   ...baseRules,
   passWord: [
     {
-      min: 9,
-      max: 36,
+      // Reserved placeholders are created passwordless: the MiraiAccount
+      // owner sets credentials on first SSO login (activation), and the
+      // credential-login policy refuses reserved accounts anyway. Skip the
+      // password rule unless this new account keeps a password (rescue).
       validator: async (_rule: Rule, value: string) => {
+        if ((formData.value as any).reserved) return;
         if (!PASSWORD_REGEX.test(value)) throw new Error(t("TXT_CODE_6032f5a3"));
       },
       trigger: "blur"
@@ -509,10 +514,22 @@ onMounted(async () => {
             {{ t("TXT_CODE_reserved_switch_desc") }}
           </a-typography-text>
         </a-typography-paragraph>
-        <a-switch v-model:checked="(formData as any).reserved" />
+        <a-switch
+          v-model:checked="(formData as any).reserved"
+          @change="
+            (checked: any) => {
+              if (isAddMode && checked) formData.passWord = '';
+            }
+          "
+        />
       </a-form-item>
 
-      <a-form-item :required="isAddMode" name="passWord" :label="t('TXT_CODE_551b0348')">
+      <a-form-item
+        v-if="!isAddMode || !(formData as any).reserved"
+        :required="isAddMode"
+        name="passWord"
+        :label="t('TXT_CODE_551b0348')"
+      >
         <a-typography-paragraph>
           <a-typography-text type="secondary">
             {{ !isAddMode ? t("TXT_CODE_af1f921d") : t("TXT_CODE_1f2062c7") }}

@@ -130,7 +130,13 @@ const showOobePassword = ref(false);
 
 onMounted(async () => {
   await updatePanelStatus();
-  if (route.query.sso_password_setup === "1") showOobePassword.value = true;
+  if (route.query.sso_password_setup === "1") {
+    showOobePassword.value = true;
+    // The callback runs after the super admin already exists, so the
+    // install-state gate would otherwise show step 1 as "already
+    // installed". The OOBE password card IS the remaining install work.
+    step.value = 3;
+  }
 });
 
 const submitOobePassword = async () => {

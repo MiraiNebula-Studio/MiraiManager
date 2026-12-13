@@ -187,3 +187,44 @@ describe("reserved users — un-reserve credential rule (PUT /auth)", () => {
     expect(vi.mocked(register)).not.toHaveBeenCalled();
   });
 });
+
+describe("reserved users — passwordless reserved create (POST /auth)", () => {
+  it("accepts an empty password when reserved=true", async () => {
+    const ctx = makeCtx({
+      username: "place1",
+      password: "",
+      permission: 1,
+      reserved: true
+    });
+    await dispatch(manageRouter, "POST", "/auth", ctx);
+    const { register } = await import("../service/passport_service");
+    expect(vi.mocked(register)).toHaveBeenCalledWith(
+      expect.anything(),
+      "place1",
+      "",
+      1
+    );
+  });
+
+  it("still rejects an empty password for a normal (rescue) account", async () => {
+    // Make the password policy strict for this case only: an empty password
+    // must fail for a non-reserved account.
+    vi.mocked(userSystem.validatePassword).mockImplementation(
+      (p?: string) => !!p && p.length >= 9
+    );
+    try {
+      const ctx = makeCtx({
+        username: "normal1",
+        password: "",
+        permission: 1,
+        reserved: false
+      });
+      await expect(dispatch(manageRouter, "POST", "/auth", ctx)).rejects.toThrow(
+        "bad password"
+      );
+      expect(vi.mocked(userSystem.create)).not.toHaveBeenCalled();
+    } finally {
+      vi.mocked(userSystem.validatePassword).mockImplementation(() => true);
+    }
+  });
+});
