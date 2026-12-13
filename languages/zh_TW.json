@@ -3041,7 +3041,7 @@
   "TXT_CODE_SSO_CLIENT_ID_DESC": "身分提供商提供的 Client ID。",
   "TXT_CODE_SSO_CLIENT_SECRET_DESC": "身分提供商提供的 Client Secret。",
   "TXT_CODE_SSO_CALLBACK_URL": "回呼位址",
-  "TXT_CODE_SSO_CALLBACK_URL_DESC": "OAuth2 重新導向 URI。留空則根據面板位址自動產生。必須與身分提供商中設定的重新導向 URI 一致。",
+  "TXT_CODE_SSO_CALLBACK_URL_DESC": "OIDC 重新導向 URI。留空則根據面板位址自動產生。必須與 MiraiAccount 中設定的重新導向 URI 一致。",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "SSO 身分設定變更",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "你正在修改 SSO 的關鍵身分識別設定 (協定類型、Issuer 位址、Userinfo URL 或使用者 ID 欄位)。儲存後，所有已綁定 SSO 的使用者將被自動解除綁定，需要重新綁定第三方帳號。是否繼續？",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "或",
