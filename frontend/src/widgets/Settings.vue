@@ -83,10 +83,7 @@ const appState = useAppStateStore().state;
 const marketEnabled = computed(() => !!appState.settings?.featureToggle?.market);
 
 const ssoSnapshot = ref({
-  ssoType: "",
-  ssoIssuer: "",
-  ssoUserinfoUrl: "",
-  ssoUserIdField: ""
+  ssoIssuer: ""
 });
 
 /** Current sidebar position choice; persisted in layout config theme. */
@@ -318,7 +315,7 @@ const ssoMode = computed({
   get(): string {
     const fd = formData.value as any;
     if (!fd?.ssoEnabled) return "disabled";
-    return fd.ssoType === "oauth2" ? "oauth2" : "oidc";
+    return "oidc"; // Third-party sign-in is exclusively MiraiAccount (OIDC)
   },
   set(val: string) {
     const fd = formData.value as any;
@@ -327,7 +324,7 @@ const ssoMode = computed({
       fd.ssoEnabled = false;
     } else {
       fd.ssoEnabled = true;
-      fd.ssoType = val;
+      fd.ssoType = "oidc";
     }
   }
 });
@@ -336,14 +333,7 @@ const isSsoIdentityChanged = (): boolean => {
   const fd = formData.value as any;
   if (!fd) return false;
   const snap = ssoSnapshot.value;
-  const curType = fd.ssoType || "oidc";
-  if (curType !== snap.ssoType) return true;
-  if (curType === "oidc" && (fd.ssoIssuer || "") !== snap.ssoIssuer) return true;
-  if (curType === "oauth2") {
-    if ((fd.ssoUserinfoUrl || "") !== snap.ssoUserinfoUrl) return true;
-    if ((fd.ssoUserIdField || "id") !== snap.ssoUserIdField) return true;
-  }
-  return false;
+  return (fd.ssoIssuer || "") !== snap.ssoIssuer;
 };
 
 const doSubmitSso = async () => {
@@ -351,10 +341,7 @@ const doSubmitSso = async () => {
   const fd = formData.value as any;
   if (fd) {
     ssoSnapshot.value = {
-      ssoType: fd.ssoType || "oidc",
-      ssoIssuer: fd.ssoIssuer || "",
-      ssoUserinfoUrl: fd.ssoUserinfoUrl || "",
-      ssoUserIdField: fd.ssoUserIdField || "id"
+      ssoIssuer: fd.ssoIssuer || ""
     };
   }
 };
@@ -365,14 +352,8 @@ const submitSso = async () => {
     if (!fd.ssoClientId?.trim()) {
       return message.error(t("TXT_CODE_SSO_ENABLE_REQUIRES_CONFIG"));
     }
-    if (fd.ssoType === "oauth2") {
-      if (!fd.ssoAuthorizeUrl?.trim() || !fd.ssoTokenUrl?.trim() || !fd.ssoUserinfoUrl?.trim()) {
-        return message.error(t("TXT_CODE_SSO_OAUTH2_REQUIRES_URLS"));
-      }
-    } else {
-      if (!fd.ssoIssuer?.trim()) {
-        return message.error(t("TXT_CODE_SSO_ENABLE_REQUIRES_CONFIG"));
-      }
+    if (!fd.ssoIssuer?.trim()) {
+      return message.error(t("TXT_CODE_SSO_ENABLE_REQUIRES_CONFIG"));
     }
   }
   if (isSsoIdentityChanged()) {
@@ -462,10 +443,7 @@ onMounted(async () => {
   formData.value = res.value!;
   const fd = formData.value as any;
   ssoSnapshot.value = {
-    ssoType: fd.ssoType || "oidc",
-    ssoIssuer: fd.ssoIssuer || "",
-    ssoUserinfoUrl: fd.ssoUserinfoUrl || "",
-    ssoUserIdField: fd.ssoUserIdField || "id"
+    ssoIssuer: fd.ssoIssuer || ""
   };
   if (cfg?.theme?.logoImage) {
     formData.value.logoUrl = cfg.theme.logoImage;
@@ -1211,13 +1189,12 @@ onUnmounted(() => {
                         {{ t("TXT_CODE_718c9310") }}
                       </a-select-option>
                       <a-select-option value="oidc">OpenID Connect (OIDC)</a-select-option>
-                      <a-select-option value="oauth2">OAuth 2.0</a-select-option>
                     </a-select>
                   </a-form-item>
 
                   <template v-if="(formData as any).ssoEnabled">
-                    <!-- OIDC-specific: Issuer URL -->
-                    <a-form-item v-if="ssoMode === 'oidc'">
+                    <!-- OIDC (MiraiAccount): Issuer URL -->
+                    <a-form-item>
                       <a-typography-title :level="5">
                         {{ t("TXT_CODE_SSO_ISSUER") }}
                       </a-typography-title>
@@ -1227,82 +1204,9 @@ onUnmounted(() => {
                       <a-input
                         v-model:value="(formData as any).ssoIssuer"
                         style="max-width: 480px"
-                        placeholder="https://accounts.example.com"
+                        placeholder="https://account.mirainebula.top"
                       />
                     </a-form-item>
-
-                    <!-- OAuth 2.0-specific fields -->
-                    <template v-if="ssoMode === 'oauth2'">
-                      <a-form-item>
-                        <a-typography-title :level="5">
-                          {{ t("TXT_CODE_SSO_AUTHORIZE_URL") }}
-                        </a-typography-title>
-                        <a-typography-paragraph type="secondary">
-                          {{ t("TXT_CODE_SSO_AUTHORIZE_URL_DESC") }}
-                        </a-typography-paragraph>
-                        <a-input
-                          v-model:value="(formData as any).ssoAuthorizeUrl"
-                          style="max-width: 480px"
-                          placeholder="https://github.com/login/oauth/authorize"
-                        />
-                      </a-form-item>
-
-                      <a-form-item>
-                        <a-typography-title :level="5">
-                          {{ t("TXT_CODE_SSO_TOKEN_URL") }}
-                        </a-typography-title>
-                        <a-typography-paragraph type="secondary">
-                          {{ t("TXT_CODE_SSO_TOKEN_URL_DESC") }}
-                        </a-typography-paragraph>
-                        <a-input
-                          v-model:value="(formData as any).ssoTokenUrl"
-                          style="max-width: 480px"
-                          placeholder="https://github.com/login/oauth/access_token"
-                        />
-                      </a-form-item>
-
-                      <a-form-item>
-                        <a-typography-title :level="5">
-                          {{ t("TXT_CODE_SSO_USERINFO_URL") }}
-                        </a-typography-title>
-                        <a-typography-paragraph type="secondary">
-                          {{ t("TXT_CODE_SSO_USERINFO_URL_DESC") }}
-                        </a-typography-paragraph>
-                        <a-input
-                          v-model:value="(formData as any).ssoUserinfoUrl"
-                          style="max-width: 480px"
-                          placeholder="https://api.github.com/user"
-                        />
-                      </a-form-item>
-
-                      <a-form-item>
-                        <a-typography-title :level="5">
-                          {{ t("TXT_CODE_SSO_USER_ID_FIELD") }}
-                        </a-typography-title>
-                        <a-typography-paragraph type="secondary">
-                          {{ t("TXT_CODE_SSO_USER_ID_FIELD_DESC") }}
-                        </a-typography-paragraph>
-                        <a-input
-                          v-model:value="(formData as any).ssoUserIdField"
-                          style="max-width: 320px"
-                          placeholder="id"
-                        />
-                      </a-form-item>
-
-                      <a-form-item>
-                        <a-typography-title :level="5">
-                          {{ t("TXT_CODE_SSO_SCOPES") }}
-                        </a-typography-title>
-                        <a-typography-paragraph type="secondary">
-                          {{ t("TXT_CODE_SSO_SCOPES_DESC") }}
-                        </a-typography-paragraph>
-                        <a-input
-                          v-model:value="(formData as any).ssoScopes"
-                          style="max-width: 320px"
-                          placeholder="read:user"
-                        />
-                      </a-form-item>
-                    </template>
 
                     <a-form-item>
                       <a-typography-title :level="5">Client ID</a-typography-title>
@@ -1326,27 +1230,6 @@ onUnmounted(() => {
                         style="max-width: 480px"
                         :placeholder="t('TXT_CODE_4d6e44c')"
                       />
-                    </a-form-item>
-
-                    <a-form-item>
-                      <a-typography-title :level="5">
-                        {{ t("TXT_CODE_b25b5335") }}
-                      </a-typography-title>
-                      <a-typography-paragraph type="secondary">
-                        {{ t("TXT_CODE_9a26aa70") }}
-                      </a-typography-paragraph>
-                      <a-select
-                        v-model:value="(formData as any).ssoTokenAuthMethod"
-                        style="max-width: 320px"
-                      >
-                        <a-select-option value="auto">{{ t("TXT_CODE_dc8de4ff") }}</a-select-option>
-                        <a-select-option value="client_secret_basic">
-                          client_secret_basic
-                        </a-select-option>
-                        <a-select-option value="client_secret_post">
-                          client_secret_post
-                        </a-select-option>
-                      </a-select>
                     </a-form-item>
 
                     <a-form-item>

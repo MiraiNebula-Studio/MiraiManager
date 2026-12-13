@@ -135,18 +135,12 @@ router.put(
     }
 
     // Snapshot identity-critical SSO fields before applying changes
-    const prevSsoType = systemConfig.ssoType || "oidc";
     const prevSsoIssuer = systemConfig.ssoIssuer;
-    const prevSsoUserinfoUrl = systemConfig.ssoUserinfoUrl;
-    const prevSsoUserIdField = systemConfig.ssoUserIdField || "id";
 
-    // SSO type
-    if (config.ssoType != null) {
-      const t = String(config.ssoType);
-      if (t !== "oidc" && t !== "oauth2") throw new Error("ssoType must be 'oidc' or 'oauth2'");
-      systemConfig.ssoType = t;
-    }
-    const ssoType = systemConfig.ssoType || "oidc";
+    // SSO protocol is fixed to OIDC (MiraiAccount); the generic OAuth 2.0
+    // mode has been retired. Legacy ssoType values in stored config are
+    // normalized to "oidc" at load time, so no type validation is needed here.
+    systemConfig.ssoType = "oidc";
 
     // SSO Token Endpoint client authentication method
     if (config.ssoTokenAuthMethod != null) {
@@ -159,7 +153,7 @@ router.put(
       systemConfig.ssoTokenAuthMethod = m;
     }
 
-    // SSO core fields
+    // SSO core fields (OIDC / MiraiAccount only)
     {
       const wantEnable =
         config.ssoEnabled != null ? Boolean(config.ssoEnabled) : systemConfig.ssoEnabled;
@@ -169,94 +163,45 @@ router.put(
         ? String(config.ssoClientSecret)
         : systemConfig.ssoClientSecret;
 
-      if (ssoType === "oidc") {
-        const issuer = config.ssoIssuer != null ? String(config.ssoIssuer) : systemConfig.ssoIssuer;
-        if (issuer && !issuer.startsWith("https://")) {
-          throw new Error("SSO Issuer URL must use the https protocol");
-        }
-        if (wantEnable && (!issuer?.trim() || !clientId?.trim() || !clientSecret?.trim())) {
-          throw new Error(
-            "Cannot enable SSO (OIDC): Issuer, Client ID, and Client Secret are required"
-          );
-        }
-        const oidcCredentialsChanged =
-          issuer !== systemConfig.ssoIssuer ||
-          clientId !== systemConfig.ssoClientId ||
-          clientSecret !== systemConfig.ssoClientSecret;
-        const needVerify =
-          wantEnable &&
-          Boolean(issuer?.trim() && clientId?.trim() && clientSecret?.trim()) &&
-          (!systemConfig.ssoEnabled || oidcCredentialsChanged);
-        if (needVerify) {
-          const { verifyIssuer } = require("../service/sso_service");
-          await verifyIssuer(issuer, clientId, clientSecret);
-        }
-        if (config.ssoIssuer != null) systemConfig.ssoIssuer = issuer;
-      } else {
-        // OAuth 2.0
-        const authorizeUrl =
-          config.ssoAuthorizeUrl != null
-            ? String(config.ssoAuthorizeUrl)
-            : systemConfig.ssoAuthorizeUrl;
-        const tokenUrl =
-          config.ssoTokenUrl != null ? String(config.ssoTokenUrl) : systemConfig.ssoTokenUrl;
-        const userinfoUrl =
-          config.ssoUserinfoUrl != null
-            ? String(config.ssoUserinfoUrl)
-            : systemConfig.ssoUserinfoUrl;
-
-        const validateUrl = (url: string, name: string) => {
-          if (url && !url.startsWith("https://") && !url.startsWith("http://")) {
-            throw new Error(`SSO ${name} must use http(s) protocol`);
-          }
-        };
-        validateUrl(authorizeUrl, "Authorize URL");
-        validateUrl(tokenUrl, "Token URL");
-        validateUrl(userinfoUrl, "Userinfo URL");
-
-        if (
-          wantEnable &&
-          (!authorizeUrl?.trim() ||
-            !tokenUrl?.trim() ||
-            !userinfoUrl?.trim() ||
-            !clientId?.trim() ||
-            !clientSecret?.trim())
-        ) {
-          throw new Error(
-            "Cannot enable SSO (OAuth 2.0): Authorize URL, Token URL, Userinfo URL, Client ID, and Client Secret are required"
-          );
-        }
-
-        if (config.ssoAuthorizeUrl != null) systemConfig.ssoAuthorizeUrl = authorizeUrl;
-        if (config.ssoTokenUrl != null) systemConfig.ssoTokenUrl = tokenUrl;
-        if (config.ssoUserinfoUrl != null) systemConfig.ssoUserinfoUrl = userinfoUrl;
+      const issuer = config.ssoIssuer != null ? String(config.ssoIssuer) : systemConfig.ssoIssuer;
+      if (issuer && !issuer.startsWith("https://")) {
+        throw new Error("SSO Issuer URL must use the https protocol");
       }
+      if (wantEnable && (!issuer?.trim() || !clientId?.trim() || !clientSecret?.trim())) {
+        throw new Error(
+          "Cannot enable SSO (OIDC): Issuer, Client ID, and Client Secret are required"
+        );
+      }
+      const oidcCredentialsChanged =
+        issuer !== systemConfig.ssoIssuer ||
+        clientId !== systemConfig.ssoClientId ||
+        clientSecret !== systemConfig.ssoClientSecret;
+      const needVerify =
+        wantEnable &&
+        Boolean(issuer?.trim() && clientId?.trim() && clientSecret?.trim()) &&
+        (!systemConfig.ssoEnabled || oidcCredentialsChanged);
+      if (needVerify) {
+        const { verifyIssuer } = require("../service/sso_service");
+        await verifyIssuer(issuer, clientId, clientSecret);
+      }
+      if (config.ssoIssuer != null) systemConfig.ssoIssuer = issuer;
 
       if (config.ssoEnabled != null) systemConfig.ssoEnabled = wantEnable;
       if (config.ssoClientId != null) systemConfig.ssoClientId = clientId;
       if (config.ssoClientSecret) systemConfig.ssoClientSecret = clientSecret;
     }
 
-    if (config.ssoUserIdField != null)
-      systemConfig.ssoUserIdField = String(config.ssoUserIdField) || "id";
-
     // Unbind all SSO users when identity-critical fields change
     {
-      const typeChanged = systemConfig.ssoType !== prevSsoType;
-      const issuerChanged = ssoType === "oidc" && systemConfig.ssoIssuer !== prevSsoIssuer;
-      const userinfoChanged =
-        ssoType === "oauth2" && systemConfig.ssoUserinfoUrl !== prevSsoUserinfoUrl;
-      const userIdFieldChanged =
-        ssoType === "oauth2" && systemConfig.ssoUserIdField !== prevSsoUserIdField;
+      const issuerChanged = systemConfig.ssoIssuer !== prevSsoIssuer;
 
-      if (typeChanged || issuerChanged || userinfoChanged || userIdFieldChanged) {
+      if (issuerChanged) {
         const count = await userSystem.unbindAllSso();
         if (count > 0) {
           logger.warn(`[SSO] Identity-critical config changed, unbound ${count} SSO user(s).`);
         }
       }
     }
-    if (config.ssoScopes != null) systemConfig.ssoScopes = String(config.ssoScopes);
     if (config.ssoOnlyMode != null) systemConfig.ssoOnlyMode = Boolean(config.ssoOnlyMode);
     if (config.ssoAutoRedirect != null)
       systemConfig.ssoAutoRedirect = Boolean(config.ssoAutoRedirect);

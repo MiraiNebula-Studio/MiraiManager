@@ -53,9 +53,11 @@ import { systemConfig } from "../setting";
 function makeCallbackCtx(): any {
   return {
     // Callback validates session state pinned at /authorize: seed it directly.
+    // OIDC-only since the OAuth 2.0 mode was retired: the nonce is required.
     session: {
       save: vi.fn(),
       ssoState: "st",
+      ssoNonce: "no",
       ssoCodeVerifier: "cv",
       ssoRedirectUri: "http://panel/api/auth/sso/callback",
       ssoTimestamp: Date.now()
@@ -95,11 +97,11 @@ beforeEach(() => {
 describe("sso_router — registration allowlist provisioning", () => {
   it("allowlisted username auto-provisions with the preset", async () => {
     (systemConfig as any).ssoEnabled = true;
-    (systemConfig as any).ssoType = "oauth2";
+    (systemConfig as any).ssoType = "oidc";
     (systemConfig as any).ssoAllowlist = [
       { userName: "alice", permission: 5, permissionPoints: ["instance:operate"], nodes: ["d1"] }
     ];
-    ssoMocks.handleOAuth2Callback.mockResolvedValue({
+    ssoMocks.handleOIDCCallback.mockResolvedValue({
       sub: "oauth2:42",
       claims: { sub: "42", preferred_username: "alice" }
     });
@@ -115,9 +117,9 @@ describe("sso_router — registration allowlist provisioning", () => {
 
   it("unlisted username is refused without provisioning", async () => {
     (systemConfig as any).ssoEnabled = true;
-    (systemConfig as any).ssoType = "oauth2";
+    (systemConfig as any).ssoType = "oidc";
     (systemConfig as any).ssoAllowlist = [{ userName: "alice", permission: 1 }];
-    ssoMocks.handleOAuth2Callback.mockResolvedValue({
+    ssoMocks.handleOIDCCallback.mockResolvedValue({
       sub: "oauth2:43",
       claims: { sub: "43", preferred_username: "mallory" }
     });
@@ -129,9 +131,9 @@ describe("sso_router — registration allowlist provisioning", () => {
 
   it("empty allowlist keeps the legacy bind flow", async () => {
     (systemConfig as any).ssoEnabled = true;
-    (systemConfig as any).ssoType = "oauth2";
+    (systemConfig as any).ssoType = "oidc";
     (systemConfig as any).ssoAllowlist = [];
-    ssoMocks.handleOAuth2Callback.mockResolvedValue({
+    ssoMocks.handleOIDCCallback.mockResolvedValue({
       sub: "oauth2:44",
       claims: { sub: "44", preferred_username: "nobody" }
     });
@@ -144,10 +146,10 @@ describe("sso_router — registration allowlist provisioning", () => {
 
   it("existing account name on allowlist does not double-create", async () => {
     (systemConfig as any).ssoEnabled = true;
-    (systemConfig as any).ssoType = "oauth2";
+    (systemConfig as any).ssoType = "oidc";
     (systemConfig as any).ssoAllowlist = [{ userName: "alice", permission: 1 }];
     vi.mocked(userSystem.existUserName).mockReturnValue(true);
-    ssoMocks.handleOAuth2Callback.mockResolvedValue({
+    ssoMocks.handleOIDCCallback.mockResolvedValue({
       sub: "oauth2:45",
       claims: { sub: "45", preferred_username: "alice" }
     });
@@ -162,7 +164,7 @@ describe("sso_router — registration allowlist provisioning", () => {
 describe("sso_router — reserved account activation", () => {
   it("allowlisted reserved name activates with the preset instead of creating", async () => {
     (systemConfig as any).ssoEnabled = true;
-    (systemConfig as any).ssoType = "oauth2";
+    (systemConfig as any).ssoType = "oidc";
     (systemConfig as any).ssoAllowlist = [
       { userName: "alice", permission: 5, permissionPoints: ["instance:operate"], nodes: ["d1"] }
     ];
@@ -176,7 +178,7 @@ describe("sso_router — reserved account activation", () => {
     };
     vi.mocked(userSystem.existUserName).mockReturnValue(true);
     vi.mocked(userSystem.getUserByUserName).mockReturnValue(reserved as any);
-    ssoMocks.handleOAuth2Callback.mockResolvedValue({
+    ssoMocks.handleOIDCCallback.mockResolvedValue({
       sub: "oauth2:50",
       claims: { sub: "50", preferred_username: "alice" }
     });
@@ -195,7 +197,7 @@ describe("sso_router — reserved account activation", () => {
 
   it("reserved name without an allowlist entry keeps the reserved permission", async () => {
     (systemConfig as any).ssoEnabled = true;
-    (systemConfig as any).ssoType = "oauth2";
+    (systemConfig as any).ssoType = "oidc";
     (systemConfig as any).ssoAllowlist = [];
     const reserved = {
       uuid: "r2",
@@ -207,7 +209,7 @@ describe("sso_router — reserved account activation", () => {
     };
     vi.mocked(userSystem.existUserName).mockReturnValue(true);
     vi.mocked(userSystem.getUserByUserName).mockReturnValue(reserved as any);
-    ssoMocks.handleOAuth2Callback.mockResolvedValue({
+    ssoMocks.handleOIDCCallback.mockResolvedValue({
       sub: "oauth2:51",
       claims: { sub: "51", preferred_username: "bob" }
     });
@@ -221,7 +223,7 @@ describe("sso_router — reserved account activation", () => {
 
   it("an already-bound reserved account is not re-bound or activated", async () => {
     (systemConfig as any).ssoEnabled = true;
-    (systemConfig as any).ssoType = "oauth2";
+    (systemConfig as any).ssoType = "oidc";
     (systemConfig as any).ssoAllowlist = [{ userName: "carol", permission: 1 }];
     const preBound = {
       uuid: "r3",
@@ -234,7 +236,7 @@ describe("sso_router — reserved account activation", () => {
     vi.mocked(userSystem.existUserName).mockReturnValue(true);
     vi.mocked(userSystem.getUserByUserName).mockReturnValue(preBound as any);
     vi.mocked(userSystem.getUserBySsoSub).mockReturnValue(null);
-    ssoMocks.handleOAuth2Callback.mockResolvedValue({
+    ssoMocks.handleOIDCCallback.mockResolvedValue({
       sub: "oauth2:52",
       claims: { sub: "52", preferred_username: "carol" }
     });
@@ -248,7 +250,7 @@ describe("sso_router — reserved account activation", () => {
 
   it("bootstrap matching a reserved name activates it as the super admin", async () => {
     (systemConfig as any).ssoEnabled = true;
-    (systemConfig as any).ssoType = "oauth2";
+    (systemConfig as any).ssoType = "oidc";
     (systemConfig as any).ssoAllowlist = [];
     const reserved = {
       uuid: "r4",
@@ -263,7 +265,7 @@ describe("sso_router — reserved account activation", () => {
     vi.mocked(userSystem.existUserName).mockReturnValue(true);
     vi.mocked(userSystem.getUserByUserName).mockReturnValue(reserved as any);
     vi.mocked(userSystem.getUserBySsoSub).mockReturnValue(null);
-    ssoMocks.handleOAuth2Callback.mockResolvedValue({
+    ssoMocks.handleOIDCCallback.mockResolvedValue({
       sub: "oauth2:53",
       claims: { sub: "53", preferred_username: "rootadmin" }
     });

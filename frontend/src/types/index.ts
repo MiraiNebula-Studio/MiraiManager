@@ -108,8 +108,9 @@ export interface Settings {
   ssoEnabled: boolean;
   ssoOnlyMode: boolean;
   ssoAutoRedirect: boolean;
-  // Third-party sign-in is fixed to MiraiAccount: the provider display name
-  // and icon are no longer configurable.
+  // Third-party sign-in is fixed to MiraiAccount (OIDC): the provider display
+  // name and icon are no longer configurable, and the generic OAuth 2.0
+  // protocol mode has been retired.
   ssoIssuer: string;
   ssoClientId: string;
   ssoClientSecret: string;

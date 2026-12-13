@@ -127,23 +127,29 @@ export default class SystemConfig {
   panelId = "";
   registerCode = "";
 
-  // SSO / OpenID Connect / OAuth 2.0 — third-party sign-in is fixed to
-  // MiraiAccount: provider display name and icon are not configurable.
+  // SSO / OpenID Connect — third-party sign-in is fixed to MiraiAccount
+  // (OIDC). The generic OAuth 2.0 protocol mode has been retired; the legacy
+  // endpoint fields below are kept only for stored-config compatibility and
+  // are pinned to empty by normalizeDeprecatedFields().
   ssoEnabled = false;
-  ssoType: "oidc" | "oauth2" = "oidc";
+  ssoType: "oidc" = "oidc";
   ssoOnlyMode = false;
   ssoAutoRedirect = false;
   // OIDC-specific
   ssoIssuer = "";
-  // OAuth 2.0-specific
+  // Deprecated OAuth 2.0-specific (retired, never read)
   ssoAuthorizeUrl = "";
   ssoTokenUrl = "";
   ssoUserinfoUrl = "";
   ssoUserIdField = "id";
+  // OIDC scopes override for the MiraiAccount authorize request; empty uses
+  // "openid profile" (openid is always unioned in sso_service).
   ssoScopes = "";
   // Shared
   ssoClientId = "";
   ssoClientSecret = "";
+  // Token-endpoint client auth: "auto" follows the IdP discovery document;
+  // explicit basic/post overrides exist for providers whose discovery is wrong.
   ssoTokenAuthMethod: "auto" | "client_secret_basic" | "client_secret_post" = "auto";
   ssoCallbackUrl = "";
   // Comma-separated allowlist of hosts allowed to appear in a derived
@@ -191,5 +197,13 @@ export default class SystemConfig {
     // panelId auto-generation removed with the same integration; a stale
     // stored value is cleared so it can never be reported again.
     this.panelId = "";
+    // The generic OAuth 2.0 protocol mode has been retired — third-party
+    // sign-in is exclusively MiraiAccount (OIDC). Pin the protocol and clear
+    // the legacy endpoint fields so stale stored values can never be read.
+    this.ssoType = "oidc";
+    this.ssoAuthorizeUrl = "";
+    this.ssoTokenUrl = "";
+    this.ssoUserinfoUrl = "";
+    this.ssoUserIdField = "id";
   }
 }

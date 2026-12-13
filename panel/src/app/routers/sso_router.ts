@@ -17,7 +17,6 @@ import {
   generateState,
   getCallbackUrl,
   getPublicSsoConfig,
-  handleOAuth2Callback,
   handleOIDCCallback
 } from "../service/sso_service";
 import userSystem, { TwoFactorError } from "../service/user_service";
@@ -217,8 +216,7 @@ router.get(
     delete ctx.session["ssoRedirectUri"];
     ctx.session.save();
 
-    const isOAuth2 = systemConfig?.ssoType === "oauth2";
-    if (!expectedState || !codeVerifier || !ssoRedirectUri || (!isOAuth2 && !expectedNonce)) {
+    if (!expectedState || !codeVerifier || !ssoRedirectUri || !expectedNonce) {
       redirectToFrontend(ctx, "#/login?sso_error=invalid_sso_session");
       return;
     }
@@ -245,15 +243,7 @@ router.get(
     try {
       let sub: string;
 
-      if (isOAuth2) {
-        const code = callbackUrl.searchParams.get("code");
-        if (!code) throw new Error("OAuth 2.0 callback missing code parameter");
-        const stateParam = callbackUrl.searchParams.get("state");
-        if (stateParam !== expectedState) throw new Error("OAuth 2.0 state mismatch");
-        const r = await handleOAuth2Callback(code, codeVerifier, ssoRedirectUri);
-        var ssoClaims = r.claims;
-        ({ sub } = r);
-      } else {
+      {
         // Rebuild the callback URL from the session-pinned redirect_uri (trusted)
         // plus THIS request's query string (code/state), matching the exact
         // redirect_uri the IdP saw during /authorize.

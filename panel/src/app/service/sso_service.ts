@@ -107,7 +107,7 @@ export function generateCodeChallenge(verifier: string): string {
   return crypto.createHash("sha256").update(verifier).digest("base64url");
 }
 
-// ─── Build Authorization URL (OIDC + OAuth 2.0) ───
+// ─── Build Authorization URL (OIDC) ───
 
 export async function buildAuthorizationUrl(
   state: string,
@@ -118,23 +118,13 @@ export async function buildAuthorizationUrl(
   if (!systemConfig) throw new Error("System config not initialized");
   const codeChallenge = generateCodeChallenge(codeVerifier);
 
-  if (systemConfig.ssoType === "oauth2") {
-    if (!systemConfig.ssoAuthorizeUrl) throw new Error("OAuth 2.0 Authorize URL is not configured");
-    const url = new URL(systemConfig.ssoAuthorizeUrl);
-    url.searchParams.set("client_id", systemConfig.ssoClientId);
-    url.searchParams.set("redirect_uri", callbackUrl);
-    url.searchParams.set("response_type", "code");
-    url.searchParams.set("state", state);
-    url.searchParams.set("code_challenge", codeChallenge);
-    url.searchParams.set("code_challenge_method", "S256");
-    const scopes = systemConfig.ssoScopes?.trim() || "read:user";
-    url.searchParams.set("scope", scopes);
-    return url.href;
-  }
-
-  // OIDC mode
+  // OIDC mode: MiraiAccount requires the openid scope for ID-token issuance;
+  // a configured non-empty value overrides, but always union openid.
   const config = await getOIDCConfig();
-  const scopes = systemConfig.ssoScopes?.trim() || "openid profile";
+  const configuredScopes = systemConfig.ssoScopes?.trim();
+  const scopeSet = new Set((configuredScopes || "openid profile").split(/\s+/));
+  scopeSet.add("openid");
+  const scopes = Array.from(scopeSet).join(" ");
   const url = oidc.buildAuthorizationUrl(config, {
     redirect_uri: callbackUrl,
     scope: scopes,
@@ -174,105 +164,10 @@ export async function handleOIDCCallback(
   };
 }
 
-// ─── OAuth 2.0 Callback Handler ───
+// ─── Callback (redirect_uri) Resolution ───
 
-async function oauth2TokenExchange(
-  code: string,
-  codeVerifier: string,
-  redirectUri: string
-): Promise<string> {
-  if (!systemConfig) throw new Error("System config not initialized");
-  if (!systemConfig.ssoTokenUrl) throw new Error("OAuth 2.0 Token URL is not configured");
-
-  const body = new URLSearchParams({
-    grant_type: "authorization_code",
-    code,
-    redirect_uri: redirectUri,
-    code_verifier: codeVerifier
-  });
-  const headers: Record<string, string> = {
-    "Content-Type": "application/x-www-form-urlencoded",
-    Accept: "application/json"
-  };
-
-  // There is no discovery document in OAuth 2.0 mode, so "auto" keeps posting the credentials.
-  if (getTokenAuthMethod() === "client_secret_basic") {
-    const credentials = `${encodeURIComponent(systemConfig.ssoClientId)}:${encodeURIComponent(
-      systemConfig.ssoClientSecret
-    )}`;
-    headers.Authorization = `Basic ${Buffer.from(credentials).toString("base64")}`;
-  } else {
-    body.set("client_id", systemConfig.ssoClientId);
-    body.set("client_secret", systemConfig.ssoClientSecret);
-  }
-
-  const res = await fetch(systemConfig.ssoTokenUrl, {
-    method: "POST",
-    headers,
-    body: body.toString()
-  });
-
-  if (!res.ok) {
-    const text = await res.text();
-    logger.error(`[SSO] OAuth 2.0 token exchange failed (${res.status}): ${text}`);
-    throw new Error(`OAuth 2.0 token exchange failed: ${res.status}`);
-  }
-
-  const data = await res.json();
-  const accessToken = data.access_token;
-  if (!accessToken) {
-    throw new Error("OAuth 2.0 token response missing access_token");
-  }
-  return String(accessToken);
-}
-
-async function oauth2Userinfo(accessToken: string): Promise<Record<string, unknown>> {
-  if (!systemConfig) throw new Error("System config not initialized");
-  if (!systemConfig.ssoUserinfoUrl) throw new Error("OAuth 2.0 Userinfo URL is not configured");
-
-  const res = await fetch(systemConfig.ssoUserinfoUrl, {
-    method: "GET",
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      Accept: "application/json"
-    }
-  });
-
-  if (!res.ok) {
-    const text = await res.text();
-    logger.error(`[SSO] OAuth 2.0 userinfo failed (${res.status}): ${text}`);
-    throw new Error(`OAuth 2.0 userinfo request failed: ${res.status}`);
-  }
-
-  return (await res.json()) as Record<string, unknown>;
-}
-
-export async function handleOAuth2Callback(
-  code: string,
-  codeVerifier: string,
-  redirectUri: string
-): Promise<{ sub: string; claims: Record<string, unknown> }> {
-  if (!systemConfig) throw new Error("System config not initialized");
-
-  const accessToken = await oauth2TokenExchange(code, codeVerifier, redirectUri);
-  const userinfo = await oauth2Userinfo(accessToken);
-
-  const idField = systemConfig.ssoUserIdField || "id";
-  const userId = userinfo[idField];
-  if (userId == null || userId === "") {
-    throw new Error(`OAuth 2.0 userinfo response missing field: ${idField}`);
-  }
-
-  const sub = `oauth2:${String(userId)}`;
-  logger.info(`[SSO] OAuth 2.0 userinfo resolved: ${idField}=${userId}`);
-
-  return { sub, claims: userinfo };
-}
-
-// ─── Shared Utilities ───
-
-// The redirect_uri is an OAuth/OIDC security boundary: it must NOT be derived
-// from client-controlled request headers. A forwarded host is trusted only when
+// The redirect_uri is a security boundary: it must NOT be derived from
+// client-controlled request headers. A forwarded host is trusted only when
 // it is explicitly allowlisted (ssoAllowedRedirectHosts) AND reverse-proxy mode
 // is enabled. An empty allowlist means "trust no forwarded header at all".
 function isTrustedRedirectHost(host: string): boolean {
@@ -284,8 +179,8 @@ function isTrustedRedirectHost(host: string): boolean {
   return allow.length > 0 && allow.includes(host.toLowerCase());
 }
 
-// Resolve the callback (redirect_uri) used both to build the authorization URL
-// and to perform the server-side token exchange. Resolution order:
+// Resolve the callback (redirect_uri) used to build the authorization URL.
+// Resolution order:
 //   1. `ssoCallbackUrl` (explicit admin config) wins unconditionally.
 //   2. Only when reverse-proxy mode is enabled AND the forwarded host is on the
 //      `ssoAllowedRedirectHosts` allowlist may `X-Forwarded-Proto/Host` be used.
