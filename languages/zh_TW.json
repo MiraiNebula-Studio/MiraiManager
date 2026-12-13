@@ -3321,5 +3321,6 @@
   "TXT_CODE_login_setpassword_invalid": "密碼須為 9-36 位，且包含大寫字母、小寫字母和數字。",
   "TXT_CODE_login_setpassword_done": "密碼已儲存，正在登入…",
   "TXT_CODE_install_oobe_password_desc": "為超級管理員設定搶救密碼。當 MiraiAccount 無法存取時，這是唯一的憑據登入方式。",
-  "TXT_CODE_SSO_LOGIN_MIRAI": "使用 MiraiAccount 登入"
+  "TXT_CODE_SSO_LOGIN_MIRAI": "使用 MiraiAccount 登入",
+  "TXT_CODE_LOGIN_BACK_MIRAI": "返回 MiraiAccount 登入"
 }

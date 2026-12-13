@@ -3313,5 +3313,6 @@
   "TXT_CODE_login_setpassword_invalid": "パスワードは 9〜36 文字で、大文字・小文字・数字を含める必要があります。",
   "TXT_CODE_login_setpassword_done": "パスワードを保存しました。ログイン中…",
   "TXT_CODE_install_oobe_password_desc": "スーパー管理者のレスキュー用パスワードを設定してください。MiraiAccount にアクセスできない場合の唯一の認証情報ログインです。",
-  "TXT_CODE_SSO_LOGIN_MIRAI": "MiraiAccount でログイン"
+  "TXT_CODE_SSO_LOGIN_MIRAI": "MiraiAccount でログイン",
+  "TXT_CODE_LOGIN_BACK_MIRAI": "MiraiAccount ログインに戻る"
 }

@@ -3313,5 +3313,6 @@
   "TXT_CODE_login_setpassword_invalid": "Le mot de passe doit contenir 9 à 36 caractères avec majuscules, minuscules et un chiffre.",
   "TXT_CODE_login_setpassword_done": "Mot de passe enregistré. Connexion…",
   "TXT_CODE_install_oobe_password_desc": "Définissez un mot de passe de secours pour le super-administrateur. C’est la seule connexion par identifiants lorsque MiraiAccount est inaccessible.",
-  "TXT_CODE_SSO_LOGIN_MIRAI": "Se connecter avec MiraiAccount"
+  "TXT_CODE_SSO_LOGIN_MIRAI": "Se connecter avec MiraiAccount",
+  "TXT_CODE_LOGIN_BACK_MIRAI": "Retour à la connexion MiraiAccount"
 }

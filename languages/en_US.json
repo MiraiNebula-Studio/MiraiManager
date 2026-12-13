@@ -3321,5 +3321,6 @@
   "TXT_CODE_login_setpassword_invalid": "Password must be 9-36 chars with upper, lower and a digit.",
   "TXT_CODE_login_setpassword_done": "Password saved. Signing in…",
   "TXT_CODE_install_oobe_password_desc": "Set a rescue password for the super administrator. This is the only credential login for emergencies when MiraiAccount is unreachable.",
-  "TXT_CODE_SSO_LOGIN_MIRAI": "Sign in with MiraiAccount"
+  "TXT_CODE_SSO_LOGIN_MIRAI": "Sign in with MiraiAccount",
+  "TXT_CODE_LOGIN_BACK_MIRAI": "Back to MiraiAccount sign-in"
 }

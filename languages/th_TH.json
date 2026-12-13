@@ -3313,5 +3313,6 @@
   "TXT_CODE_login_setpassword_invalid": "รหัสผ่านต้องมี 9-36 ตัวอักษร มีตัวพิมพ์ใหญ่ ตัวพิมพ์เล็ก และตัวเลข",
   "TXT_CODE_login_setpassword_done": "บันทึกรหัสผ่านแล้ว กำลังเข้าสู่ระบบ…",
   "TXT_CODE_install_oobe_password_desc": "ตั้งรหัสผ่านสำรองสำหรับผู้ดูแลสูงสุด นี่คือการเข้าสู่ระบบด้วยข้อมูลรับรองเพียงวิธีเดียวเมื่อ MiraiAccount เข้าถึงไม่ได้",
-  "TXT_CODE_SSO_LOGIN_MIRAI": "เข้าสู่ระบบด้วย MiraiAccount"
+  "TXT_CODE_SSO_LOGIN_MIRAI": "เข้าสู่ระบบด้วย MiraiAccount",
+  "TXT_CODE_LOGIN_BACK_MIRAI": "กลับไปเข้าสู่ระบบ MiraiAccount"
 }

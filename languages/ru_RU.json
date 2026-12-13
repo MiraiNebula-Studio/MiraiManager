@@ -3313,5 +3313,6 @@
   "TXT_CODE_login_setpassword_invalid": "Пароль должен быть 9-36 символов и содержать заглавные, строчные буквы и цифру.",
   "TXT_CODE_login_setpassword_done": "Пароль сохранён. Выполняется вход…",
   "TXT_CODE_install_oobe_password_desc": "Установите спасательный пароль для суперадминистратора. Это единственный вход по учётным данным, когда MiraiAccount недоступен.",
-  "TXT_CODE_SSO_LOGIN_MIRAI": "Войти через MiraiAccount"
+  "TXT_CODE_SSO_LOGIN_MIRAI": "Войти через MiraiAccount",
+  "TXT_CODE_LOGIN_BACK_MIRAI": "Вернуться ко входу MiraiAccount"
 }

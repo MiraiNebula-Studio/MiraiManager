@@ -3313,5 +3313,6 @@
   "TXT_CODE_login_setpassword_invalid": "Şifre 9-36 karakter olmalı ve büyük harf, küçük harf ile rakam içermelidir.",
   "TXT_CODE_login_setpassword_done": "Şifre kaydedildi. Giriş yapılıyor…",
   "TXT_CODE_install_oobe_password_desc": "Süper yönetici için kurtarma şifresi ayarlayın. MiraiAccount erişilemezken bu tek kimlik bilgisi girişidir.",
-  "TXT_CODE_SSO_LOGIN_MIRAI": "MiraiAccount ile giriş yap"
+  "TXT_CODE_SSO_LOGIN_MIRAI": "MiraiAccount ile giriş yap",
+  "TXT_CODE_LOGIN_BACK_MIRAI": "MiraiAccount girişine dön"
 }

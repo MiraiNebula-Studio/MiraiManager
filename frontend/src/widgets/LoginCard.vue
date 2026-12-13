@@ -314,8 +314,16 @@ onMounted(async () => {
 
             <div v-else-if="ssoInfo?.enabled" class="sso-first-container">
               <!-- SSO-first: MiraiAccount is the default entry; password login
-                   hides behind an explicit switch with a warning. -->
-              <a-button size="large" type="primary" block @click="handleSsoLogin">
+                   hides behind an explicit switch with a warning. The SSO
+                   button is hidden while the credential form is open, same
+                   swap behavior as the sso-only rescue surface. -->
+              <a-button
+                v-if="!showPasswordLogin"
+                size="large"
+                type="primary"
+                block
+                @click="handleSsoLogin"
+              >
                 <template #icon>
                   <LoginOutlined />
                 </template>
@@ -380,6 +388,12 @@ onMounted(async () => {
                     </a-input>
                   </div>
                 </form>
+
+                <div class="mt-20">
+                  <a @click.prevent="showPasswordLogin = false" class="login-switch-link">
+                    {{ t("TXT_CODE_LOGIN_BACK_MIRAI") }}
+                  </a>
+                </div>
 
                 <div class="mt-24 flex-between align-center">
                   <div class="mcsmanager-link">

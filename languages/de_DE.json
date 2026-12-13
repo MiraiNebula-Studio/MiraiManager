@@ -3313,5 +3313,6 @@
   "TXT_CODE_login_setpassword_invalid": "Das Passwort muss 9-36 Zeichen lang sein und Groß-, Kleinbuchstaben sowie eine Ziffer enthalten.",
   "TXT_CODE_login_setpassword_done": "Passwort gespeichert. Anmeldung läuft…",
   "TXT_CODE_install_oobe_password_desc": "Legen Sie ein Rettungspasswort für den Super-Administrator fest. Es ist die einzige Zugangsdaten-Anmeldung, wenn MiraiAccount nicht erreichbar ist.",
-  "TXT_CODE_SSO_LOGIN_MIRAI": "Mit MiraiAccount anmelden"
+  "TXT_CODE_SSO_LOGIN_MIRAI": "Mit MiraiAccount anmelden",
+  "TXT_CODE_LOGIN_BACK_MIRAI": "Zurück zur MiraiAccount-Anmeldung"
 }

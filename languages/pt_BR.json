@@ -3313,5 +3313,6 @@
   "TXT_CODE_login_setpassword_invalid": "A senha deve ter 9-36 caracteres com maiúsculas, minúsculas e um dígito.",
   "TXT_CODE_login_setpassword_done": "Senha salva. Fazendo login…",
   "TXT_CODE_install_oobe_password_desc": "Defina uma senha de resgate para o superadministrador. É o único login com credenciais quando o MiraiAccount estiver inacessível.",
-  "TXT_CODE_SSO_LOGIN_MIRAI": "Entrar com MiraiAccount"
+  "TXT_CODE_SSO_LOGIN_MIRAI": "Entrar com MiraiAccount",
+  "TXT_CODE_LOGIN_BACK_MIRAI": "Voltar ao login do MiraiAccount"
 }
