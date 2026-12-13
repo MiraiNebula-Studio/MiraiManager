@@ -17,7 +17,8 @@ import {
   generateState,
   getCallbackUrl,
   getPublicSsoConfig,
-  handleOIDCCallback
+  handleOIDCCallback,
+  MIRAI_ACCOUNT_ISSUER
 } from "../service/sso_service";
 import userSystem, { TwoFactorError } from "../service/user_service";
 import { systemConfig } from "../setting";
@@ -77,7 +78,7 @@ router.post(
     }
     // MiraiAccount is an OIDC provider: discovery must succeed before we
     // enable SSO, mirroring the settings-flow validation.
-    const issuer = "https://account.mirainebula.top";
+    const issuer = MIRAI_ACCOUNT_ISSUER;
     await verifyIssuer(issuer, clientId, clientSecret);
 
     if (!systemConfig) throw new Error("System config not initialized");

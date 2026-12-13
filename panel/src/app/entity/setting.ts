@@ -135,7 +135,8 @@ export default class SystemConfig {
   ssoType: "oidc" = "oidc";
   ssoOnlyMode = false;
   ssoAutoRedirect = false;
-  // OIDC-specific
+  // OIDC issuer — pinned to MiraiAccount by normalizeDeprecatedFields();
+  // never read from stored config or API input.
   ssoIssuer = "";
   // Deprecated OAuth 2.0-specific (retired, never read)
   ssoAuthorizeUrl = "";
@@ -201,6 +202,10 @@ export default class SystemConfig {
     // sign-in is exclusively MiraiAccount (OIDC). Pin the protocol and clear
     // the legacy endpoint fields so stale stored values can never be read.
     this.ssoType = "oidc";
+    // The issuer is likewise pinned: MiraiAccount is the only provider and its
+    // discovery URL is a build-time constant (see sso_service
+    // MIRAI_ACCOUNT_ISSUER), never a configuration item.
+    this.ssoIssuer = "https://account.mirainebula.top";
     this.ssoAuthorizeUrl = "";
     this.ssoTokenUrl = "";
     this.ssoUserinfoUrl = "";

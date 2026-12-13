@@ -17,6 +17,7 @@ import {
 } from "../service/frontend_layout";
 import { logger } from "../service/log";
 import { getOperationLoggerOperator, operationLogger } from "../service/operation_logger";
+import { MIRAI_ACCOUNT_ISSUER, verifyIssuer } from "../service/sso_service";
 import remoteService from "../service/remote_service";
 import userSystem from "../service/user_service";
 import { saveSystemConfig, systemConfig } from "../setting";
@@ -153,40 +154,34 @@ router.put(
       systemConfig.ssoTokenAuthMethod = m;
     }
 
-    // SSO core fields (OIDC / MiraiAccount only)
+    // SSO core fields (OIDC / MiraiAccount only). SSO is always enabled and
+    // the issuer is pinned to MiraiAccount: neither is a configurable item.
+    // Incoming ssoEnabled/ssoIssuer values are ignored; only credentials and
+    // client behavior remain administrable.
     {
-      const wantEnable =
-        config.ssoEnabled != null ? Boolean(config.ssoEnabled) : systemConfig.ssoEnabled;
       const clientId =
         config.ssoClientId != null ? String(config.ssoClientId) : systemConfig.ssoClientId;
       const clientSecret = config.ssoClientSecret
         ? String(config.ssoClientSecret)
         : systemConfig.ssoClientSecret;
 
-      const issuer = config.ssoIssuer != null ? String(config.ssoIssuer) : systemConfig.ssoIssuer;
-      if (issuer && !issuer.startsWith("https://")) {
-        throw new Error("SSO Issuer URL must use the https protocol");
-      }
-      if (wantEnable && (!issuer?.trim() || !clientId?.trim() || !clientSecret?.trim())) {
-        throw new Error(
-          "Cannot enable SSO (OIDC): Issuer, Client ID, and Client Secret are required"
-        );
-      }
+      const issuer = MIRAI_ACCOUNT_ISSUER;
+      const wantEnable = true;
+
       const oidcCredentialsChanged =
         issuer !== systemConfig.ssoIssuer ||
         clientId !== systemConfig.ssoClientId ||
         clientSecret !== systemConfig.ssoClientSecret;
       const needVerify =
         wantEnable &&
-        Boolean(issuer?.trim() && clientId?.trim() && clientSecret?.trim()) &&
+        Boolean(clientId?.trim() && clientSecret?.trim()) &&
         (!systemConfig.ssoEnabled || oidcCredentialsChanged);
       if (needVerify) {
-        const { verifyIssuer } = require("../service/sso_service");
         await verifyIssuer(issuer, clientId, clientSecret);
       }
-      if (config.ssoIssuer != null) systemConfig.ssoIssuer = issuer;
+      systemConfig.ssoIssuer = issuer;
 
-      if (config.ssoEnabled != null) systemConfig.ssoEnabled = wantEnable;
+      systemConfig.ssoEnabled = wantEnable;
       if (config.ssoClientId != null) systemConfig.ssoClientId = clientId;
       if (config.ssoClientSecret) systemConfig.ssoClientSecret = clientSecret;
     }

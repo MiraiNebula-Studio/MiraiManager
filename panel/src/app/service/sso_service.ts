@@ -4,6 +4,15 @@ import { systemConfig } from "../setting";
 import { logger } from "./log";
 import crypto from "crypto";
 
+// ─── Pinned MiraiAccount identity ───
+
+// Third-party sign-in is exclusively MiraiAccount; the issuer is a build-time
+// constant, not a configuration item. The settings router and the install-time
+// bootstrap endpoint both write this exact value, and
+// SystemConfig.normalizeDeprecatedFields() overwrites any stale stored value
+// at load time.
+export const MIRAI_ACCOUNT_ISSUER = "https://account.mirainebula.top";
+
 // ─── Token Endpoint client authentication ───
 
 const SSO_TOKEN_AUTH_METHODS = ["auto", "client_secret_basic", "client_secret_post"] as const;

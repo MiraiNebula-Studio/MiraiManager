@@ -82,10 +82,6 @@ const appState = useAppStateStore().state;
 /** Template market off = hide the preset-pack editor block entirely */
 const marketEnabled = computed(() => !!appState.settings?.featureToggle?.market);
 
-const ssoSnapshot = ref({
-  ssoIssuer: ""
-});
-
 /** Current sidebar position choice; persisted in layout config theme. */
 const sidebarPosition = ref<"left" | "right">("left");
 
@@ -311,39 +307,8 @@ const startDesignUI = async () => {
   });
 };
 
-const ssoMode = computed({
-  get(): string {
-    const fd = formData.value as any;
-    if (!fd?.ssoEnabled) return "disabled";
-    return "oidc"; // Third-party sign-in is exclusively MiraiAccount (OIDC)
-  },
-  set(val: string) {
-    const fd = formData.value as any;
-    if (!fd) return;
-    if (val === "disabled") {
-      fd.ssoEnabled = false;
-    } else {
-      fd.ssoEnabled = true;
-      fd.ssoType = "oidc";
-    }
-  }
-});
-
-const isSsoIdentityChanged = (): boolean => {
-  const fd = formData.value as any;
-  if (!fd) return false;
-  const snap = ssoSnapshot.value;
-  return (fd.ssoIssuer || "") !== snap.ssoIssuer;
-};
-
 const doSubmitSso = async () => {
   await submit(false);
-  const fd = formData.value as any;
-  if (fd) {
-    ssoSnapshot.value = {
-      ssoIssuer: fd.ssoIssuer || ""
-    };
-  }
 };
 
 const submitSso = async () => {
@@ -352,20 +317,6 @@ const submitSso = async () => {
     if (!fd.ssoClientId?.trim()) {
       return message.error(t("TXT_CODE_SSO_ENABLE_REQUIRES_CONFIG"));
     }
-    if (!fd.ssoIssuer?.trim()) {
-      return message.error(t("TXT_CODE_SSO_ENABLE_REQUIRES_CONFIG"));
-    }
-  }
-  if (isSsoIdentityChanged()) {
-    Modal.confirm({
-      title: t("TXT_CODE_SSO_IDENTITY_CHANGE_TITLE"),
-      content: t("TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM"),
-      okType: "danger",
-      async onOk() {
-        await doSubmitSso();
-      }
-    });
-    return;
   }
   await doSubmitSso();
 };
@@ -441,10 +392,6 @@ onMounted(async () => {
   const res = await execute();
   const cfg = await getSettingsConfig();
   formData.value = res.value!;
-  const fd = formData.value as any;
-  ssoSnapshot.value = {
-    ssoIssuer: fd.ssoIssuer || ""
-  };
   if (cfg?.theme?.logoImage) {
     formData.value.logoUrl = cfg.theme.logoImage;
   }
@@ -1184,30 +1131,12 @@ onUnmounted(() => {
                     <a-typography-paragraph type="secondary">
                       {{ t("TXT_CODE_SSO_ENABLE_DESC") }}
                     </a-typography-paragraph>
-                    <a-select v-model:value="ssoMode" style="max-width: 320px">
-                      <a-select-option value="disabled">
-                        {{ t("TXT_CODE_718c9310") }}
-                      </a-select-option>
-                      <a-select-option value="oidc">OpenID Connect (OIDC)</a-select-option>
-                    </a-select>
+                    <a-tag color="green">{{ t("TXT_CODE_SSO_ALWAYS_ON") }}</a-tag>
                   </a-form-item>
 
                   <template v-if="(formData as any).ssoEnabled">
-                    <!-- OIDC (MiraiAccount): Issuer URL -->
-                    <a-form-item>
-                      <a-typography-title :level="5">
-                        {{ t("TXT_CODE_SSO_ISSUER") }}
-                      </a-typography-title>
-                      <a-typography-paragraph type="secondary">
-                        {{ t("TXT_CODE_SSO_ISSUER_DESC") }}
-                      </a-typography-paragraph>
-                      <a-input
-                        v-model:value="(formData as any).ssoIssuer"
-                        style="max-width: 480px"
-                        placeholder="https://account.mirainebula.top"
-                      />
-                    </a-form-item>
-
+                    <!-- OIDC (MiraiAccount): the issuer is pinned to
+                         MiraiAccount server-side and is not configurable. -->
                     <a-form-item>
                       <a-typography-title :level="5">Client ID</a-typography-title>
                       <a-typography-paragraph type="secondary">
