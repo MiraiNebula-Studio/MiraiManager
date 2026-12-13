@@ -172,9 +172,9 @@ untouched (`string | Record<string, string>`).
   configured candidate when all fetches failed, empty when disabled).
 - **Dual-empty disable.** Update checks are off only when BOTH source fields
   are empty; clearing just the primary leaves the backup in force (the
-  settings copy says so explicitly). The default backup is the legacy
-  mcsmanager.com manifest, a live external host — the e2e harnesses therefore
-  always manage both fields explicitly to stay hermetic.
+  settings copy says so explicitly). Both defaults are "" (update detection
+  disabled out of the box) — the e2e harnesses therefore always manage both
+  fields explicitly to stay hermetic.
 - **Whole-package overlay** instead of a fixed file whitelist
   (`app.js`/`package.json`/`public`). Whatever the package ships is copied over,
   so updates can add new files (e.g. new front-end assets). Runtime-state
@@ -210,9 +210,9 @@ untouched (`string | Record<string, string>`).
   Each forwarded field wins over its daemon-local counterpart
   (`effectiveSourceUrls` in `daemon/src/service/upgrade_service.ts`).
 - **Official-source migration.** On startup, panel and daemon `version_adapter`s
-  rewrite a persisted *primary* `updateSourceUrl` that still points at an
-  official hosting URL (the GitHub Release manifest or the legacy
-  mcsmanager.com default) to "" via
+  rewrite a persisted *primary* `updateSourceUrl` that still points at a
+  legacy official hosting URL (the upstream GitHub Release manifest or the
+  retired mcsmanager.com manifest) to "" via
   `migrateLegacyUpdateSourceUrl` in `common/src/upgrade.ts` — update detection
   stays disabled unless the operator configures their own source. Any other
   value is an operator choice and is left untouched.
@@ -301,10 +301,9 @@ node scripts/verify-auto-update-strict.mjs
 
 Both harnesses assume fresh runtime state: they reset `production-code/*/data`
 and restore baseline `package.json`. Note that **both** source fields default
-to live external URLs (GitHub Release manifest / legacy mcsmanager.com
-manifest); the "unconfigured" scenarios must therefore clear both explicitly
-(panel setting + daemon config, which is read at boot), and every other
-scenario sets both fields so a failing primary can never leak a fetch to the
+to "" (update detection disabled); the "unconfigured" scenarios therefore do
+not need to clear them, but the harnesses still set both fields explicitly so
+a failing primary can never leak a fetch to the
 live internet. The strict harness also covers a malicious Tar-Slip package
 (rejection before any install-dir write) and a malformed online version (no
 "update available" prompt — the fail-closed rule).

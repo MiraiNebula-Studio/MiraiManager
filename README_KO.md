@@ -85,7 +85,7 @@ MCSManager는 개인 서버 호스팅 및 **IDC 서비스 제공업체**의 판�
 
 **Windows 시스템의 경우, 바로 실행 가능한 통합 버전으로 제공됩니다. 다운로드 후 즉시 실행할 수 있습니다.**
 
-아카이브: https://download.mcsmanager.com/mcsmanager_windows_release.zip
+아카이브: https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_windows_release.zip
 
 `start.bat`을 더블 클릭하여 웹 패널과 데몬 프로세스를 모두 실행하세요.
 
@@ -96,18 +96,18 @@ MCSManager는 개인 서버 호스팅 및 **IDC 서비스 제공업체**의 판�
 **One-line command quick installation**
 
 ```bash
-sudo su -c "wget -qO- https://script.mcsmanager.com/setup.sh | bash"
+sudo bash <(curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/setup.sh)
 ```
 
 **한 줄 명령어 빠른 설치**
 
 ```bash
-systemctl start mcsm-{web,daemon} # 패널 시작
-systemctl stop mcsm-{web,daemon}  # 패널 중지
+systemctl start miraimanager-{web,daemon} # 패널 시작
+systemctl stop miraimanager-{web,daemon}  # 패널 중지
 ```
 
 - 이 스크립트는 Ubuntu/CentOS/Debian/Arch Linux에서만 작동합니다.
-- 패널 코드와 런타임 환경은 `/opt/mcsmanager/` 디렉토리에 자동으로 설치됩니다.
+- 패널 코드와 런타임 환경은 `/opt/miraimanager/` 디렉토리에 자동으로 설치됩니다.
 
 <br />
 
@@ -128,11 +128,11 @@ ln -s /opt/node-v22.23.4-linux-x64/bin/node /usr/bin/node
 ln -s /opt/node-v22.23.4-linux-x64/bin/npm /usr/bin/npm
 
 # Step 3: MCSManager 설치 디렉토리 준비
-mkdir /opt/mcsmanager/
-cd /opt/mcsmanager/
+mkdir /opt/miraimanager/
+cd /opt/miraimanager/
 
 # Step 4: 최신 MCSManager 릴리스 다운로드
-wget https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_linux_release.tar.gz
+wget https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_linux_release.tar.gz
 tar -zxf mcsmanager_linux_release.tar.gz
 
 # Step 5: 의존성 설치
@@ -171,7 +171,7 @@ node -v
 npm -v
 
 # Step 2: curl을 사용하여 최신 릴리스 다운로드
-curl -L https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_linux_release.tar.gz -o mcsmanager_linux_release.tar.gz
+curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_linux_release.tar.gz -o mcsmanager_linux_release.tar.gz
 
 # Step 3: 다운로드한 아카이브 압축 해제
 tar -zxf mcsmanager_linux_release.tar.gz
@@ -210,9 +210,9 @@ services:
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/data:/opt/mcsmanager/web/data
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/logs:/opt/mcsmanager/web/logs
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/public/upload_files:/opt/mcsmanager/web/public/upload_files
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/data:/opt/miraimanager/web/data
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/logs:/opt/miraimanager/web/logs
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/public/upload_files:/opt/miraimanager/web/public/upload_files
 
   daemon:
     image: githubyumao/mcsmanager-daemon:latest
@@ -224,8 +224,8 @@ services:
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
-      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/data:/opt/mcsmanager/daemon/data
-      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/logs:/opt/mcsmanager/daemon/logs
+      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/data:/opt/miraimanager/daemon/data
+      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/logs:/opt/miraimanager/daemon/logs
       - /var/run/docker.sock:/var/run/docker.sock
 ```
 

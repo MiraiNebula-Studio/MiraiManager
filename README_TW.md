@@ -79,7 +79,7 @@ MCSM 同樣也考慮了**商業應用**，例如由 **IDC 服務提供商**進�
 
 對於 Windows 系統，**已整合成直接運行版本，下载即可運行**:
 
-壓縮包：https://download.mcsmanager.com/mcsmanager_windows_release.zip
+壓縮包：https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_windows_release.zip
 
 雙擊 `start.bat` 即可啟動面板和守護進程。
 
@@ -90,18 +90,18 @@ MCSM 同樣也考慮了**商業應用**，例如由 **IDC 服務提供商**進�
 **一行命令快速安裝**
 
 ```bash
-sudo su -c "wget -qO- https://script.mcsmanager.com/setup.sh | bash"
+sudo bash <(curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/setup.sh)
 ```
 
 **安裝後使用**
 
 ```bash
-systemctl start mcsm-{web,daemon} # 啟動面板
-systemctl stop mcsm-{web,daemon}  # 停止面板
+systemctl start miraimanager-{web,daemon} # 啟動面板
+systemctl stop miraimanager-{web,daemon}  # 停止面板
 ```
 
 - 腳本僅適用於 Ubuntu/Centos/Debian/Archlinux
-- 面板程式碼和執行環境會自動安裝在 `/opt/mcsmanager/` 目錄中。
+- 面板程式碼和執行環境會自動安裝在 `/opt/miraimanager/` 目錄中。
 
 <br />
 
@@ -121,11 +121,11 @@ ln -s /opt/node-v22.23.4-linux-x64/bin/node /usr/bin/node
 ln -s /opt/node-v22.23.4-linux-x64/bin/npm /usr/bin/npm
 
 # 準備安裝目錄。
-mkdir /opt/mcsmanager/
-cd /opt/mcsmanager/
+mkdir /opt/miraimanager/
+cd /opt/miraimanager/
 
 # 下載 MCSManager。
-wget https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_linux_release.tar.gz
+wget https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_linux_release.tar.gz
 tar -zxf mcsmanager_linux_release.tar.gz
 
 # 安裝相依性。
@@ -159,7 +159,7 @@ node -v
 npm -v
 
 # 使用 curl 下載檔案
-curl -L https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_linux_release.tar.gz -o mcsmanager_linux_release.tar.gz
+curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_linux_release.tar.gz -o mcsmanager_linux_release.tar.gz
 
 # 解壓縮檔案（與原始命令相同）
 tar -zxf mcsmanager_linux_release.tar.gz
@@ -197,9 +197,9 @@ services:
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/data:/opt/mcsmanager/web/data
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/logs:/opt/mcsmanager/web/logs
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/public/upload_files:/opt/mcsmanager/web/public/upload_files
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/data:/opt/miraimanager/web/data
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/logs:/opt/miraimanager/web/logs
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/public/upload_files:/opt/miraimanager/web/public/upload_files
 
   daemon:
     image: githubyumao/mcsmanager-daemon:latest
@@ -211,8 +211,8 @@ services:
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
-      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/data:/opt/mcsmanager/daemon/data
-      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/logs:/opt/mcsmanager/daemon/logs
+      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/data:/opt/miraimanager/daemon/data
+      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/logs:/opt/miraimanager/daemon/logs
       - /var/run/docker.sock:/var/run/docker.sock
 ```
 

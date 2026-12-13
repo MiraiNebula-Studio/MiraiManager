@@ -85,7 +85,7 @@ MCSM 考虑了**商业应用**方面的需求，例如由 **IDC 服务提供商*
 
 对于 Windows 系统，**已整合成直接运行版本，下载即可运行**:
 
-压缩包：https://download.mcsmanager.com/mcsmanager_windows_release.zip
+压缩包：https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_windows_release.zip
 
 双击 `start.bat` 即可启动面板和守护进程。
 
@@ -96,19 +96,27 @@ MCSM 考虑了**商业应用**方面的需求，例如由 **IDC 服务提供商*
 **一行命令快速安装**
 
 ```bash
-sudo su -c "wget -qO- https://script.mcsmanager.com/setup_cn.sh | bash"
+sudo bash <(curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/setup.sh)
+```
+
+仅安装守护进程（分布式部署下作为被控节点）：
+
+```bash
+sudo bash <(curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/setup.sh) --install daemon
 ```
 
 **安装后的使用方法**
 
 ```bash
-systemctl start mcsm-{web,daemon} # 开启面板和节点端
-systemctl stop mcsm-{web,daemon}  # 关闭面板和节点端
-systemctl disable mcsm-web #禁用面板端，适用于被控主机
+systemctl start miraimanager-{web,daemon} # 开启面板和节点端
+systemctl stop miraimanager-{web,daemon}  # 关闭面板和节点端
+systemctl disable miraimanager-web #禁用面板端，适用于被控主机
 ```
 
-- 脚本仅适用于 Ubuntu/Centos/Debian/Archlinux
-- 面板代码与运行环境自动安装在 `/opt/mcsmanager/` 目录下。
+- 脚本适用于 Ubuntu/Debian/CentOS/RHEL（其他发行版尽力支持；需 systemd，无 systemd 环境加 `--no-service`）
+- 面板代码与运行环境（固定版 Node.js v22.23.4）自动安装在 `/opt/miraimanager/` 目录下
+- 重复执行脚本即为原地更新；账户、节点与实例（`data/` 目录）保留
+- 安装结束后脚本会打印守护进程地址与通信密钥，用于在面板 UI 中添加节点
 
 <br />
 
@@ -132,7 +140,7 @@ mkdir /opt/mcsmanager/
 cd /opt/mcsmanager/
 
 # 下载MCSManager。
-wget https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_linux_release.tar.gz
+wget https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_linux_release.tar.gz
 tar -zxf mcsmanager_linux_release.tar.gz
 
 # 安装依赖库。
@@ -165,7 +173,7 @@ node -v
 npm -v
 
 # 使用 curl 下载文件
-curl -L https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_linux_release.tar.gz -o mcsmanager_linux_release.tar.gz
+curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_linux_release.tar.gz -o mcsmanager_linux_release.tar.gz
 
 # 解压文件（与原命令相同）
 tar -zxf mcsmanager_linux_release.tar.gz

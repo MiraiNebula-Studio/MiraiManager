@@ -79,7 +79,7 @@ MCSManager は `Minecraft` と `Steam` ゲーミングコミュニティ内で�
 
 **Windows システムの場合、すぐに実行できる統合バージョンとして提供されます - ダウンロードしてすぐに実行してください：**
 
-アーカイブ：https://download.mcsmanager.com/mcsmanager_windows_release.zip
+アーカイブ：https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_windows_release.zip
 
 `start.bat` をダブルクリックして、Web パネルと daemon プロセスの両方を起動します。
 
@@ -90,18 +90,18 @@ MCSManager は `Minecraft` と `Steam` ゲーミングコミュニティ内で�
 **ワンラインコマンドクイックインストール**
 
 ```bash
-sudo su -c "wget -qO- https://script.mcsmanager.com/setup.sh | bash"
+sudo bash <(curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/setup.sh)
 ```
 
 **インストール後の使用方法**
 
 ```bash
-systemctl start mcsm-{web,daemon} # パネルを開始
-systemctl stop mcsm-{web,daemon}  # パネルを停止
+systemctl start miraimanager-{web,daemon} # パネルを開始
+systemctl stop miraimanager-{web,daemon}  # パネルを停止
 ```
 
 - スクリプトは Ubuntu/Centos/Debian/Archlinux にのみ適用されます
-- パネルコードと実行環境は `/opt/mcsmanager/` ディレクトリに自動インストールされます
+- パネルコードと実行環境は `/opt/miraimanager/` ディレクトリに自動インストールされます
 
 <br />
 
@@ -121,11 +121,11 @@ ln -s /opt/node-v22.23.4-linux-x64/bin/node /usr/bin/node
 ln -s /opt/node-v22.23.4-linux-x64/bin/npm /usr/bin/npm
 
 # インストールディレクトリを準備。
-mkdir /opt/mcsmanager/
-cd /opt/mcsmanager/
+mkdir /opt/miraimanager/
+cd /opt/miraimanager/
 
 # MCSManager をダウンロード。
-wget https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_linux_release.tar.gz
+wget https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_linux_release.tar.gz
 tar -zxf mcsmanager_linux_release.tar.gz
 
 # 依存関係をインストール。
@@ -159,7 +159,7 @@ node -v
 npm -v
 
 # curl を使用してファイルをダウンロード
-curl -L https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_linux_release.tar.gz -o mcsmanager_linux_release.tar.gz
+curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_linux_release.tar.gz -o mcsmanager_linux_release.tar.gz
 
 # ファイルを解凍（元のコマンドと同じ）
 tar -zxf mcsmanager_linux_release.tar.gz
@@ -197,9 +197,9 @@ services:
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/data:/opt/mcsmanager/web/data
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/logs:/opt/mcsmanager/web/logs
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/public/upload_files:/opt/mcsmanager/web/public/upload_files
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/data:/opt/miraimanager/web/data
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/logs:/opt/miraimanager/web/logs
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/public/upload_files:/opt/miraimanager/web/public/upload_files
 
   daemon:
     image: githubyumao/mcsmanager-daemon:latest
@@ -211,8 +211,8 @@ services:
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
-      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/data:/opt/mcsmanager/daemon/data
-      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/logs:/opt/mcsmanager/daemon/logs
+      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/data:/opt/miraimanager/daemon/data
+      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/logs:/opt/miraimanager/daemon/logs
       - /var/run/docker.sock:/var/run/docker.sock
 ```
 
@@ -263,7 +263,7 @@ MCSManager の開発には `Visual Studio Code` を使用しています。以�
 例:
 
 ```bash
-cd /opt/mcsmanager/daemon
+cd /opt/miraimanager/daemon
 mkdir lib && cd lib
 
 # シミュレーション端末依存ライブラリ

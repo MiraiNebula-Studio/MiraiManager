@@ -79,7 +79,7 @@ Chinesisch: https://docs.mcsmanager.com/zh_cn/
 
 **Für Windows-Systeme wird es als integrierte Version bereitgestellt, die sofort ausgeführt werden kann - herunterladen und sofort ausführen:**
 
-Archiv: https://download.mcsmanager.com/mcsmanager_windows_release.zip
+Archiv: https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_windows_release.zip
 
 Doppelklicken Sie auf `start.bat`, um sowohl das Web-Panel als auch den Daemon-Prozess zu starten.
 
@@ -90,18 +90,18 @@ Doppelklicken Sie auf `start.bat`, um sowohl das Web-Panel als auch den Daemon-P
 **Einzeiliger Befehl für schnelle Installation**
 
 ```bash
-sudo su -c "wget -qO- https://script.mcsmanager.com/setup.sh | bash"
+sudo bash <(curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/setup.sh)
 ```
 
 **Verwendung nach der Installation**
 
 ```bash
-systemctl start mcsm-{web,daemon} # Panel starten
-systemctl stop mcsm-{web,daemon}  # Panel stoppen
+systemctl start miraimanager-{web,daemon} # Panel starten
+systemctl stop miraimanager-{web,daemon}  # Panel stoppen
 ```
 
 - Skript gilt nur für Ubuntu/Centos/Debian/Archlinux
-- Panel-Code und Laufzeitumgebung werden automatisch im `/opt/mcsmanager/` Verzeichnis installiert.
+- Panel-Code und Laufzeitumgebung werden automatisch im `/opt/miraimanager/` Verzeichnis installiert.
 
 <br />
 
@@ -121,11 +121,11 @@ ln -s /opt/node-v22.23.4-linux-x64/bin/node /usr/bin/node
 ln -s /opt/node-v22.23.4-linux-x64/bin/npm /usr/bin/npm
 
 # Installationsverzeichnis vorbereiten.
-mkdir /opt/mcsmanager/
-cd /opt/mcsmanager/
+mkdir /opt/miraimanager/
+cd /opt/miraimanager/
 
 # MCSManager herunterladen.
-wget https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_linux_release.tar.gz
+wget https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_linux_release.tar.gz
 tar -zxf mcsmanager_linux_release.tar.gz
 
 # Abhängigkeiten installieren.
@@ -159,7 +159,7 @@ node -v
 npm -v
 
 # Verwenden Sie curl zum Herunterladen von Dateien
-curl -L https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_linux_release.tar.gz -o mcsmanager_linux_release.tar.gz
+curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_linux_release.tar.gz -o mcsmanager_linux_release.tar.gz
 
 # Dateien entpacken (gleicher Befehl wie ursprünglich)
 tar -zxf mcsmanager_linux_release.tar.gz
@@ -197,9 +197,9 @@ services:
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/data:/opt/mcsmanager/web/data
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/logs:/opt/mcsmanager/web/logs
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/public/upload_files:/opt/mcsmanager/web/public/upload_files
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/data:/opt/miraimanager/web/data
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/logs:/opt/miraimanager/web/logs
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/public/upload_files:/opt/miraimanager/web/public/upload_files
 
   daemon:
     image: githubyumao/mcsmanager-daemon:latest
@@ -211,8 +211,8 @@ services:
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
-      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/data:/opt/mcsmanager/daemon/data
-      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/logs:/opt/mcsmanager/daemon/logs
+      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/data:/opt/miraimanager/daemon/data
+      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/logs:/opt/miraimanager/daemon/logs
       - /var/run/docker.sock:/var/run/docker.sock
 ```
 
@@ -263,7 +263,7 @@ Laden Sie drei Abhängigkeitsdateien herunter, wählen Sie entsprechend Ihrer Sy
 Zum Beispiel:
 
 ```bash
-cd /opt/mcsmanager/daemon
+cd /opt/miraimanager/daemon
 mkdir lib && cd lib
 
 # Simulations-Terminal-Abhängigkeitsbibliothek

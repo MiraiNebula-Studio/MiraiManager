@@ -79,7 +79,7 @@ MCSManager ได้รับความนิยมในชุมชนเก
 
 **สำหรับระบบ Windows ได้รวมเป็นเวอร์ชันที่พร้อมใช้งาน - ดาวน์โหลดและรันได้ทันที:**
 
-ไฟล์บีบอัด: https://download.mcsmanager.com/mcsmanager_windows_release.zip
+ไฟล์บีบอัด: https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_windows_release.zip
 
 ดับเบิลคลิก `start.bat` เพื่อเปิดใช้งานทั้งแผงเว็บและกระบวนการ daemon
 
@@ -90,18 +90,18 @@ MCSManager ได้รับความนิยมในชุมชนเก
 **คำสั่งบรรทัดเดียวสำหรับการติดตั้งด่วน**
 
 ```bash
-sudo su -c "wget -qO- https://script.mcsmanager.com/setup.sh | bash"
+sudo bash <(curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/setup.sh)
 ```
 
 **การใช้งานหลังการติดตั้ง**
 
 ```bash
-systemctl start mcsm-{web,daemon} # เริ่มแผง
-systemctl stop mcsm-{web,daemon}  # หยุดแผง
+systemctl start miraimanager-{web,daemon} # เริ่มแผง
+systemctl stop miraimanager-{web,daemon}  # หยุดแผง
 ```
 
 - สคริปต์ใช้ได้เฉพาะ Ubuntu/Centos/Debian/Archlinux
-- โค้ดแผงและสภาพแวดล้อมการทำงานจะถูกติดตั้งอัตโนมัติในไดเรกทอรี `/opt/mcsmanager/`
+- โค้ดแผงและสภาพแวดล้อมการทำงานจะถูกติดตั้งอัตโนมัติในไดเรกทอรี `/opt/miraimanager/`
 
 <br />
 
@@ -121,11 +121,11 @@ ln -s /opt/node-v22.23.4-linux-x64/bin/node /usr/bin/node
 ln -s /opt/node-v22.23.4-linux-x64/bin/npm /usr/bin/npm
 
 # เตรียมไดเรกทอรีการติดตั้ง
-mkdir /opt/mcsmanager/
-cd /opt/mcsmanager/
+mkdir /opt/miraimanager/
+cd /opt/miraimanager/
 
 # ดาวน์โหลด MCSManager
-wget https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_linux_release.tar.gz
+wget https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_linux_release.tar.gz
 tar -zxf mcsmanager_linux_release.tar.gz
 
 # ติดตั้งการพึ่งพา
@@ -159,7 +159,7 @@ node -v
 npm -v
 
 # ใช้ curl เพื่อดาวน์โหลดไฟล์
-curl -L https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_linux_release.tar.gz -o mcsmanager_linux_release.tar.gz
+curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_linux_release.tar.gz -o mcsmanager_linux_release.tar.gz
 
 # แตกไฟล์ (คำสั่งเดียวกับเดิม)
 tar -zxf mcsmanager_linux_release.tar.gz
@@ -197,9 +197,9 @@ services:
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/data:/opt/mcsmanager/web/data
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/logs:/opt/mcsmanager/web/logs
-      - <CHANGE_ME_TO_INSTALL_PATH>/web/public/upload_files:/opt/mcsmanager/web/public/upload_files
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/data:/opt/miraimanager/web/data
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/logs:/opt/miraimanager/web/logs
+      - <CHANGE_ME_TO_INSTALL_PATH>/web/public/upload_files:/opt/miraimanager/web/public/upload_files
 
   daemon:
     image: githubyumao/mcsmanager-daemon:latest
@@ -211,8 +211,8 @@ services:
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
-      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/data:/opt/mcsmanager/daemon/data
-      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/logs:/opt/mcsmanager/daemon/logs
+      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/data:/opt/miraimanager/daemon/data
+      - <CHANGE_ME_TO_INSTALL_PATH>/daemon/logs:/opt/miraimanager/daemon/logs
       - /var/run/docker.sock:/var/run/docker.sock
 ```
 
@@ -263,7 +263,7 @@ docker compose pull && docker compose up -d
 ตัวอย่างเช่น:
 
 ```bash
-cd /opt/mcsmanager/daemon
+cd /opt/miraimanager/daemon
 mkdir lib && cd lib
 
 # ห้องสมุดการพึ่งพาเทอร์มินัลจำลอง

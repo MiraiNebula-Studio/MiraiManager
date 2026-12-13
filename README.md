@@ -85,7 +85,7 @@ Chinese: https://docs.mcsmanager.com/zh_cn/
 
 **For Windows systems, it comes as a ready-to-run integrated version - download and run it immediately.**
 
-Archive: https://download.mcsmanager.com/mcsmanager_windows_release.zip
+Archive: https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_windows_release.zip
 
 Double-click `start.bat` to launch both the web panel and daemon process.
 
@@ -96,18 +96,26 @@ Double-click `start.bat` to launch both the web panel and daemon process.
 **One-line command quick installation**
 
 ```bash
-sudo su -c "wget -qO- https://script.mcsmanager.com/setup.sh | bash"
+sudo bash <(curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/setup.sh)
+```
+
+Install the daemon only (extra node for a distributed deployment):
+
+```bash
+sudo bash <(curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/setup.sh) --install daemon
 ```
 
 **Usage after installation**
 
 ```bash
-systemctl start mcsm-{web,daemon} # Start panel
-systemctl stop mcsm-{web,daemon}  # Stop panel
+systemctl start miraimanager-{web,daemon} # Start panel
+systemctl stop miraimanager-{web,daemon}  # Stop panel
 ```
 
-- Script only applies to Ubuntu/Centos/Debian/Archlinux
-- Panel code and runtime environment are automatically installed in the `/opt/mcsmanager/` directory.
+- Script applies to Ubuntu/Debian/CentOS/RHEL (other distros best-effort; requires systemd, use `--no-service` without it)
+- Panel code and runtime environment (pinned Node.js v22.23.4) are automatically installed in the `/opt/miraimanager/` directory
+- Re-running the script updates the installation in place; accounts, nodes and instances (the `data/` directories) are preserved
+- The installer prints the daemon address and access key at the end — use them to add the node in the panel UI
 
 <br />
 
@@ -131,8 +139,8 @@ ln -s /opt/node-v22.23.4-linux-x64/bin/npm /usr/bin/npm
 mkdir /opt/mcsmanager/
 cd /opt/mcsmanager/
 
-# Step 4: Download the latest MCSManager release
-wget https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_linux_release.tar.gz
+# Step 4: Download the latest MiraiManager release
+wget https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_linux_release.tar.gz
 tar -zxf mcsmanager_linux_release.tar.gz
 
 # Step 5: Install dependencies
@@ -172,7 +180,7 @@ node -v
 npm -v
 
 # Step 2: Download the latest release using curl
-curl -L https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_linux_release.tar.gz -o mcsmanager_linux_release.tar.gz
+curl -L https://github.com/MiraiNebula-Studio/MiraiManager/releases/latest/download/mcsmanager_linux_release.tar.gz -o mcsmanager_linux_release.tar.gz
 
 # Step 3: Extract the downloaded archive
 tar -zxf mcsmanager_linux_release.tar.gz
