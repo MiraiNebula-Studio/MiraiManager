@@ -3297,7 +3297,7 @@
   "TXT_CODE_LOGIN_RESCUE_WARN_TITLE": "Inicio de sesión de rescate con credenciales (solo superadministrador)",
   "TXT_CODE_LOGIN_RESCUE_WARN_DESC": "Úselo solo cuando MiraiAccount no esté accesible. Las demás cuentas deben iniciar sesión mediante MiraiAccount.",
   "TXT_CODE_LOGIN_PASSWORD_WARN_TITLE": "Password login is for administrator emergencies only",
-  "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "Panel accounts are unified under MiraiAccount; use the button above for daily sign-in. Password login is an administrator-only fallback.",
+  "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "Panel accounts are unified under MiraiAccount; use MiraiAccount for daily sign-in. Password login is an administrator-only fallback.",
   "TXT_CODE_super_admin_self_edit": "A super administrator cannot change their own permission or points",
   "TXT_CODE_super_admin_self_resource": "Un superadministrador no puede asignarse nodos o instancias a su propia cuenta",
   "TXT_CODE_sso_unbind_disabled": "Accounts are unified under MiraiAccount login; unbinding is disabled",

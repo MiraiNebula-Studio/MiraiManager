@@ -3311,7 +3311,7 @@
   "TXT_CODE_LOGIN_RESCUE_WARN_TITLE": "抢救用凭据登录（仅限超级管理员）",
   "TXT_CODE_LOGIN_RESCUE_SWITCH": "超级管理员紧急登录",
   "TXT_CODE_LOGIN_PASSWORD_WARN_TITLE": "密码登录仅限超级管理员使用",
-  "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "其余账户请通过上方按钮经 MiraiAccount 授权登录，密码入口不受理普通账户与管理员。",
+  "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "其余账户请通过 MiraiAccount 授权登录，密码入口不受理普通账户与管理员。",
   "TXT_CODE_super_admin_self_edit": "超级管理员不能修改自己的权限或权限点",
   "TXT_CODE_super_admin_self_resource": "超级管理员不能给自己分配节点或实例资源",
   "TXT_CODE_sso_unbind_disabled": "账户已统一绑定 MiraiAccount 登录，禁止解绑",

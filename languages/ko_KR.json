@@ -3297,7 +3297,7 @@
   "TXT_CODE_LOGIN_RESCUE_WARN_TITLE": "복구용 자격 증명 로그인(슈퍼 관리자 전용)",
   "TXT_CODE_LOGIN_RESCUE_WARN_DESC": "MiraiAccount에 접근할 수 없을 때만 사용하세요. 다른 계정은 MiraiAccount로 로그인해야 합니다.",
   "TXT_CODE_LOGIN_PASSWORD_WARN_TITLE": "Password login is for administrator emergencies only",
-  "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "Panel accounts are unified under MiraiAccount; use the button above for daily sign-in. Password login is an administrator-only fallback.",
+  "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "Panel accounts are unified under MiraiAccount; use MiraiAccount for daily sign-in. Password login is an administrator-only fallback.",
   "TXT_CODE_super_admin_self_edit": "A super administrator cannot change their own permission or points",
   "TXT_CODE_super_admin_self_resource": "슈퍼 관리자는 자신의 계정에 노드나 인스턴스를 할당할 수 없습니다",
   "TXT_CODE_sso_unbind_disabled": "Accounts are unified under MiraiAccount login; unbinding is disabled",

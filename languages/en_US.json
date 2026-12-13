@@ -3311,7 +3311,7 @@
   "TXT_CODE_LOGIN_RESCUE_WARN_TITLE": "Rescue credential sign-in (super administrator only)",
   "TXT_CODE_LOGIN_RESCUE_SWITCH": "Super administrator emergency sign-in",
   "TXT_CODE_LOGIN_PASSWORD_WARN_TITLE": "Password login is for the super administrator only",
-  "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "All other accounts sign in through MiraiAccount above; password entry does not accept them.",
+  "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "All other accounts sign in through MiraiAccount; password entry does not accept them.",
   "TXT_CODE_super_admin_self_edit": "A super administrator cannot change their own permission or points",
   "TXT_CODE_super_admin_self_resource": "A super administrator cannot assign nodes or instances to their own account",
   "TXT_CODE_sso_unbind_disabled": "Accounts are unified under MiraiAccount login; unbinding is disabled",

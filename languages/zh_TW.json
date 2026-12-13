@@ -3311,7 +3311,7 @@
   "TXT_CODE_LOGIN_RESCUE_WARN_TITLE": "搶救用憑據登入（僅限超級管理員）",
   "TXT_CODE_LOGIN_RESCUE_WARN_DESC": "僅在 MiraiAccount 無法存取時使用；其餘帳戶仍須透過 MiraiAccount 登入。",
   "TXT_CODE_LOGIN_PASSWORD_WARN_TITLE": "密碼登入僅限管理員應急使用",
-  "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "面板賬戶已統一綁定 MiraiAccount，日常請使用上方按鈕授權登入；密碼登入僅作為管理員應急通道。",
+  "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "面板賬戶已統一綁定 MiraiAccount，日常請使用 MiraiAccount 授權登入；密碼登入僅作為管理員應急通道。",
   "TXT_CODE_super_admin_self_edit": "超級管理員不能修改自己的權限或權限點",
   "TXT_CODE_super_admin_self_resource": "超級管理員不能給自己分配節點或實例資源",
   "TXT_CODE_sso_unbind_disabled": "賬戶已統一綁定 MiraiAccount 登入，禁止解綁",
