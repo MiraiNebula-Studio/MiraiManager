@@ -26,6 +26,17 @@ router.put("/", permission({ level: ROLE.ADMIN }), async (ctx: Koa.Parameterized
   const { passWord } = config;
   if (passWord && !userSystem.validatePassword(passWord))
     throw new Error($t("TXT_CODE_router.user.passwordCheck"));
+  // Password management belongs to the super administrator alone: an
+  // administrator editing another account's password (or setting one on an
+  // SSO-bound account) undermines the SSO-only identity model.
+  if (passWord) {
+    const target = userSystem.getInstance(String(uuid));
+    const caller = getUserFromCtx(ctx);
+    if (!isSuperAdmin(caller)) throw new Error($t("TXT_CODE_point_grant_denied"));
+    if (target && !isSuperAdmin(target) && target.ssoBound) {
+      throw new Error($t("TXT_CODE_super_admin_protected"));
+    }
+  }
   // Point-grant guard: an administrator may not add permission points they do
   // not hold themselves (super admins bypass). Removing points is allowed.
   const caller = getUserFromCtx(ctx);

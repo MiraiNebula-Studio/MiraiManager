@@ -1237,7 +1237,6 @@
   "TXT_CODE_81ad9e80": "앱 마켓 플레이스를 통해 설치하지 않고 인스턴스를 생성하는보다 유연한 방법.",
   "TXT_CODE_81c2f4ae": "무장 스탠드를 물에서 움직이지 않기 위해 거짓으로 설정",
   "TXT_CODE_81cabec": "서버가 모든 구성 값을 서버 로그인에 버려야하는지 여부를 설정합니다.",
-  "TXT_CODE_81d7e7c5": "Minecraft 게임 서버와 모든 콘솔 프로그램을 지원하는 오픈 소스, 분산형, 즉시 사용 가능한 관리 패널",
   "TXT_CODE_8201d2c6": "실행 횟수/모든 인스턴스의 총 개수",
   "TXT_CODE_820ebc92": "컨테이너에 디렉터리 마운트",
   "TXT_CODE_821a742e": "동시 다운로드 작업은 {{count}}개만 가능합니다!",
@@ -3079,7 +3078,6 @@
   "TXT_CODE_SSO_UNBIND": "SSO 바인딩 해제",
   "TXT_CODE_SSO_UNBIND_CONFIRM": "사용자 {userName}의 SSO 바인딩을 해제하시겠습니까?",
   "TXT_CODE_SSO_UNBIND_SUCCESS": "SSO 바인딩이 성공적으로 해제되었습니다",
-  "TXT_CODE_SSO_ONLY_MODE_WARN": "암호 로그인이 비활성화되어 있습니다. SSO 로그인을 사용하세요.",
   "TXT_CODE_SSO_ERROR": "SSO 오류",
   "TXT_CODE_SSO_ERROR_INIT_FAILED": "SSO 초기화 실패",
   "TXT_CODE_SSO_ERROR_AUTH_FAILED": "SSO 인증 실패",
@@ -3329,5 +3327,6 @@
   "TXT_CODE_reserved_switch_desc": "사용자 이름을 확보하는 플레이스홀더로, MiraiAccount 소유자가 처음 로그인하면 자동 활성화됩니다. 예약 계정은 비밀번호로 로그인할 수 없습니다.",
   "TXT_CODE_reserved_login_refused": "이 계정은 예약되어 있어 MiraiAccount로 활성화될 때까지 로그인할 수 없습니다",
   "TXT_CODE_reserved_unreserve_refused": "예약을 해제할 수 없습니다: 이 계정에는 사용 가능한 비밀번호가 없습니다",
-  "TXT_CODE_login_super_only": "비밀번호 로그인은 슈퍼 관리자만 사용할 수 있습니다. MiraiAccount로 로그인하세요."
+  "TXT_CODE_login_super_only": "비밀번호 로그인은 슈퍼 관리자만 사용할 수 있습니다. MiraiAccount로 로그인하세요.",
+  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in"
 }

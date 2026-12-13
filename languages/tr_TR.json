@@ -1237,7 +1237,6 @@
   "TXT_CODE_81ad9e80": "Uygulama pazarı üzerinden yüklemeden örnekler oluşturmanın daha esnek bir yolu.",
   "TXT_CODE_81c2f4ae": "Zırh standartlarının su içinde hareket etmesine izin vermemek için false olarak ayarlayın",
   "TXT_CODE_81cabec": "Sunucunun tüm yapılandırma değerlerini Sunucuya Dökümlemeye Devam Ede Duyurup Başlangıçta Oturum Açması",
-  "TXT_CODE_81d7e7c5": "Açık kaynaklı, dağıtılmış ve kullanıma hazır yönetim paneli. Minecraft sunucularını ve tüm konsol programlarını destekler.",
   "TXT_CODE_8201d2c6": "Çalışıyor / Toplam",
   "TXT_CODE_820ebc92": "Dizini Konteynere Bağlayın",
   "TXT_CODE_821a742e": "Sadece {{count}} eşzamanlı indirme görevi var!",
@@ -3079,7 +3078,6 @@
   "TXT_CODE_SSO_UNBIND": "SSO Bağlantısını Kaldır",
   "TXT_CODE_SSO_UNBIND_CONFIRM": "{userName} kullanıcısı için SSO bağlantısını kaldırmak istediğinizden emin misiniz?",
   "TXT_CODE_SSO_UNBIND_SUCCESS": "SSO bağlantısı başarıyla kaldırıldı",
-  "TXT_CODE_SSO_ONLY_MODE_WARN": "Parola ile oturum açma devre dışı. Lütfen SSO oturum açmayı kullanın.",
   "TXT_CODE_SSO_ERROR": "SSO Hatası",
   "TXT_CODE_SSO_ERROR_INIT_FAILED": "SSO Başlatma Başarısız",
   "TXT_CODE_SSO_ERROR_AUTH_FAILED": "SSO Kimlik Doğrulaması Başarısız",
@@ -3329,5 +3327,6 @@
   "TXT_CODE_reserved_switch_desc": "MiraiAccount sahibi ilk kez giriş yapana kadar kullanıcı adını tutan yer tutucu (sonra otomatik etkinleşir). Rezerve hesaplar şifreyle giriş yapamaz.",
   "TXT_CODE_reserved_login_refused": "Bu hesap rezerve edilmiştir ve MiraiAccount ile etkinleştirilene kadar giriş yapamaz",
   "TXT_CODE_reserved_unreserve_refused": "Rezervasyon kaldırılamaz: bu hesabın kullanılabilir bir şifresi yok",
-  "TXT_CODE_login_super_only": "Şifreyle giriş yalnızca süper yöneticiye açıktır; lütfen MiraiAccount ile giriş yapın."
+  "TXT_CODE_login_super_only": "Şifreyle giriş yalnızca süper yöneticiye açıktır; lütfen MiraiAccount ile giriş yapın.",
+  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in"
 }

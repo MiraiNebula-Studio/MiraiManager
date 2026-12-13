@@ -1237,7 +1237,6 @@
   "TXT_CODE_81ad9e80": "A more flexible way to create instances, without installing through the app marketplace.",
   "TXT_CODE_81c2f4ae": "Set to false to disallow armorstands from moving in water",
   "TXT_CODE_81cabec": "Sets whether the server should dump all configuration values to the server log on startup",
-  "TXT_CODE_81d7e7c5": "Open-source, distributed, and out-of-the-box management panel. Support Minecraft servers and all console programs.",
   "TXT_CODE_8201d2c6": "Running / Total",
   "TXT_CODE_820ebc92": "Mount Directory into Container",
   "TXT_CODE_821a742e": "Only have {{count}} concurrent download tasks!",
@@ -3111,7 +3110,6 @@
   "TXT_CODE_SSO_UNBIND": "Unbind SSO",
   "TXT_CODE_SSO_UNBIND_CONFIRM": "Are you sure to unbind SSO for user {userName}?",
   "TXT_CODE_SSO_UNBIND_SUCCESS": "SSO unbound successfully",
-  "TXT_CODE_SSO_ONLY_MODE_WARN": "Password login is disabled. Please use SSO login.",
   "TXT_CODE_SSO_ERROR": "SSO Error",
   "TXT_CODE_SSO_ERROR_INIT_FAILED": "SSO Initialization Failed",
   "TXT_CODE_SSO_ERROR_AUTH_FAILED": "SSO Authentication Failed",
@@ -3337,5 +3335,6 @@
   "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "All other accounts sign in through MiraiAccount above; password entry does not accept them.",
   "TXT_CODE_super_admin_self_edit": "A super administrator cannot change their own permission or points",
   "TXT_CODE_super_admin_self_resource": "A super administrator cannot assign nodes or instances to their own account",
-  "TXT_CODE_sso_unbind_disabled": "Accounts are unified under MiraiAccount login; unbinding is disabled"
+  "TXT_CODE_sso_unbind_disabled": "Accounts are unified under MiraiAccount login; unbinding is disabled",
+  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in"
 }

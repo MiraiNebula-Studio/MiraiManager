@@ -1237,7 +1237,6 @@
   "TXT_CODE_81ad9e80": "Uma maneira mais flexível de criar instâncias, sem instalar no mercado de aplicativos.",
   "TXT_CODE_81c2f4ae": "Defina como false para proibir as armadilhas de se mover na água",
   "TXT_CODE_81cabec": "Define se o servidor deve despejar todos os valores de configuração no servidor Log On Startup",
-  "TXT_CODE_81d7e7c5": "Painel de gerenciamento de código aberto, distribuído e pronto para uso. Suporta servidores Minecraft e todos os programas de console.",
   "TXT_CODE_8201d2c6": "Em Execução / Total",
   "TXT_CODE_820ebc92": "Montar Diretório no Contêiner",
   "TXT_CODE_821a742e": "Apenas {{count}} tarefas de download simultâneas!",
@@ -3079,7 +3078,6 @@
   "TXT_CODE_SSO_UNBIND": "Desvincular SSO",
   "TXT_CODE_SSO_UNBIND_CONFIRM": "Tem certeza de que deseja desvincular o SSO do usuário {userName}?",
   "TXT_CODE_SSO_UNBIND_SUCCESS": "SSO desvinculado com sucesso",
-  "TXT_CODE_SSO_ONLY_MODE_WARN": "O login por senha está desativado. Por favor, use o login SSO.",
   "TXT_CODE_SSO_ERROR": "Erro SSO",
   "TXT_CODE_SSO_ERROR_INIT_FAILED": "Falha na inicialização SSO",
   "TXT_CODE_SSO_ERROR_AUTH_FAILED": "Falha na autenticação SSO",
@@ -3329,5 +3327,6 @@
   "TXT_CODE_reserved_switch_desc": "Espaço reservado que mantém o nome de usuário até que seu proprietário MiraiAccount faça login pela primeira vez (então ativado automaticamente). Contas reservadas não podem fazer login por senha.",
   "TXT_CODE_reserved_login_refused": "Esta conta está reservada e não pode fazer login até ser ativada via MiraiAccount",
   "TXT_CODE_reserved_unreserve_refused": "Não é possível cancelar a reserva: esta conta não tem uma senha utilizável",
-  "TXT_CODE_login_super_only": "O login por senha é exclusivo do superadministrador; entre via MiraiAccount."
+  "TXT_CODE_login_super_only": "O login por senha é exclusivo do superadministrador; entre via MiraiAccount.",
+  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in"
 }

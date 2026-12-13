@@ -1237,7 +1237,6 @@
   "TXT_CODE_81ad9e80": "更自由的建立執行個體方式，不透過應用程式市集進行安裝。",
   "TXT_CODE_81c2f4ae": "將其設定為 false 以阻止盔甲座在水中移動",
   "TXT_CODE_81cabec": "設定伺服器是否應在啟動時將所有設定值轉存到伺服器日誌",
-  "TXT_CODE_81d7e7c5": "開源、分散式、開箱即用，支援 Minecraft 遊戲伺服端與所有控制台程式的管理面板",
   "TXT_CODE_8201d2c6": "執行中數量 / 全部執行個體總數",
   "TXT_CODE_820ebc92": "掛載目錄到容器",
   "TXT_CODE_821a742e": "僅允許 {{count}} 個同時下載任務！",
@@ -3079,7 +3078,6 @@
   "TXT_CODE_SSO_UNBIND": "解除 SSO 綁定",
   "TXT_CODE_SSO_UNBIND_CONFIRM": "確定要解除使用者 {userName} 的 SSO 綁定嗎？",
   "TXT_CODE_SSO_UNBIND_SUCCESS": "SSO 綁定已解除",
-  "TXT_CODE_SSO_ONLY_MODE_WARN": "密碼登入已停用，請改用 SSO 方式登入。",
   "TXT_CODE_SSO_ERROR": "SSO 錯誤",
   "TXT_CODE_SSO_ERROR_INIT_FAILED": "SSO 初始化失敗",
   "TXT_CODE_SSO_ERROR_AUTH_FAILED": "SSO 認證失敗",
@@ -3337,5 +3335,6 @@
   "TXT_CODE_LOGIN_PASSWORD_WARN_DESC": "面板賬戶已統一綁定 MiraiAccount，日常請使用上方按鈕授權登入；密碼登入僅作為管理員應急通道。",
   "TXT_CODE_super_admin_self_edit": "超級管理員不能修改自己的權限或權限點",
   "TXT_CODE_super_admin_self_resource": "超級管理員不能給自己分配節點或實例資源",
-  "TXT_CODE_sso_unbind_disabled": "賬戶已統一綁定 MiraiAccount 登入，禁止解綁"
+  "TXT_CODE_sso_unbind_disabled": "賬戶已統一綁定 MiraiAccount 登入，禁止解綁",
+  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in"
 }

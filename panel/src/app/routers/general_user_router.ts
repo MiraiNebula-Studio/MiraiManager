@@ -6,6 +6,7 @@ import { ROLE } from "../entity/user";
 import { $t } from "../i18n";
 import permission from "../middleware/permission";
 import validator from "../middleware/validator";
+import { isSuperAdmin } from "../service/permission_service";
 import { getInstancesByUuid } from "../service/instance_service";
 import { getOperationLoggerOperator, operationLogger } from "../service/operation_logger";
 import {
@@ -64,7 +65,13 @@ router.put("/update", permission({ level: ROLE.USER }), async (ctx: Koa.Paramete
   if (userUuid) {
     const config = ctx.request.body;
     const { passWord, isInit } = config;
-    if (!userSystem.validatePassword(passWord))
+    // Password self-management belongs to the super administrator alone
+    // (mirrors the credential-login policy): every other account is
+    // SSO-bound and must not set or change a password.
+    if (passWord !== undefined && !isSuperAdmin(userSystem.getInstance(userUuid))) {
+      throw new Error($t("TXT_CODE_login_super_only"));
+    }
+    if (passWord !== undefined && !userSystem.validatePassword(passWord))
       throw new Error($t("TXT_CODE_router.user.passwordCheck"));
     const user = userSystem.getInstance(userUuid);
     await userSystem.edit(userUuid, { passWord, isInit });

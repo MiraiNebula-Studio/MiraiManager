@@ -1237,7 +1237,6 @@
   "TXT_CODE_81ad9e80": "Un moyen plus flexible de créer des instances, sans s'installer via le marché des applications.",
   "TXT_CODE_81c2f4ae": "Réglé sur False pour interdire les armures de se déplaçant dans l'eau",
   "TXT_CODE_81cabec": "Définit si le serveur doit vider toutes les valeurs de configuration dans le connexion du serveur au démarrage",
-  "TXT_CODE_81d7e7c5": "Panneau d'administration open source, décentralisé et prêt à l'emploi qui prend en charge les serveurs de jeux Minecraft et tous les programmes de console",
   "TXT_CODE_8201d2c6": "Nombre d'exécutions/Nombre total de toutes les instances",
   "TXT_CODE_820ebc92": "Monter le répertoire sur le conteneur",
   "TXT_CODE_821a742e": "Seulement {{count}} tâches de téléchargement simultanées !",
@@ -3079,7 +3078,6 @@
   "TXT_CODE_SSO_UNBIND": "Délier le SSO",
   "TXT_CODE_SSO_UNBIND_CONFIRM": "Êtes-vous sûr de délier le SSO pour l'utilisateur {userName} ?",
   "TXT_CODE_SSO_UNBIND_SUCCESS": "SSO délié avec succès",
-  "TXT_CODE_SSO_ONLY_MODE_WARN": "La connexion par mot de passe est désactivée. Veuillez utiliser la connexion SSO.",
   "TXT_CODE_SSO_ERROR": "Erreur SSO",
   "TXT_CODE_SSO_ERROR_INIT_FAILED": "Échec de l'initialisation SSO",
   "TXT_CODE_SSO_ERROR_AUTH_FAILED": "Échec de l'authentification SSO",
@@ -3329,5 +3327,6 @@
   "TXT_CODE_reserved_switch_desc": "Placeholder qui réserve le nom d’utilisateur jusqu’à la première connexion de son propriétaire MiraiAccount (puis activé automatiquement). Les comptes réservés ne peuvent pas se connecter par mot de passe.",
   "TXT_CODE_reserved_login_refused": "Ce compte est réservé et ne peut se connecter qu’après activation via MiraiAccount",
   "TXT_CODE_reserved_unreserve_refused": "Impossible d’annuler la réservation : ce compte n’a pas de mot de passe utilisable",
-  "TXT_CODE_login_super_only": "La connexion par mot de passe est réservée au super-administrateur ; connectez-vous via MiraiAccount."
+  "TXT_CODE_login_super_only": "La connexion par mot de passe est réservée au super-administrateur ; connectez-vous via MiraiAccount.",
+  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in"
 }

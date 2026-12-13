@@ -179,11 +179,6 @@ const toOverview = () => {
           <a-typography-title :level="3">
             {{ t("TXT_CODE_00000001") }}
           </a-typography-title>
-          <a-typography-paragraph>
-            <a-typography-text>
-              {{ t("TXT_CODE_81d7e7c5") }}
-            </a-typography-text>
-          </a-typography-paragraph>
         </a-typography>
         <a-button
           v-if="appState.isInstall"

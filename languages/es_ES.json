@@ -1237,7 +1237,6 @@
   "TXT_CODE_81ad9e80": "Una forma más flexible de crear instancias, sin instalar a través del mercado de aplicaciones.",
   "TXT_CODE_81c2f4ae": "Establecer en falso para no permitir que los armarios se muevan en agua",
   "TXT_CODE_81cabec": "Establece si el servidor debe volcar todos los valores de configuración al inicio de sesión de registro del servidor",
-  "TXT_CODE_81d7e7c5": "Panel de administración de código abierto, descentralizado y listo para usar que admite servidores de juegos de Minecraft y todos los programas de consola.",
   "TXT_CODE_8201d2c6": "Número de ejecuciones/Número total de todas las instancias",
   "TXT_CODE_820ebc92": "Montar directorio en contenedor",
   "TXT_CODE_821a742e": "Solo {{count}} tareas de descarga simultáneas",
@@ -3079,7 +3078,6 @@
   "TXT_CODE_SSO_UNBIND": "Desvincular SSO",
   "TXT_CODE_SSO_UNBIND_CONFIRM": "¿Estás seguro de desvincular SSO para el usuario {userName}?",
   "TXT_CODE_SSO_UNBIND_SUCCESS": "SSO desvinculado correctamente",
-  "TXT_CODE_SSO_ONLY_MODE_WARN": "El inicio de sesión con contraseña está desactivado. Por favor, usa el inicio de sesión SSO.",
   "TXT_CODE_SSO_ERROR": "Error de SSO",
   "TXT_CODE_SSO_ERROR_INIT_FAILED": "Inicialización de SSO fallida",
   "TXT_CODE_SSO_ERROR_AUTH_FAILED": "Autenticación SSO fallida",
@@ -3329,5 +3327,6 @@
   "TXT_CODE_reserved_switch_desc": "Marcador que retiene el nombre de usuario hasta que su propietario de MiraiAccount inicie sesión por primera vez (entonces se activa automáticamente). Las cuentas reservadas no pueden iniciar sesión con contraseña.",
   "TXT_CODE_reserved_login_refused": "Esta cuenta está reservada y no puede iniciar sesión hasta activarse mediante MiraiAccount",
   "TXT_CODE_reserved_unreserve_refused": "No se puede quitar la reserva: esta cuenta no tiene una contraseña utilizable",
-  "TXT_CODE_login_super_only": "El inicio de sesión con contraseña está reservado al superadministrador; inicie sesión mediante MiraiAccount."
+  "TXT_CODE_login_super_only": "El inicio de sesión con contraseña está reservado al superadministrador; inicie sesión mediante MiraiAccount.",
+  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in"
 }

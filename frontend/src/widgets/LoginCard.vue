@@ -159,44 +159,43 @@ onMounted(async () => {
           </a-typography-paragraph>
           <div class="account-input-container">
             <div v-if="ssoInfo?.enabled && ssoInfo?.onlyMode" class="sso-only-container">
-              <a-typography-paragraph type="secondary" class="mb-20">
-                {{ t("TXT_CODE_SSO_ONLY_MODE_WARN") }}
-              </a-typography-paragraph>
-              <a-button size="large" type="primary" block @click="handleSsoLogin">
-                <template #icon>
-                  <img
-                    v-if="ssoInfo?.iconUrl"
-                    :src="ssoInfo.iconUrl"
-                    style="width: 16px; height: 16px; margin-right: 6px; vertical-align: middle"
-                  />
-                  <LoginOutlined v-else />
-                </template>
-                {{
-                  ssoInfo?.providerName
-                    ? t("TXT_CODE_SSO_LOGIN_BTN", { name: ssoInfo.providerName })
-                    : t("TXT_CODE_SSO_LOGIN_BTN_DEFAULT")
-                }}
-              </a-button>
+              <template v-if="!showPasswordLogin">
+                <a-button size="large" type="primary" block @click="handleSsoLogin">
+                  <template #icon>
+                    <img
+                      v-if="ssoInfo?.iconUrl"
+                      :src="ssoInfo.iconUrl"
+                      style="width: 16px; height: 16px; margin-right: 6px; vertical-align: middle"
+                    />
+                    <LoginOutlined v-else />
+                  </template>
+                  {{
+                    ssoInfo?.providerName
+                      ? t("TXT_CODE_SSO_LOGIN_BTN", { name: ssoInfo.providerName })
+                      : t("TXT_CODE_SSO_LOGIN_BTN_DEFAULT")
+                  }}
+                </a-button>
 
-              <!-- Rescue entry: when the IdP is unreachable the single super
-                   administrator still needs a credential path. Hidden behind
-                   an explicit switch like the SSO-first variant; the backend
-                   only ever accepts the super administrator here. -->
-              <div v-if="!showPasswordLogin" class="text-center mt-24">
-                <a @click.prevent="showPasswordLogin = true" class="login-switch-link">
-                  {{ t("TXT_CODE_LOGIN_RESCUE_SWITCH") }}
-                </a>
-              </div>
+                <!-- Rescue entry: when the IdP is unreachable the single super
+                     administrator still needs a credential path. The switch
+                     swaps the SSO button for the credential form; a back link
+                     restores the SSO-first surface. -->
+                <div class="text-center mt-24">
+                  <a @click.prevent="showPasswordLogin = true" class="login-switch-link">
+                    {{ t("TXT_CODE_LOGIN_RESCUE_SWITCH") }}
+                  </a>
+                </div>
+              </template>
 
-              <template v-if="showPasswordLogin">
+              <template v-else>
                 <a-alert
-                  class="mt-20"
+                  class="mb-20"
                   type="warning"
                   show-icon
                   :message="t('TXT_CODE_LOGIN_RESCUE_WARN_TITLE')"
                   :description="t('TXT_CODE_LOGIN_RESCUE_WARN_DESC')"
                 />
-                <form @submit.prevent style="margin-top: 16px">
+                <form @submit.prevent>
                   <div v-if="!is2Fa">
                     <a-input
                       v-model:value="formData.username"
@@ -242,6 +241,9 @@ onMounted(async () => {
                 </form>
 
                 <div class="mt-24 flex-between align-center">
+                  <a @click.prevent="showPasswordLogin = false" class="login-switch-link">
+                    {{ t("TXT_CODE_LOGIN_RESCUE_BACK") }}
+                  </a>
                   <div class="justify-end">
                     <a-button
                       size="large"
