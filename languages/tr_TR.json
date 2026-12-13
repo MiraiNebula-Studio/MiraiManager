@@ -3307,7 +3307,7 @@
   "TXT_CODE_reserved_login_refused": "Bu hesap rezerve edilmiştir ve MiraiAccount ile etkinleştirilene kadar giriş yapamaz",
   "TXT_CODE_reserved_unreserve_refused": "Rezervasyon kaldırılamaz: bu hesabın kullanılabilir bir şifresi yok",
   "TXT_CODE_login_super_only": "Şifreyle giriş yalnızca süper yöneticiye açıktır; lütfen MiraiAccount ile giriş yapın.",
-  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in",
+  "TXT_CODE_LOGIN_RESCUE_BACK": "MiraiAccount girişine dön",
   "TXT_CODE_login_setpassword_title": "Şifrenizi ayarlayın",
   "TXT_CODE_login_setpassword_desc": "Bu hesabın henüz şifresi yok. Acil girişi tamamlamak için bir şifre ayarlayın (gelecekteki kurtarma girişlerinde de kullanılır).",
   "TXT_CODE_login_setpassword_invalid": "Şifre 9-36 karakter olmalı ve büyük harf, küçük harf ile rakam içermelidir.",

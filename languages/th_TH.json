@@ -3307,7 +3307,7 @@
   "TXT_CODE_reserved_login_refused": "บัญชีนี้ถูกสงวนไว้และจะเข้าสู่ระบบไม่ได้จนกว่าจะเปิดใช้งานผ่าน MiraiAccount",
   "TXT_CODE_reserved_unreserve_refused": "ไม่สามารถยกเลิกการสงวนได้: บัญชีนี้ไม่มีรหัสผ่านที่ใช้ได้",
   "TXT_CODE_login_super_only": "การเข้าสู่ระบบด้วยรหัสผ่านสำหรับผู้ดูแลสูงสุดเท่านั้น โปรดเข้าสู่ระบบผ่าน MiraiAccount",
-  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in",
+  "TXT_CODE_LOGIN_RESCUE_BACK": "กลับไปเข้าสู่ระบบ MiraiAccount",
   "TXT_CODE_login_setpassword_title": "ตั้งรหัสผ่านของคุณ",
   "TXT_CODE_login_setpassword_desc": "บัญชีนี้ยังไม่มีรหัสผ่าน ตั้งรหัสผ่านเพื่อเข้าสู่ระบบฉุกเฉินให้เสร็จ (ใช้สำหรับการเข้าสู่ระบบสำรองในอนาคตด้วย)",
   "TXT_CODE_login_setpassword_invalid": "รหัสผ่านต้องมี 9-36 ตัวอักษร มีตัวพิมพ์ใหญ่ ตัวพิมพ์เล็ก และตัวเลข",

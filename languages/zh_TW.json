@@ -3315,7 +3315,7 @@
   "TXT_CODE_super_admin_self_edit": "超級管理員不能修改自己的權限或權限點",
   "TXT_CODE_super_admin_self_resource": "超級管理員不能給自己分配節點或實例資源",
   "TXT_CODE_sso_unbind_disabled": "賬戶已統一綁定 MiraiAccount 登入，禁止解綁",
-  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in",
+  "TXT_CODE_LOGIN_RESCUE_BACK": "返回 MiraiAccount 登入",
   "TXT_CODE_login_setpassword_title": "設定您的密碼",
   "TXT_CODE_login_setpassword_desc": "該帳戶尚未設定密碼。請設定一個以完成緊急登入（之後也可用於搶救登入）。",
   "TXT_CODE_login_setpassword_invalid": "密碼須為 9-36 位，且包含大寫字母、小寫字母和數字。",

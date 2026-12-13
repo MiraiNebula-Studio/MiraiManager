@@ -3307,7 +3307,7 @@
   "TXT_CODE_reserved_login_refused": "Esta conta está reservada e não pode fazer login até ser ativada via MiraiAccount",
   "TXT_CODE_reserved_unreserve_refused": "Não é possível cancelar a reserva: esta conta não tem uma senha utilizável",
   "TXT_CODE_login_super_only": "O login por senha é exclusivo do superadministrador; entre via MiraiAccount.",
-  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in",
+  "TXT_CODE_LOGIN_RESCUE_BACK": "Voltar ao login do MiraiAccount",
   "TXT_CODE_login_setpassword_title": "Defina sua senha",
   "TXT_CODE_login_setpassword_desc": "Esta conta ainda não tem senha. Defina uma para concluir o login de emergência (também usada em resgates futuros).",
   "TXT_CODE_login_setpassword_invalid": "A senha deve ter 9-36 caracteres com maiúsculas, minúsculas e um dígito.",

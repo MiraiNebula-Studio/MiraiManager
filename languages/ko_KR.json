@@ -3307,7 +3307,7 @@
   "TXT_CODE_reserved_login_refused": "이 계정은 예약되어 있어 MiraiAccount로 활성화될 때까지 로그인할 수 없습니다",
   "TXT_CODE_reserved_unreserve_refused": "예약을 해제할 수 없습니다: 이 계정에는 사용 가능한 비밀번호가 없습니다",
   "TXT_CODE_login_super_only": "비밀번호 로그인은 슈퍼 관리자만 사용할 수 있습니다. MiraiAccount로 로그인하세요.",
-  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in",
+  "TXT_CODE_LOGIN_RESCUE_BACK": "MiraiAccount 로그인으로 돌아가기",
   "TXT_CODE_login_setpassword_title": "비밀번호 설정",
   "TXT_CODE_login_setpassword_desc": "이 계정에는 비밀번호가 없습니다. 긴급 로그인을 완료하려면 설정하세요(이후 복구 로그인에도 사용됩니다).",
   "TXT_CODE_login_setpassword_invalid": "비밀번호는 9-36자이며 대문자, 소문자, 숫자를 포함해야 합니다.",
