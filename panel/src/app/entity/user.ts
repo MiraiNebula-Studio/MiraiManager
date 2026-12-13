@@ -19,11 +19,15 @@ export class User implements IUser {
   salt: string = "";
   permission: number = 0;
   // Permission points granted to this user (catalog in mcsmanager-common).
-  // Absent/empty = legacy numeric-only behavior. ["*"] = super administrator.
-  permissionPoints?: string[];
+  // Empty array = legacy numeric-only behavior. ["*"] = super administrator.
+  // MUST default to []: StorageSubsystem.defineAttr only copies keys that
+  // exist on the target instance, so an uninitialized optional field would
+  // silently drop its stored value on every load (and on re-store, drop it
+  // from disk too).
+  permissionPoints: string[] = [];
   // Whole nodes (daemonIds) granted to this user; every instance on a granted
-  // node passes the ownership check. Absent/empty = per-instance only.
-  allowedNodes?: string[];
+  // node passes the ownership check. Empty = per-instance only.
+  allowedNodes: string[] = [];
   registerTime: string = "";
   loginTime: string = "";
   instances: Array<IUserApp> = [];
