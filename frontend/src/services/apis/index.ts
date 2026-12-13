@@ -302,8 +302,6 @@ export interface SsoPublicConfig {
   enabled: boolean;
   onlyMode?: boolean;
   autoRedirect?: boolean;
-  providerName?: string;
-  iconUrl?: string;
 }
 
 export const ssoConfig = useDefineApi<any, SsoPublicConfig | null>({

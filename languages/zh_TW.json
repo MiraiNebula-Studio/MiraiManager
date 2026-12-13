@@ -3039,10 +3039,6 @@
   "TXT_CODE_SSO_ONLY_MODE_DESC": "啟用後將停用密碼登入，僅允許透過 SSO 方式登入。",
   "TXT_CODE_SSO_AUTO_REDIRECT": "自動跳轉至 SSO 登入",
   "TXT_CODE_SSO_AUTO_REDIRECT_DESC": "開啟後存取登入頁面時將自動跳轉到 SSO 提供商進行登入。可透過在登入位址後新增 ?ssoAutoRedirect=false 暫時關閉自動跳轉。",
-  "TXT_CODE_SSO_PROVIDER_NAME": "提供商名稱",
-  "TXT_CODE_SSO_PROVIDER_NAME_DESC": "顯示在登入頁面 SSO 按鈕上的名稱。",
-  "TXT_CODE_SSO_ICON_URL": "圖示位址",
-  "TXT_CODE_SSO_ICON_URL_DESC": "SSO 提供商的圖示 URL，顯示在登入按鈕上。",
   "TXT_CODE_SSO_ISSUER": "Issuer 位址",
   "TXT_CODE_SSO_ISSUER_DESC": "OIDC 探索端點的基礎位址 (不包含 /.well-known/openid-configuration)，用於自動探索 OIDC 服務端點。",
   "TXT_CODE_SSO_AUTHORIZE_URL": "授權 URL",
@@ -3061,8 +3057,6 @@
   "TXT_CODE_SSO_CALLBACK_URL_DESC": "OAuth2 重新導向 URI。留空則根據面板位址自動產生。必須與身分提供商中設定的重新導向 URI 一致。",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "SSO 身分設定變更",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "你正在修改 SSO 的關鍵身分識別設定 (協定類型、Issuer 位址、Userinfo URL 或使用者 ID 欄位)。儲存後，所有已綁定 SSO 的使用者將被自動解除綁定，需要重新綁定第三方帳號。是否繼續？",
-  "TXT_CODE_SSO_LOGIN_BTN": "使用 {name} 登入",
-  "TXT_CODE_SSO_LOGIN_BTN_DEFAULT": "SSO 登入",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "或",
   "TXT_CODE_SSO_BIND_TITLE": "綁定 SSO 帳號",
   "TXT_CODE_SSO_BIND_DESC": "首次使用 SSO 登入，請先綁定您的 MiraiManager 帳號。",
@@ -3341,5 +3335,6 @@
   "TXT_CODE_login_setpassword_desc": "該帳戶尚未設定密碼。請設定一個以完成緊急登入（之後也可用於搶救登入）。",
   "TXT_CODE_login_setpassword_invalid": "密碼須為 9-36 位，且包含大寫字母、小寫字母和數字。",
   "TXT_CODE_login_setpassword_done": "密碼已儲存，正在登入…",
-  "TXT_CODE_install_oobe_password_desc": "為超級管理員設定搶救密碼。當 MiraiAccount 無法存取時，這是唯一的憑據登入方式。"
+  "TXT_CODE_install_oobe_password_desc": "為超級管理員設定搶救密碼。當 MiraiAccount 無法存取時，這是唯一的憑據登入方式。",
+  "TXT_CODE_SSO_LOGIN_MIRAI": "使用 MiraiAccount 登入"
 }

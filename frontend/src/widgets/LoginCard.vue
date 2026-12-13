@@ -193,18 +193,11 @@ onMounted(async () => {
               <template v-if="!showPasswordLogin">
                 <a-button size="large" type="primary" block @click="handleSsoLogin">
                   <template #icon>
-                    <img
-                      v-if="ssoInfo?.iconUrl"
-                      :src="ssoInfo.iconUrl"
-                      style="width: 16px; height: 16px; margin-right: 6px; vertical-align: middle"
-                    />
-                    <LoginOutlined v-else />
+                    <LoginOutlined />
                   </template>
-                  {{
-                    ssoInfo?.providerName
-                      ? t("TXT_CODE_SSO_LOGIN_BTN", { name: ssoInfo.providerName })
-                      : t("TXT_CODE_SSO_LOGIN_BTN_DEFAULT")
-                  }}
+                  <!-- Third-party sign-in is exclusively MiraiAccount: the
+                       provider name is fixed, not a configurable setting. -->
+                  {{ t("TXT_CODE_SSO_LOGIN_MIRAI") }}
                 </a-button>
 
                 <!-- Rescue entry: when the IdP is unreachable the single super
@@ -324,18 +317,9 @@ onMounted(async () => {
                    hides behind an explicit switch with a warning. -->
               <a-button size="large" type="primary" block @click="handleSsoLogin">
                 <template #icon>
-                  <img
-                    v-if="ssoInfo?.iconUrl"
-                    :src="ssoInfo.iconUrl"
-                    style="width: 16px; height: 16px; margin-right: 6px; vertical-align: middle"
-                  />
-                  <LoginOutlined v-else />
+                  <LoginOutlined />
                 </template>
-                {{
-                  ssoInfo?.providerName
-                    ? t("TXT_CODE_SSO_LOGIN_BTN", { name: ssoInfo.providerName })
-                    : t("TXT_CODE_SSO_LOGIN_BTN_DEFAULT")
-                }}
+                {{ t("TXT_CODE_SSO_LOGIN_MIRAI") }}
               </a-button>
 
               <div v-if="!showPasswordLogin" class="text-center mt-24">

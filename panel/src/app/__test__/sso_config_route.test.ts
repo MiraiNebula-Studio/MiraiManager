@@ -65,9 +65,7 @@ describe("GET /api/auth/sso/config — disabled SSO must not answer null", () =>
     Object.assign(systemConfigState, {
       ssoEnabled: true,
       ssoOnlyMode: true,
-      ssoAutoRedirect: true,
-      ssoProviderName: "MiraiAccount",
-      ssoIconUrl: "https://example.com/icon.png"
+      ssoAutoRedirect: true
     });
     const ssoRouter = (await import("../routers/sso_router")).default;
     const ctx = {
@@ -92,9 +90,7 @@ describe("GET /api/auth/sso/config — disabled SSO must not answer null", () =>
     expect(ctx.body).toEqual({
       enabled: true,
       onlyMode: true,
-      autoRedirect: true,
-      providerName: "MiraiAccount",
-      iconUrl: "https://example.com/icon.png"
+      autoRedirect: true
     });
   });
 });

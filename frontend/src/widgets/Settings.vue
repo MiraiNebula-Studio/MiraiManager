@@ -1216,34 +1216,6 @@ onUnmounted(() => {
                   </a-form-item>
 
                   <template v-if="(formData as any).ssoEnabled">
-                    <a-form-item>
-                      <a-typography-title :level="5">
-                        {{ t("TXT_CODE_SSO_PROVIDER_NAME") }}
-                      </a-typography-title>
-                      <a-typography-paragraph type="secondary">
-                        {{ t("TXT_CODE_SSO_PROVIDER_NAME_DESC") }}
-                      </a-typography-paragraph>
-                      <a-input
-                        v-model:value="(formData as any).ssoProviderName"
-                        style="max-width: 320px"
-                        :placeholder="t('TXT_CODE_4ea93630')"
-                      />
-                    </a-form-item>
-
-                    <a-form-item>
-                      <a-typography-title :level="5">
-                        {{ t("TXT_CODE_SSO_ICON_URL") }}
-                      </a-typography-title>
-                      <a-typography-paragraph type="secondary">
-                        {{ t("TXT_CODE_SSO_ICON_URL_DESC") }}
-                      </a-typography-paragraph>
-                      <a-input
-                        v-model:value="(formData as any).ssoIconUrl"
-                        style="max-width: 320px"
-                        :placeholder="t('TXT_CODE_4ea93630')"
-                      />
-                    </a-form-item>
-
                     <!-- OIDC-specific: Issuer URL -->
                     <a-form-item v-if="ssoMode === 'oidc'">
                       <a-typography-title :level="5">

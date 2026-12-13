@@ -3039,10 +3039,6 @@
   "TXT_CODE_SSO_ONLY_MODE_DESC": "Lorsque activé, la connexion par mot de passe sera désactivée et seule la connexion SSO est autorisée.",
   "TXT_CODE_SSO_AUTO_REDIRECT": "Redirection automatique vers la connexion SSO",
   "TXT_CODE_SSO_AUTO_REDIRECT_DESC": "Lorsque activé, la visite de la page de connexion redirigera automatiquement vers le fournisseur SSO. Ajouter ?ssoAutoRedirect=false à l'URL de connexion pour désactiver temporairement.",
-  "TXT_CODE_SSO_PROVIDER_NAME": "Nom du fournisseur",
-  "TXT_CODE_SSO_PROVIDER_NAME_DESC": "Nom d'affichage affiché sur le bouton SSO de la page de connexion.",
-  "TXT_CODE_SSO_ICON_URL": "URL de l'icône",
-  "TXT_CODE_SSO_ICON_URL_DESC": "URL de l'icône du fournisseur SSO, affichée sur le bouton de connexion.",
   "TXT_CODE_SSO_ISSUER": "URL de l'émetteur",
   "TXT_CODE_SSO_ISSUER_DESC": "URL de l'émetteur OIDC (sans /.well-known/openid-configuration). Utilisée pour la découverte de service.",
   "TXT_CODE_SSO_AUTHORIZE_URL": "URL d'autorisation",
@@ -3061,8 +3057,6 @@
   "TXT_CODE_SSO_CALLBACK_URL_DESC": "URI de redirection OAuth2. Si vide, il sera généré automatiquement en fonction de l'adresse du panneau. Doit correspondre à l'URI de redirection configuré dans l'IdP.",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "Configuration d'identité SSO modifiée",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "Vous modifiez des paramètres critiques de l'identité SSO (type de protocole, URL de l'émetteur, URL d'userinfo ou champ User ID). Après l'enregistrement, tous les utilisateurs actuellement liés au SSO seront déliés et devront relier leurs comptes tiers. Continuer ?",
-  "TXT_CODE_SSO_LOGIN_BTN": "Se connecter avec {name}",
-  "TXT_CODE_SSO_LOGIN_BTN_DEFAULT": "Connexion SSO",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "ou",
   "TXT_CODE_SSO_BIND_TITLE": "Lier le compte SSO",
   "TXT_CODE_SSO_BIND_DESC": "Première utilisation de la connexion SSO. Veuillez lier votre compte MiraiManager.",
@@ -3333,5 +3327,6 @@
   "TXT_CODE_login_setpassword_desc": "Ce compte n’a pas encore de mot de passe. Définissez-en un pour terminer la connexion d’urgence (également utilisée pour les futures connexions de secours).",
   "TXT_CODE_login_setpassword_invalid": "Le mot de passe doit contenir 9 à 36 caractères avec majuscules, minuscules et un chiffre.",
   "TXT_CODE_login_setpassword_done": "Mot de passe enregistré. Connexion…",
-  "TXT_CODE_install_oobe_password_desc": "Définissez un mot de passe de secours pour le super-administrateur. C’est la seule connexion par identifiants lorsque MiraiAccount est inaccessible."
+  "TXT_CODE_install_oobe_password_desc": "Définissez un mot de passe de secours pour le super-administrateur. C’est la seule connexion par identifiants lorsque MiraiAccount est inaccessible.",
+  "TXT_CODE_SSO_LOGIN_MIRAI": "Se connecter avec MiraiAccount"
 }

@@ -108,8 +108,8 @@ export interface Settings {
   ssoEnabled: boolean;
   ssoOnlyMode: boolean;
   ssoAutoRedirect: boolean;
-  ssoProviderName: string;
-  ssoIconUrl: string;
+  // Third-party sign-in is fixed to MiraiAccount: the provider display name
+  // and icon are no longer configurable.
   ssoIssuer: string;
   ssoClientId: string;
   ssoClientSecret: string;

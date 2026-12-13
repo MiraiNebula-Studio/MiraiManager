@@ -3039,10 +3039,6 @@
   "TXT_CODE_SSO_ONLY_MODE_DESC": "Cuando está activado, el inicio de sesión con contraseña será desactivado y solo se permite el inicio de sesión SSO.",
   "TXT_CODE_SSO_AUTO_REDIRECT": "Redirección automática al inicio de sesión SSO",
   "TXT_CODE_SSO_AUTO_REDIRECT_DESC": "Cuando está activado, visitar la página de inicio de sesión redirigirá automáticamente al proveedor SSO. Añade ?ssoAutoRedirect=false a la URL de inicio de sesión para desactivarlo temporalmente.",
-  "TXT_CODE_SSO_PROVIDER_NAME": "Nombre del proveedor",
-  "TXT_CODE_SSO_PROVIDER_NAME_DESC": "Nombre para mostrar en el botón SSO de la página de inicio de sesión.",
-  "TXT_CODE_SSO_ICON_URL": "URL del icono",
-  "TXT_CODE_SSO_ICON_URL_DESC": "URL del icono para el proveedor SSO, mostrado en el botón de inicio de sesión.",
   "TXT_CODE_SSO_ISSUER": "URL del emisor",
   "TXT_CODE_SSO_ISSUER_DESC": "URL del emisor OIDC (sin /.well-known/openid-configuration). Usado para el descubrimiento de servicios.",
   "TXT_CODE_SSO_AUTHORIZE_URL": "URL de autorización",
@@ -3061,8 +3057,6 @@
   "TXT_CODE_SSO_CALLBACK_URL_DESC": "URI de redirección de OAuth2. Si está vacío, se generará automáticamente basándose en la dirección del panel. Debe coincidir con la URI de redirección configurada en el IdP.",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "Configuración de identidad SSO cambiada",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "Estás cambiando ajustes críticos de identidad SSO (tipo de protocolo, URL del emisor, URL de userinfo o campo de ID de usuario). Después de guardar, todos los usuarios vinculados a SSO existentes serán desvinculados y tendrán que volver a enlazar sus cuentas de terceros. ¿Continuar?",
-  "TXT_CODE_SSO_LOGIN_BTN": "Iniciar sesión con {name}",
-  "TXT_CODE_SSO_LOGIN_BTN_DEFAULT": "Inicio de sesión SSO",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "o",
   "TXT_CODE_SSO_BIND_TITLE": "Vincular cuenta SSO",
   "TXT_CODE_SSO_BIND_DESC": "Primer uso del inicio de sesión SSO. Por favor, vincula tu cuenta de MiraiManager.",
@@ -3333,5 +3327,6 @@
   "TXT_CODE_login_setpassword_desc": "Esta cuenta aún no tiene contraseña. Establezca una para completar el inicio de sesión de emergencia (también se usará en rescates futuros).",
   "TXT_CODE_login_setpassword_invalid": "La contraseña debe tener 9-36 caracteres con mayúsculas, minúsculas y un dígito.",
   "TXT_CODE_login_setpassword_done": "Contraseña guardada. Iniciando sesión…",
-  "TXT_CODE_install_oobe_password_desc": "Establezca una contraseña de rescate para el superadministrador. Es el único inicio de sesión con credenciales cuando MiraiAccount no esté accesible."
+  "TXT_CODE_install_oobe_password_desc": "Establezca una contraseña de rescate para el superadministrador. Es el único inicio de sesión con credenciales cuando MiraiAccount no esté accesible.",
+  "TXT_CODE_SSO_LOGIN_MIRAI": "Iniciar sesión con MiraiAccount"
 }

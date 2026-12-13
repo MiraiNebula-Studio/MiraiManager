@@ -3041,10 +3041,6 @@
   "TXT_CODE_SSO_ONLY_MODE_DESC": "При включении вход по паролю будет отключён, и разрешён только вход через SSO.",
   "TXT_CODE_SSO_AUTO_REDIRECT": "Автоматический переход к входу SSO",
   "TXT_CODE_SSO_AUTO_REDIRECT_DESC": "При включении посещение страницы входа будет автоматически перенаправлять к поставщику SSO. Добавьте ?ssoAutoRedirect=false к URL входа для временного отключения.",
-  "TXT_CODE_SSO_PROVIDER_NAME": "Имя поставщика",
-  "TXT_CODE_SSO_PROVIDER_NAME_DESC": "Отображаемое имя, показываемое на кнопке SSO на странице входа.",
-  "TXT_CODE_SSO_ICON_URL": "URL иконки",
-  "TXT_CODE_SSO_ICON_URL_DESC": "URL иконки поставщика SSO, отображается на кнопке входа.",
   "TXT_CODE_SSO_ISSUER": "URL эмитента",
   "TXT_CODE_SSO_ISSUER_DESC": "OIDC Issuer URL (без /.well-known/openid-configuration). Используется для обнаружения службы.",
   "TXT_CODE_SSO_AUTHORIZE_URL": "URL авторизации",
@@ -3063,8 +3059,6 @@
   "TXT_CODE_SSO_CALLBACK_URL_DESC": "URI перенаправления OAuth2. Если пусто, будет автоматически сгенерирован на основе адреса панели. Должен совпадать с URI перенаправления, настроенным в IdP.",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "Конфигурация идентификации SSO изменена",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "Вы изменяете критические настройки идентификации SSO (тип протокола, URL эмитента, URL данных пользователя или поле User ID). После сохранения все существующие пользователи, привязанные к SSO, будут отвязаны и должны будут заново связать свои сторонние аккаунты. Продолжить?",
-  "TXT_CODE_SSO_LOGIN_BTN": "Войти через {name}",
-  "TXT_CODE_SSO_LOGIN_BTN_DEFAULT": "Вход через SSO",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "или",
   "TXT_CODE_SSO_BIND_TITLE": "Привязать аккаунт SSO",
   "TXT_CODE_SSO_BIND_DESC": "Первый вход через SSO. Привяжите ваш аккаунт MiraiManager.",
@@ -3333,5 +3327,6 @@
   "TXT_CODE_login_setpassword_desc": "У этого аккаунта ещё нет пароля. Установите его, чтобы завершить аварийный вход (также используется для будущих спасательных входов).",
   "TXT_CODE_login_setpassword_invalid": "Пароль должен быть 9-36 символов и содержать заглавные, строчные буквы и цифру.",
   "TXT_CODE_login_setpassword_done": "Пароль сохранён. Выполняется вход…",
-  "TXT_CODE_install_oobe_password_desc": "Установите спасательный пароль для суперадминистратора. Это единственный вход по учётным данным, когда MiraiAccount недоступен."
+  "TXT_CODE_install_oobe_password_desc": "Установите спасательный пароль для суперадминистратора. Это единственный вход по учётным данным, когда MiraiAccount недоступен.",
+  "TXT_CODE_SSO_LOGIN_MIRAI": "Войти через MiraiAccount"
 }

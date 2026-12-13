@@ -260,20 +260,8 @@ router.put(
     if (config.ssoOnlyMode != null) systemConfig.ssoOnlyMode = Boolean(config.ssoOnlyMode);
     if (config.ssoAutoRedirect != null)
       systemConfig.ssoAutoRedirect = Boolean(config.ssoAutoRedirect);
-    if (config.ssoProviderName != null)
-      systemConfig.ssoProviderName = String(config.ssoProviderName);
-    if (config.ssoIconUrl != null) {
-      const iconUrl = String(config.ssoIconUrl);
-      if (
-        iconUrl &&
-        !iconUrl.startsWith("https://") &&
-        !iconUrl.startsWith("http://") &&
-        !iconUrl.startsWith("/")
-      ) {
-        throw new Error("SSO icon URL must use http(s) protocol or be a relative path");
-      }
-      systemConfig.ssoIconUrl = iconUrl;
-    }
+    // Provider name/icon are fixed to MiraiAccount and no longer configurable;
+    // incoming values for those legacy fields are ignored.
     if (config.ssoCallbackUrl != null) {
       const cbUrl = String(config.ssoCallbackUrl);
       if (cbUrl) {

@@ -3039,10 +3039,6 @@
   "TXT_CODE_SSO_ONLY_MODE_DESC": "Quando ativado, o login por senha será desativado e apenas o login SSO é permitido.",
   "TXT_CODE_SSO_AUTO_REDIRECT": "Redirecionamento automático para login SSO",
   "TXT_CODE_SSO_AUTO_REDIRECT_DESC": "Quando ativado, visitar a página de login redirecionará automaticamente para o provedor SSO. Adicione ?ssoAutoRedirect=false à URL de login para desativar temporariamente.",
-  "TXT_CODE_SSO_PROVIDER_NAME": "Nome do provedor",
-  "TXT_CODE_SSO_PROVIDER_NAME_DESC": "Nome de exibição mostrado no botão SSO da página de login.",
-  "TXT_CODE_SSO_ICON_URL": "URL do ícone",
-  "TXT_CODE_SSO_ICON_URL_DESC": "URL do ícone para o provedor SSO, exibido no botão de login.",
   "TXT_CODE_SSO_ISSUER": "URL do emissor",
   "TXT_CODE_SSO_ISSUER_DESC": "URL do emissor OIDC (sem /.well-known/openid-configuration). Usado para descoberta de serviço.",
   "TXT_CODE_SSO_AUTHORIZE_URL": "URL de autorização",
@@ -3061,8 +3057,6 @@
   "TXT_CODE_SSO_CALLBACK_URL_DESC": "URI de redirecionamento do OAuth2. Se vazio, será gerado automaticamente com base no endereço do painel. Deve corresponder à URI de redirecionamento configurada no IdP.",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "Configuração de Identidade SSO alterada",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "Você está alterando configurações críticas de identidade do SSO (tipo de protocolo, URL do emissor, URL de userinfo ou campo de ID de usuário). Após salvar, todos os usuários vinculados ao SSO existentes serão desvinculados e precisarão vincular novamente suas contas de terceiros. Continuar?",
-  "TXT_CODE_SSO_LOGIN_BTN": "Entrar com {name}",
-  "TXT_CODE_SSO_LOGIN_BTN_DEFAULT": "Login SSO",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "ou",
   "TXT_CODE_SSO_BIND_TITLE": "Vincular Conta SSO",
   "TXT_CODE_SSO_BIND_DESC": "Primeiro uso de login SSO. Por favor, vincule sua conta do MiraiManager.",
@@ -3333,5 +3327,6 @@
   "TXT_CODE_login_setpassword_desc": "Esta conta ainda não tem senha. Defina uma para concluir o login de emergência (também usada em resgates futuros).",
   "TXT_CODE_login_setpassword_invalid": "A senha deve ter 9-36 caracteres com maiúsculas, minúsculas e um dígito.",
   "TXT_CODE_login_setpassword_done": "Senha salva. Fazendo login…",
-  "TXT_CODE_install_oobe_password_desc": "Defina uma senha de resgate para o superadministrador. É o único login com credenciais quando o MiraiAccount estiver inacessível."
+  "TXT_CODE_install_oobe_password_desc": "Defina uma senha de resgate para o superadministrador. É o único login com credenciais quando o MiraiAccount estiver inacessível.",
+  "TXT_CODE_SSO_LOGIN_MIRAI": "Entrar com MiraiAccount"
 }

@@ -3039,10 +3039,6 @@
   "TXT_CODE_SSO_ONLY_MODE_DESC": "Etkinleştirildiğinde, parola ile oturum açma devre dışı bırakılır ve yalnızca SSO oturum açmaya izin verilir.",
   "TXT_CODE_SSO_AUTO_REDIRECT": "SSO Oturumuna Otomatik Yönlendir",
   "TXT_CODE_SSO_AUTO_REDIRECT_DESC": "Etkinleştirildiğinde, oturum açma sayfası ziyaret edildiğinde otomatik olarak SSO sağlayıcısına yönlendirilir. Geçici olarak devre dışı bırakmak için oturum açma URL'sine ?ssoAutoRedirect=false ekleyin.",
-  "TXT_CODE_SSO_PROVIDER_NAME": "Sağlayıcı Adı",
-  "TXT_CODE_SSO_PROVIDER_NAME_DESC": "Oturum açma sayfasındaki SSO düğmesinde gösterilen görünen ad.",
-  "TXT_CODE_SSO_ICON_URL": "Simge URL'si",
-  "TXT_CODE_SSO_ICON_URL_DESC": "SSO sağlayıcı için simge URL'si, oturum açma düğmesinde görüntülenir.",
   "TXT_CODE_SSO_ISSUER": "Sağlayıcı URL'si",
   "TXT_CODE_SSO_ISSUER_DESC": "OIDC Sağlayıcı URL'si (/.well-known/openid-configuration olmadan). Hizmet keşfi için kullanılır.",
   "TXT_CODE_SSO_AUTHORIZE_URL": "Yetkilendirme URL'si",
@@ -3061,8 +3057,6 @@
   "TXT_CODE_SSO_CALLBACK_URL_DESC": "OAuth2 yönlendirme URI'si. Boşsa, panel adresine göre otomatik oluşturulur. IdP'de yapılandırılan yönlendirme URI'siyle eşleşmelidir.",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "SSO Kimlik Yapılandırması Değiştirildi",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "Kritik SSO kimlik ayarlarını değiştiriyorsunuz (protokol türü, Sağlayıcı URL'si, Kullanıcı bilgisi URL'si veya Kullanıcı ID alanı). Kaydettikten sonra, tüm mevcut SSO bağlı kullanıcılarının bağlantısı kaldırılacak ve üçüncü taraf hesaplarını yeniden bağlamaları gerekecek. Devam edilsin mi?",
-  "TXT_CODE_SSO_LOGIN_BTN": "{name} ile Oturum Aç",
-  "TXT_CODE_SSO_LOGIN_BTN_DEFAULT": "SSO Oturumu",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "veya",
   "TXT_CODE_SSO_BIND_TITLE": "SSO Hesabını Bağla",
   "TXT_CODE_SSO_BIND_DESC": "SSO oturumu ilk kez kullanılıyor. Lütfen MiraiManager hesabınızı bağlayın.",
@@ -3333,5 +3327,6 @@
   "TXT_CODE_login_setpassword_desc": "Bu hesabın henüz şifresi yok. Acil girişi tamamlamak için bir şifre ayarlayın (gelecekteki kurtarma girişlerinde de kullanılır).",
   "TXT_CODE_login_setpassword_invalid": "Şifre 9-36 karakter olmalı ve büyük harf, küçük harf ile rakam içermelidir.",
   "TXT_CODE_login_setpassword_done": "Şifre kaydedildi. Giriş yapılıyor…",
-  "TXT_CODE_install_oobe_password_desc": "Süper yönetici için kurtarma şifresi ayarlayın. MiraiAccount erişilemezken bu tek kimlik bilgisi girişidir."
+  "TXT_CODE_install_oobe_password_desc": "Süper yönetici için kurtarma şifresi ayarlayın. MiraiAccount erişilemezken bu tek kimlik bilgisi girişidir.",
+  "TXT_CODE_SSO_LOGIN_MIRAI": "MiraiAccount ile giriş yap"
 }

@@ -3039,10 +3039,6 @@
   "TXT_CODE_SSO_ONLY_MODE_DESC": "有効化時、パスワードログインは無効化され、SSO ログインのみが許可されます。",
   "TXT_CODE_SSO_AUTO_REDIRECT": "SSO ログインへ自動リダイレクト",
   "TXT_CODE_SSO_AUTO_REDIRECT_DESC": "有効化時、ログインページへのアクセスは SSO プロバイダーへ自動的にリダイレクトされます。一時的に無効化するにはログイン URL に ?ssoAutoRedirect=false を追加してください。",
-  "TXT_CODE_SSO_PROVIDER_NAME": "プロバイダー名",
-  "TXT_CODE_SSO_PROVIDER_NAME_DESC": "ログインページの SSO ボタンに表示される名前。",
-  "TXT_CODE_SSO_ICON_URL": "アイコン URL",
-  "TXT_CODE_SSO_ICON_URL_DESC": "SSO プロバイダーのアイコン URL。ログインボタンに表示されます。",
   "TXT_CODE_SSO_ISSUER": "発行者 URL",
   "TXT_CODE_SSO_ISSUER_DESC": "OIDC 発行者 URL (/.well-known/openid-configuration なし)。サービスディスカバリに使用されます。",
   "TXT_CODE_SSO_AUTHORIZE_URL": "認可 URL",
@@ -3061,8 +3057,6 @@
   "TXT_CODE_SSO_CALLBACK_URL_DESC": "OAuth2 リダイレクト URI。空の場合、パネルアドレスに基づいて自動生成されます。IdP で設定されたリダイレクト URI と一致する必要があります。",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "SSO 身元設定の変更",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "SSO の重要な身元設定（プロトコルタイプ、Issuer URL、Userinfo URL、またはユーザー ID フィールド）を変更しようとしています。保存すると、既存の SSO バインド済みユーザーはすべて解除され、サードパーティアカウントの再リンクが必要になります。続行しますか？",
-  "TXT_CODE_SSO_LOGIN_BTN": "{name} でログイン",
-  "TXT_CODE_SSO_LOGIN_BTN_DEFAULT": "SSO ログイン",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "または",
   "TXT_CODE_SSO_BIND_TITLE": "SSO アカウントをバインド",
   "TXT_CODE_SSO_BIND_DESC": "初めての SSO ログインです。MiraiManager アカウントをバインドしてください。",
@@ -3333,5 +3327,6 @@
   "TXT_CODE_login_setpassword_desc": "このアカウントにはパスワードが未設定です。緊急ログインを完了するために設定してください（以降のレスキューログインにも使用できます）。",
   "TXT_CODE_login_setpassword_invalid": "パスワードは 9〜36 文字で、大文字・小文字・数字を含める必要があります。",
   "TXT_CODE_login_setpassword_done": "パスワードを保存しました。ログイン中…",
-  "TXT_CODE_install_oobe_password_desc": "スーパー管理者のレスキュー用パスワードを設定してください。MiraiAccount にアクセスできない場合の唯一の認証情報ログインです。"
+  "TXT_CODE_install_oobe_password_desc": "スーパー管理者のレスキュー用パスワードを設定してください。MiraiAccount にアクセスできない場合の唯一の認証情報ログインです。",
+  "TXT_CODE_SSO_LOGIN_MIRAI": "MiraiAccount でログイン"
 }

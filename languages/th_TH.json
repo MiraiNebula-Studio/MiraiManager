@@ -3039,10 +3039,6 @@
   "TXT_CODE_SSO_ONLY_MODE_DESC": "เมื่อเปิดใช้งาน การเข้าสู่ระบบด้วยรหัสผ่านจะถูกปิดใช้งานและอนุญาตเฉพาะการเข้าสู่ระบบ SSO เท่านั้น",
   "TXT_CODE_SSO_AUTO_REDIRECT": "เปลี่ยนเส้นทางอัตโนมัติไปยังการเข้าสู่ระบบ SSO",
   "TXT_CODE_SSO_AUTO_REDIRECT_DESC": "เมื่อเปิดใช้งาน การเข้าถึงหน้าเข้าสู่ระบบจะเปลี่ยนเส้นทางไปยังผู้ให้บริการ SSO อัตโนมัติ ต่อท้าย ?ssoAutoRedirect=false ที่ URL เข้าสู่ระบบเพื่อปิดใช้งานชั่วคราว",
-  "TXT_CODE_SSO_PROVIDER_NAME": "ชื่อผู้ให้บริการ",
-  "TXT_CODE_SSO_PROVIDER_NAME_DESC": "ชื่อที่แสดงบนปุ่ม SSO ของหน้าเข้าสู่ระบบ",
-  "TXT_CODE_SSO_ICON_URL": "URL ไอคอน",
-  "TXT_CODE_SSO_ICON_URL_DESC": "URL ไอคอนสำหรับผู้ให้บริการ SSO แสดงบนปุ่มเข้าสู่ระบบ",
   "TXT_CODE_SSO_ISSUER": "URL ผู้ออก",
   "TXT_CODE_SSO_ISSUER_DESC": "URL ผู้ออก OIDC (ไม่รวม /.well-known/openid-configuration) ใช้สำหรับการค้นพบบริการ",
   "TXT_CODE_SSO_AUTHORIZE_URL": "URL การอนุญาต",
@@ -3061,8 +3057,6 @@
   "TXT_CODE_SSO_CALLBACK_URL_DESC": "URI เปลี่ยนเส้นทางของ OAuth2 หากเว้นว่าง จะถูกสร้างขึ้นอัตโนมัติตามที่อยู่ของพาเนล ต้องตรงกับ URI เปลี่ยนเส้นทางที่กำหนดค่าใน IdP",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "การกำหนดค่าตัวตน SSO เปลี่ยนแปลง",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "คุณกำลังเปลี่ยนการตั้งค่าตัวตน SSO ที่สำคัญ (ประเภทโปรโตคอล, URL ผู้ออก, URL ข้อมูลผู้ใช้ หรือฟิลด์ User ID) หลังบันทึก ผู้ใช้ที่ผูก SSO ทั้งหมดที่มีอยู่จะถูกยกเลิกการผูกและจะต้องเชื่อมต่อบัญชีของบุคคลที่สามใหม่ ดำเนินการต่อ?",
-  "TXT_CODE_SSO_LOGIN_BTN": "เข้าสู่ระบบด้วย {name}",
-  "TXT_CODE_SSO_LOGIN_BTN_DEFAULT": "เข้าสู่ระบบ SSO",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "หรือ",
   "TXT_CODE_SSO_BIND_TITLE": "ผูกบัญชี SSO",
   "TXT_CODE_SSO_BIND_DESC": "ใช้การเข้าสู่ระบบ SSO ครั้งแรก โปรดผูกบัญชี MiraiManager ของคุณ",
@@ -3333,5 +3327,6 @@
   "TXT_CODE_login_setpassword_desc": "บัญชีนี้ยังไม่มีรหัสผ่าน ตั้งรหัสผ่านเพื่อเข้าสู่ระบบฉุกเฉินให้เสร็จ (ใช้สำหรับการเข้าสู่ระบบสำรองในอนาคตด้วย)",
   "TXT_CODE_login_setpassword_invalid": "รหัสผ่านต้องมี 9-36 ตัวอักษร มีตัวพิมพ์ใหญ่ ตัวพิมพ์เล็ก และตัวเลข",
   "TXT_CODE_login_setpassword_done": "บันทึกรหัสผ่านแล้ว กำลังเข้าสู่ระบบ…",
-  "TXT_CODE_install_oobe_password_desc": "ตั้งรหัสผ่านสำรองสำหรับผู้ดูแลสูงสุด นี่คือการเข้าสู่ระบบด้วยข้อมูลรับรองเพียงวิธีเดียวเมื่อ MiraiAccount เข้าถึงไม่ได้"
+  "TXT_CODE_install_oobe_password_desc": "ตั้งรหัสผ่านสำรองสำหรับผู้ดูแลสูงสุด นี่คือการเข้าสู่ระบบด้วยข้อมูลรับรองเพียงวิธีเดียวเมื่อ MiraiAccount เข้าถึงไม่ได้",
+  "TXT_CODE_SSO_LOGIN_MIRAI": "เข้าสู่ระบบด้วย MiraiAccount"
 }

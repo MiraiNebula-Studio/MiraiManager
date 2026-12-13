@@ -2701,10 +2701,6 @@
   "TXT_CODE_SSO_ONLY_MODE_DESC": "Wenn aktiviert, wird die Passwortanmeldung deaktiviert und nur SSO-Anmeldung ist erlaubt.",
   "TXT_CODE_SSO_AUTO_REDIRECT": "Automatische Weiterleitung zum SSO-Login",
   "TXT_CODE_SSO_AUTO_REDIRECT_DESC": "Wenn aktiviert, wird beim Aufrufen der Anmeldeseite automatisch zum SSO-Anbieter weitergeleitet. Hängen Sie ?ssoAutoRedirect=false an die Anmelde-URL an, um es vorübergehend zu deaktivieren.",
-  "TXT_CODE_SSO_PROVIDER_NAME": "Anbietername",
-  "TXT_CODE_SSO_PROVIDER_NAME_DESC": "Anzeigename, der auf der SSO-Schaltfläche der Anmeldeseite angezeigt wird.",
-  "TXT_CODE_SSO_ICON_URL": "Icon-URL",
-  "TXT_CODE_SSO_ICON_URL_DESC": "Icon-URL für den SSO-Anbieter, wird auf der Anmeldeschaltfläche angezeigt.",
   "TXT_CODE_SSO_ISSUER": "Issuer-URL",
   "TXT_CODE_SSO_ISSUER_DESC": "OIDC-Issuer-URL (ohne /.well-known/openid-configuration). Wird für die Serviceerkennung verwendet.",
   "TXT_CODE_SSO_AUTHORIZE_URL": "Autorisierungs-URL",
@@ -2723,8 +2719,6 @@
   "TXT_CODE_SSO_CALLBACK_URL_DESC": "OAuth2-Weiterleitungs-URI. Falls leer, wird sie basierend auf der Panel-Adresse automatisch generiert. Muss mit der im IdP konfigurierten Weiterleitungs-URI übereinstimmen.",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "SSO-Identitätskonfiguration geändert",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "Sie ändern kritische SSO-Identitätseinstellungen (Protokolltyp, Issuer-URL, Userinfo-URL oder User-ID-Feld). Nach dem Speichern werden alle bestehenden SSO-verknüpften Benutzer getrennt und müssen ihre Drittkonten erneut verknüpfen. Fortfahren?",
-  "TXT_CODE_SSO_LOGIN_BTN": "Mit {name} anmelden",
-  "TXT_CODE_SSO_LOGIN_BTN_DEFAULT": "SSO-Login",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "oder",
   "TXT_CODE_SSO_BIND_TITLE": "SSO-Konto verknüpfen",
   "TXT_CODE_SSO_BIND_DESC": "Erstmalige SSO-Anmeldung. Bitte verknüpfen Sie Ihr MiraiManager-Konto.",
@@ -3333,5 +3327,6 @@
   "TXT_CODE_login_setpassword_desc": "Dieses Konto hat noch kein Passwort. Legen Sie eines fest, um die Notfall-Anmeldung abzuschließen (auch für künftige Rettungs-Logins).",
   "TXT_CODE_login_setpassword_invalid": "Das Passwort muss 9-36 Zeichen lang sein und Groß-, Kleinbuchstaben sowie eine Ziffer enthalten.",
   "TXT_CODE_login_setpassword_done": "Passwort gespeichert. Anmeldung läuft…",
-  "TXT_CODE_install_oobe_password_desc": "Legen Sie ein Rettungspasswort für den Super-Administrator fest. Es ist die einzige Zugangsdaten-Anmeldung, wenn MiraiAccount nicht erreichbar ist."
+  "TXT_CODE_install_oobe_password_desc": "Legen Sie ein Rettungspasswort für den Super-Administrator fest. Es ist die einzige Zugangsdaten-Anmeldung, wenn MiraiAccount nicht erreichbar ist.",
+  "TXT_CODE_SSO_LOGIN_MIRAI": "Mit MiraiAccount anmelden"
 }

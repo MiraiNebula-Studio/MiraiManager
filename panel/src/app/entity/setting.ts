@@ -127,13 +127,12 @@ export default class SystemConfig {
   panelId = "";
   registerCode = "";
 
-  // SSO / OpenID Connect / OAuth 2.0
+  // SSO / OpenID Connect / OAuth 2.0 — third-party sign-in is fixed to
+  // MiraiAccount: provider display name and icon are not configurable.
   ssoEnabled = false;
   ssoType: "oidc" | "oauth2" = "oidc";
   ssoOnlyMode = false;
   ssoAutoRedirect = false;
-  ssoProviderName = "";
-  ssoIconUrl = "";
   // OIDC-specific
   ssoIssuer = "";
   // OAuth 2.0-specific

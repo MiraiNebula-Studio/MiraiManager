@@ -3069,10 +3069,6 @@
   "TXT_CODE_SSO_ONLY_MODE_DESC": "启用后将禁用密码登录，仅允许通过 SSO 方式登录。",
   "TXT_CODE_SSO_AUTO_REDIRECT": "自动跳转至 SSO 登录",
   "TXT_CODE_SSO_AUTO_REDIRECT_DESC": "开启后访问登录页面时将自动跳转到 SSO 提供商进行登录。可通过在登录地址后添加 ?ssoAutoRedirect=false 临时关闭自动跳转。",
-  "TXT_CODE_SSO_PROVIDER_NAME": "提供商名称",
-  "TXT_CODE_SSO_PROVIDER_NAME_DESC": "显示在登录页面 SSO 按钮上的名称。",
-  "TXT_CODE_SSO_ICON_URL": "图标地址",
-  "TXT_CODE_SSO_ICON_URL_DESC": "SSO 提供商的图标 URL，显示在登录按钮上。",
   "TXT_CODE_SSO_ISSUER": "Issuer 地址",
   "TXT_CODE_SSO_ISSUER_DESC": "OIDC 发现端点基础地址（不包含 /.well-known/openid-configuration），用于自动发现 OIDC 服务端点。",
   "TXT_CODE_SSO_AUTHORIZE_URL": "授权 URL",
@@ -3093,8 +3089,6 @@
   "TXT_CODE_SSO_ALLOWED_REDIRECT_HOSTS_DESC": "可选。仅当回调地址为空且启用了反向代理模式时生效的逗号分隔主机白名单。只有白名单内的主机才允许出现在由请求头推导的重定向 URI 中；留空表示不信任任何请求头。",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "SSO 身份配置变更",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "你正在修改 SSO 的关键身份标识配置（协议类型、Issuer 地址、Userinfo URL 或用户 ID 字段）。保存后，所有已绑定 SSO 的用户将被自动解绑，需要重新绑定第三方账号。是否继续？",
-  "TXT_CODE_SSO_LOGIN_BTN": "使用 {name} 登录",
-  "TXT_CODE_SSO_LOGIN_BTN_DEFAULT": "SSO 登录",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "或",
   "TXT_CODE_SSO_BIND_TITLE": "绑定 SSO 账户",
   "TXT_CODE_SSO_BIND_DESC": "首次使用 SSO 登录，请绑定您的 MiraiManager 账号。",
@@ -3341,5 +3335,6 @@
   "TXT_CODE_login_setpassword_desc": "该账户尚未设置密码。请设置一个以完成紧急登录（之后也可用于抢救登录）。",
   "TXT_CODE_login_setpassword_invalid": "密码须为 9-36 位，且包含大写字母、小写字母和数字。",
   "TXT_CODE_login_setpassword_done": "密码已保存，正在登录…",
-  "TXT_CODE_install_oobe_password_desc": "为超级管理员设置抢救密码。当 MiraiAccount 无法访问时，这是唯一的凭据登录方式。"
+  "TXT_CODE_install_oobe_password_desc": "为超级管理员设置抢救密码。当 MiraiAccount 无法访问时，这是唯一的凭据登录方式。",
+  "TXT_CODE_SSO_LOGIN_MIRAI": "使用 MiraiAccount 登录"
 }
