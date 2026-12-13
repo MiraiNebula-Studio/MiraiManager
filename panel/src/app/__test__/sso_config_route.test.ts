@@ -1,7 +1,7 @@
 import type Koa from "koa";
 import { describe, expect, it, vi } from "vitest";
 
-const systemConfigState: any = { ssoEnabled: false, ssoOnlyMode: false };
+const systemConfigState: any = { ssoEnabled: false };
 vi.mock("../setting", () => ({ systemConfig: systemConfigState }));
 vi.mock("../service/log", () => ({
   logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
@@ -64,7 +64,6 @@ describe("GET /api/auth/sso/config — disabled SSO must not answer null", () =>
   it("returns the full config object when SSO is enabled", async () => {
     Object.assign(systemConfigState, {
       ssoEnabled: true,
-      ssoOnlyMode: true,
       ssoAutoRedirect: true
     });
     const ssoRouter = (await import("../routers/sso_router")).default;
@@ -89,7 +88,6 @@ describe("GET /api/auth/sso/config — disabled SSO must not answer null", () =>
     }
     expect(ctx.body).toEqual({
       enabled: true,
-      onlyMode: true,
       autoRedirect: true
     });
   });

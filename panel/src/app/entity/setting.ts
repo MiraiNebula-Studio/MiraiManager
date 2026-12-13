@@ -133,7 +133,6 @@ export default class SystemConfig {
   // are pinned to empty by normalizeDeprecatedFields().
   ssoEnabled = false;
   ssoType: "oidc" = "oidc";
-  ssoOnlyMode = false;
   ssoAutoRedirect = false;
   // OIDC issuer — pinned to MiraiAccount by normalizeDeprecatedFields();
   // never read from stored config or API input.

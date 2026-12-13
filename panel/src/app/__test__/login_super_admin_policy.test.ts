@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type Koa from "koa";
+import { TwoFactorError } from "../service/user_service";
 
-// Drive the real /auth/login route under ssoOnlyMode: the super administrator
-// keeps a rescue credential path while every other account is refused with
-// the policy message (no enumeration signal).
-const systemConfigState: any = { ssoEnabled: true, ssoOnlyMode: true, totpDriftToleranceSteps: 0 };
+// Drive the real /auth/login route: the route itself has no policy branch of
+// its own anymore — the refusal lives in passport_service.login (proven in
+// login_super_only.test.ts). These tests verify the route passes the
+// super administrator through and converts the NEED_SET_PASSWORD marker.
+const systemConfigState: any = { ssoEnabled: true, totpDriftToleranceSteps: 0 };
 vi.mock("../setting", () => ({ systemConfig: systemConfigState }));
 
 const loginImpl = vi.hoisted(() => vi.fn());
@@ -64,12 +66,10 @@ async function driveLogin(username: string, password: string) {
   return ctx;
 }
 
-describe("POST /auth/login under ssoOnlyMode — super administrator rescue path", () => {
+describe("POST /auth/login — route passthrough under the credential policy", () => {
   beforeEach(() => {
     userObjects.clear();
     loginImpl.mockReset();
-    systemConfigState.ssoEnabled = true;
-    systemConfigState.ssoOnlyMode = true;
   });
 
   const seed = (name: string, permission: number, points?: string[]) => {
@@ -78,7 +78,7 @@ describe("POST /auth/login under ssoOnlyMode — super administrator rescue path
     return u;
   };
 
-  it("super administrator bypasses the onlyMode refusal and reaches login()", async () => {
+  it("super administrator reaches login()", async () => {
     seed("rootadmin", 100, ["*"]);
     loginImpl.mockReturnValue("Logined");
     const ctx = await driveLogin("rootadmin", "pw");
@@ -86,25 +86,22 @@ describe("POST /auth/login under ssoOnlyMode — super administrator rescue path
     expect(ctx.body).toBe("Logined");
   });
 
-  it("non-super account is refused with the policy message without calling login()", async () => {
-    seed("plainadmin", 10);
-    const ctx = await driveLogin("plainadmin", "pw");
-    expect(loginImpl).not.toHaveBeenCalled();
-    expect(String((ctx.body as any)?.message)).toContain("super administrator");
-  });
-
-  it("unknown username is refused the same way (no enumeration signal)", async () => {
-    const ctx = await driveLogin("ghost", "pw");
-    expect(loginImpl).not.toHaveBeenCalled();
-    expect(String((ctx.body as any)?.message)).toContain("super administrator");
-  });
-
-  it("onlyMode off keeps the legacy flow for everyone", async () => {
-    systemConfigState.ssoOnlyMode = false;
-    seed("plainadmin", 10);
-    loginImpl.mockReturnValue("Logined");
-    const ctx = await driveLogin("plainadmin", "pw");
+  it("NEED_SET_PASSWORD thrown by the service surfaces as the marker", async () => {
+    seed("rootadmin", 100, ["*"]);
+    loginImpl.mockImplementation(() => {
+      throw new Error("NEED_SET_PASSWORD");
+    });
+    const ctx = await driveLogin("rootadmin", "pw");
     expect(loginImpl).toHaveBeenCalledTimes(1);
-    expect(ctx.body).toBe("Logined");
+    expect(ctx.body).toBe("NEED_SET_PASSWORD");
+  });
+
+  it("NEED_2FA thrown by the service surfaces as the marker", async () => {
+    seed("rootadmin", 100, ["*"]);
+    loginImpl.mockImplementation(() => {
+      throw new TwoFactorError("NEED_2FA");
+    });
+    const ctx = await driveLogin("rootadmin", "pw");
+    expect(ctx.body).toBe("NEED_2FA");
   });
 });

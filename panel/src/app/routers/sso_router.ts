@@ -20,8 +20,8 @@ import {
   handleOIDCCallback,
   MIRAI_ACCOUNT_ISSUER
 } from "../service/sso_service";
-import userSystem, { TwoFactorError } from "../service/user_service";
-import { systemConfig } from "../setting";
+import userSystem from "../service/user_service";
+import { systemConfig, saveSystemConfig } from "../setting";
 
 const router = new Router({ prefix: "/auth/sso" });
 
@@ -87,6 +87,12 @@ router.post(
     systemConfig.ssoClientId = clientId;
     systemConfig.ssoClientSecret = clientSecret;
     systemConfig.ssoEnabled = true;
+
+    // Persist immediately: the bootstrap endpoint is the only writer of the
+    // OOBE credentials, and without a save here they live in process memory
+    // only — the next panel restart would silently drop them and the authorize
+    // flow would fail with "SSO configuration is incomplete".
+    saveSystemConfig(systemConfig);
 
     logger.info("[SSO] Install-time bootstrap credentials saved; enabling SSO.");
 
@@ -483,7 +489,7 @@ router.get(
   }
 );
 
-// [Public] Bind SSO to existing MCSManager account
+// [Public] Bind SSO to existing MCSManager account — refused outright
 router.post(
   "/bind",
   permission({ token: false, level: null }),
@@ -494,83 +500,13 @@ router.post(
       ctx.body = "SSO is not enabled";
       return;
     }
-
-    // SSO-only mode: credential binding is refused along with password login —
-    // every account must come through the IdP (allowlist provisioning or an
-    // existing binding).
-    if (systemConfig?.ssoOnlyMode) {
-      ctx.status = 403;
-      ctx.body = $t("TXT_CODE_sso_only_bind_refused");
-      return;
-    }
-
-    if (!checkBanIp(ctx)) throw new Error($t("TXT_CODE_router.login.ban"));
-
-    if (!ctx.session) throw new Error("Session is null");
-
-    const ssoSub = ctx.session["ssoBindSub"];
-    const ssoBindTimestamp = ctx.session["ssoBindTimestamp"];
-
-    if (!ssoSub) {
-      throw new Error("No pending SSO binding session");
-    }
-
-    // Reject if the bind session is older than 10 minutes
-    if (!ssoBindTimestamp || Date.now() - ssoBindTimestamp > SSO_BIND_SESSION_TTL) {
-      delete ctx.session["ssoBindSub"];
-      delete ctx.session["ssoBindTimestamp"];
-      ctx.session.save();
-      throw new Error("SSO binding session expired");
-    }
-
-    // Check if this SSO sub is already bound to another account
-    const alreadyBound = userSystem.getUserBySsoSub(ssoSub);
-    if (alreadyBound) {
-      delete ctx.session["ssoBindSub"];
-      delete ctx.session["ssoBindTimestamp"];
-      ctx.session.save();
-      throw new Error("This SSO account is already bound to another user");
-    }
-
-    const userName = String(ctx.request.body.username);
-    const passWord = String(ctx.request.body.password);
-    const code = String(ctx.request.body.code || "");
-
-    try {
-      const totpDrift = systemConfig?.totpDriftToleranceSteps || 0;
-      userSystem.checkUser({ userName, passWord }, code || undefined, totpDrift);
-    } catch (err) {
-      if (err instanceof TwoFactorError && !code) {
-        ctx.body = "NEED_2FA";
-        return;
-      }
-      throw err;
-    }
-
-    const user = userSystem.getUserByUserName(userName);
-    if (!user) throw new Error("User not found");
-
-    if (user.ssoBound && user.ssoSub) {
-      throw new Error("This account is already bound to another SSO provider");
-    }
-
-    await userSystem.bindSso(user.uuid, ssoSub);
-
-    // Clean up session
-    delete ctx.session["ssoBindSub"];
-    delete ctx.session["ssoBindTimestamp"];
-
-    const token = loginSuccess(ctx, userName);
-
-    operationLogger.info("user_login", {
-      operator_ip: ctx.ip,
-      operator_name: userName,
-      login_result: true,
-      login_method: "sso_bind"
-    });
-
-    logger.info(`[SSO] User ${userName} bound to SSO sub: ${ssoSub}`);
-    ctx.body = token;
+    // Credential binding is disabled outright: third-party sign-in is
+    // exclusively MiraiAccount, and accounts come into existence only through
+    // the SSO registration allowlist and the bootstrap flow (or administrator
+    // creation). A pending subject without an allowlist match has no path
+    // here.
+    ctx.status = 403;
+    ctx.body = $t("TXT_CODE_sso_only_bind_refused");
   }
 );
 

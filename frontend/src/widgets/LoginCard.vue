@@ -123,7 +123,8 @@ const handleSsoLogin = () => {
   window.location.href = "/api/auth/sso/authorize";
 };
 
-// SSO-first login: password form stays hidden behind an explicit switch.
+// MiraiAccount-first login: the credential form exists only as the super
+// administrator rescue path, hidden behind an explicit switch.
 const showPasswordLogin = ref(false);
 
 onMounted(async () => {
@@ -189,7 +190,7 @@ onMounted(async () => {
             {{ t("TXT_CODE_5b60ad00") }}
           </a-typography-paragraph>
           <div class="account-input-container">
-            <div v-if="ssoInfo?.enabled && ssoInfo?.onlyMode" class="sso-only-container">
+            <div v-if="ssoInfo?.enabled" class="sso-only-container">
               <template v-if="!showPasswordLogin">
                 <a-button size="large" type="primary" block @click="handleSsoLogin">
                   <template #icon>
@@ -203,9 +204,9 @@ onMounted(async () => {
                 <!-- Rescue entry: when the IdP is unreachable the single super
                      administrator still needs a credential path. The switch
                      swaps the SSO button for the credential form; a back link
-                     restores the SSO-first surface. -->
+                     restores the MiraiAccount surface. -->
                 <div class="text-center mt-24">
-                  <a @click.prevent="showPasswordLogin = true" class="login-switch-link">
+                  <a class="login-switch-link" @click.prevent="showPasswordLogin = true">
                     {{ t("TXT_CODE_LOGIN_RESCUE_SWITCH") }}
                   </a>
                 </div>
@@ -295,122 +296,9 @@ onMounted(async () => {
                 </form>
 
                 <div class="mt-24 flex-between align-center">
-                  <a @click.prevent="showPasswordLogin = false" class="login-switch-link">
+                  <a class="login-switch-link" @click.prevent="showPasswordLogin = false">
                     {{ t("TXT_CODE_LOGIN_RESCUE_BACK") }}
                   </a>
-                  <div class="justify-end">
-                    <a-button
-                      size="large"
-                      type="primary"
-                      style="min-width: 95px"
-                      @click="handleLogin"
-                    >
-                      {{ t("TXT_CODE_d2c1a316") }}
-                    </a-button>
-                  </div>
-                </div>
-              </template>
-            </div>
-
-            <div v-else-if="ssoInfo?.enabled" class="sso-first-container">
-              <!-- SSO-first: MiraiAccount is the default entry; password login
-                   hides behind an explicit switch with a warning. The SSO
-                   button is hidden while the credential form is open, same
-                   swap behavior as the sso-only rescue surface. -->
-              <a-button
-                v-if="!showPasswordLogin"
-                size="large"
-                type="primary"
-                block
-                @click="handleSsoLogin"
-              >
-                <template #icon>
-                  <LoginOutlined />
-                </template>
-                {{ t("TXT_CODE_SSO_LOGIN_MIRAI") }}
-              </a-button>
-
-              <div v-if="!showPasswordLogin" class="text-center mt-24">
-                <a @click.prevent="showPasswordLogin = true" class="login-switch-link">
-                  {{ t("TXT_CODE_LOGIN_SWITCH_PASSWORD") }}
-                </a>
-              </div>
-
-              <template v-if="showPasswordLogin">
-                <a-alert
-                  class="mt-20"
-                  type="warning"
-                  show-icon
-                  :message="t('TXT_CODE_LOGIN_PASSWORD_WARN_TITLE')"
-                  :description="t('TXT_CODE_LOGIN_PASSWORD_WARN_DESC')"
-                />
-                <form @submit.prevent style="margin-top: 16px">
-                  <div v-if="!is2Fa">
-                    <a-input
-                      v-model:value="formData.username"
-                      class="account"
-                      size="large"
-                      name="mcsm-name-input"
-                      :placeholder="t('TXT_CODE_80a560a1')"
-                    >
-                      <template #suffix>
-                        <UserOutlined style="color: rgba(0, 0, 0, 0.45)" />
-                      </template>
-                    </a-input>
-                    <a-input
-                      v-model:value="formData.password"
-                      class="mt-20 account"
-                      type="password"
-                      :placeholder="t('TXT_CODE_551b0348')"
-                      size="large"
-                      name="mcsm-pw-input"
-                      @press-enter="handleLogin"
-                    >
-                      <template #suffix>
-                        <LockOutlined style="color: rgba(0, 0, 0, 0.45)" />
-                      </template>
-                    </a-input>
-                  </div>
-                  <div v-else>
-                    <a-input
-                      v-model:value="formData.code"
-                      class="mt-20 mb-20 account"
-                      type="text"
-                      :placeholder="t('TXT_CODE_7ac8b1d3')"
-                      size="large"
-                      autocomplete="off"
-                      name="mcsm-pw-2fa"
-                      @press-enter="handleLogin"
-                    >
-                      <template #suffix>
-                        <LockOutlined style="color: rgba(0, 0, 0, 0.45)" />
-                      </template>
-                    </a-input>
-                  </div>
-                </form>
-
-                <div class="mt-20">
-                  <a @click.prevent="showPasswordLogin = false" class="login-switch-link">
-                    {{ t("TXT_CODE_LOGIN_BACK_MIRAI") }}
-                  </a>
-                </div>
-
-                <div class="mt-24 flex-between align-center">
-                  <div class="mcsmanager-link">
-                    <div
-                      v-if="pageInfoResult?.loginInfo"
-                      class="global-markdown-html"
-                      v-html="markdownToHTML(pageInfoResult?.loginInfo || '')"
-                    ></div>
-                    Powered by
-                    <a
-                      href="https://github.com/MiraiNebula-Studio/MCSManager"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      MiraiManager-Panel
-                    </a>
-                  </div>
                   <div class="justify-end">
                     <a-button
                       size="large"
@@ -494,10 +382,6 @@ onMounted(async () => {
                   </a-button>
                 </div>
               </div>
-
-              <!-- SSO-first mode renders its own authorize button above; the
-                   legacy divider section only applies when SSO is disabled. -->
-              <div v-if="!ssoInfo?.enabled" class="sso-divider-section" style="display: none"></div>
             </template>
           </div>
         </div>

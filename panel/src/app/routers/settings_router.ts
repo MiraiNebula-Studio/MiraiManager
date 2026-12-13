@@ -197,7 +197,6 @@ router.put(
         }
       }
     }
-    if (config.ssoOnlyMode != null) systemConfig.ssoOnlyMode = Boolean(config.ssoOnlyMode);
     if (config.ssoAutoRedirect != null)
       systemConfig.ssoAutoRedirect = Boolean(config.ssoAutoRedirect);
     // Provider name/icon are fixed to MiraiAccount and no longer configurable;

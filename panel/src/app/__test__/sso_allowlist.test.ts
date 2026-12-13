@@ -285,47 +285,32 @@ describe("sso_router — reserved account activation", () => {
   });
 
   it("credential bind against a reserved account is refused via the checkUser gate", async () => {
-    // The bind route's credential verification runs through checkUser
-    // (sso_router.ts:536); the service-level reserved refusal is proven in
-    // reserved_users.test.ts. This suite mocks user_service at module level,
-    // so we wire the mocked checkUser to throw the reserved refusal and
-    // assert the route surfaces it (error envelope / redirect) and never
-    // reaches bindSso — i.e. the gate sits on the bind path itself.
+    // The /bind route refuses credential binding outright (403, localized
+    // message), so a reserved account can never be reached through it; the
+    // service-level reserved refusal is proven in reserved_users.test.ts.
+    // This test drives the real route and asserts the unconditional refusal.
     (systemConfig as any).ssoEnabled = true;
-    (systemConfig as any).ssoOnlyMode = false;
-    vi.mocked(userSystem.getUserBySsoSub).mockReturnValue(null);
-    // checkUser is a mocked fn in this suite: point it at the reserved
-    // refusal (the service-level behavior proven in reserved_users.test.ts)
-    // and assert the bind route surfaces it without reaching bindSso.
-    const bindError = new Error("TXT_CODE_reserved_login_refused");
-    vi.mocked(userSystem.checkUser).mockImplementation(() => {
-      throw bindError;
-    });
-    vi.mocked(userSystem.getUserByUserName).mockReturnValue(null);
     const ctx = makeCallbackCtx();
     ctx.method = "POST";
     ctx.request.method = "POST";
     ctx.request.body = { username: "dave", password: "Password123!", code: "" };
     ctx.session["ssoBindSub"] = "oauth2:60";
     ctx.session["ssoBindTimestamp"] = Date.now();
-    let thrown: any = null;
-    try {
-      const layers = (ssoRouter as any).stack as Array<any>;
-      for (const layer of layers) {
-        if (!layer.methods?.includes("POST")) continue;
-        if (layer.match("/auth/sso/bind")) {
-          for (const mw of layer.stack) {
-            await mw(ctx, async () => {});
-          }
-          return;
+    const layers = (ssoRouter as any).stack as Array<any>;
+    let routed = false;
+    for (const layer of layers) {
+      if (!layer.methods?.includes("POST")) continue;
+      if (layer.match("/auth/sso/bind")) {
+        routed = true;
+        for (const mw of layer.stack) {
+          await mw(ctx, async () => {});
         }
+        break;
       }
-    } catch (err: any) {
-      thrown = err;
     }
-    // The route either throws the gate error or redirects with a login error;
-    // both prove no binding occurred.
-    expect(thrown?.message ?? ctx.body?.message ?? "").toContain("reserved");
+    expect(routed).toBe(true);
+    expect(ctx.status).toBe(403);
+    expect(String(ctx.body)).toContain("Password-based binding is disabled");
     expect(userSystem.bindSso).not.toHaveBeenCalled();
   });
 });

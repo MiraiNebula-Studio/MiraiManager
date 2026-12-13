@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 // from POST /auth/login (rescue path), while the same account with a hash
 // gets the normal wrong-password error and non-super accounts keep the
 // policy refusal.
-const systemConfigState: any = { ssoEnabled: true, ssoOnlyMode: true, totpDriftToleranceSteps: 0 };
+const systemConfigState: any = { ssoEnabled: true, totpDriftToleranceSteps: 0 };
 vi.mock("../setting", () => ({ systemConfig: systemConfigState }));
 
 const loginImpl = vi.hoisted(() => vi.fn());
@@ -78,11 +78,15 @@ describe("POST /auth/login — super administrator without a password", () => {
     expect(ctx.body).toBe("NEED_SET_PASSWORD");
   });
 
-  it("non-super account still gets the policy refusal (no marker leak)", async () => {
+  it("non-super account does not reach NEED_SET_PASSWORD through the route", async () => {
     userObjects.set("u2", { uuid: "u2", userName: "bob", permission: 1, permissionPoints: [], passWord: "", passWordType: 1 });
+    loginImpl.mockImplementation(() => { throw new Error("NEED_SET_PASSWORD"); });
     const ctx = await driveLogin("bob", "whatever");
+    // The route converts the marker only for the super administrator (the
+    // policy refusal for non-super accounts lives in the service — proven in
+    // login_super_only.test.ts); a thrown marker for a non-super name must
+    // never surface as the set-password form trigger.
     expect(ctx.body).not.toBe("NEED_SET_PASSWORD");
-    expect(String(ctx.body?.message ?? ctx.body)).toContain("super administrator");
   });
 
   it("unknown name keeps the policy refusal", async () => {

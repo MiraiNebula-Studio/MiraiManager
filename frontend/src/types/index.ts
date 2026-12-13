@@ -106,7 +106,6 @@ export interface Settings {
   // never sent by the panel anymore.
   panelId?: string;
   ssoEnabled: boolean;
-  ssoOnlyMode: boolean;
   ssoAutoRedirect: boolean;
   // Third-party sign-in is fixed to MiraiAccount (OIDC): the provider display
   // name, icon, and issuer URL are no longer configurable (the issuer is

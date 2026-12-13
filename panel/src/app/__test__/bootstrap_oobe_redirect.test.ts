@@ -6,7 +6,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 // SSO landing, so the operator sets the rescue password right there. With
 // more users present (non-OOBE bootstrap), the generic landing stays.
 const systemConfigState: any = {};
-vi.mock("../setting", () => ({ systemConfig: systemConfigState }));
+const saveSystemConfigImpl = vi.hoisted(() => vi.fn());
+vi.mock("../setting", () => ({
+  systemConfig: systemConfigState,
+  saveSystemConfig: saveSystemConfigImpl
+}));
 const userObjects = vi.hoisted(() => new Map<string, any>());
 const createImpl = vi.hoisted(() => vi.fn());
 const bindSsoImpl = vi.hoisted(() => vi.fn(async () => undefined));

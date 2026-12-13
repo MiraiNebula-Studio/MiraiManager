@@ -300,7 +300,6 @@ export interface SsoPublicConfig {
   // Disabled state: the panel answers { enabled: false } instead of null
   // (a null body would surface as HTTP 500 through the response protocol).
   enabled: boolean;
-  onlyMode?: boolean;
   autoRedirect?: boolean;
 }
 

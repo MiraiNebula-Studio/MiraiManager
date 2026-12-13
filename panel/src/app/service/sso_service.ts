@@ -221,7 +221,6 @@ export function getPublicSsoConfig() {
   if (!systemConfig.ssoEnabled) return null;
   return {
     enabled: systemConfig.ssoEnabled,
-    onlyMode: systemConfig.ssoOnlyMode,
     autoRedirect: systemConfig.ssoAutoRedirect
   };
 }
