@@ -81,7 +81,10 @@ const columns = computed(() => {
       dataIndex: "permission",
       key: "permission",
       minWidth: 200,
-      customRender: (e: { text: "1" | "10" | "-1" }) => {
+      customRender: (e: { text: string }) => {
+        // Level 100 rows (the unique bootstrapped super administrator) still
+        // need a display label even though the editor offers no such option.
+        if (e.text === "100") return t("TXT_CODE_permission_super_admin");
         return PERMISSION_MAP[e.text] || e.text;
       }
     },
@@ -378,6 +381,10 @@ const editUserRules: Record<string, Rule[]> = {
 const handleAddUser = async () => {
   userDialog.value.title = t("TXT_CODE_e83ffa03");
   formData.value = _.cloneDeep(formDataOrigin);
+  // New accounts default to reserved placeholders (occupy the name, no
+  // credential input); a rescue account is the explicit exception — the
+  // operator switches the toggle off to set a password.
+  (formData.value as any).reserved = true;
   isAddMode.value = true;
   userDialog.value.show();
 };
@@ -543,18 +550,6 @@ onMounted(async () => {
           {{ t("TXT_CODE_6c274bdc") }}
         </a-typography-paragraph>
         <a-input v-else :value="t('TXT_CODE_2f56b56e')" :readonly="true" />
-      </a-form-item>
-
-      <a-form-item v-if="isAddMode" required :label="t('TXT_CODE_ef0ce2e')">
-        <a-typography-paragraph>
-          <a-typography-text type="secondary">
-            {{ t("TXT_CODE_9e9d3767") }}
-            <br />
-            <a href="https://docs.mcsmanager.com/" target="_blank">
-              {{ t("TXT_CODE_b01f8383") }}
-            </a>
-          </a-typography-text>
-        </a-typography-paragraph>
       </a-form-item>
     </a-form>
   </a-modal>

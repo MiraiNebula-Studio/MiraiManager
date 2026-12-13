@@ -6,10 +6,12 @@ export const GLOBAL_INSTANCE_NAME = "__MCSM_GLOBAL_INSTANCE__";
 
 export const GLOBAL_INSTANCE_UUID = "global0001";
 
+// The super administrator option is intentionally absent from the level map:
+// super admin is a unique identity created only by the MiraiAccount OOBE
+// bootstrap; ordinary routes refuse to create or promote to it.
 export const PERMISSION_MAP: Record<string, string> = {
   "1": t("TXT_CODE_eb880db2"),
   "10": t("TXT_CODE_cd978243"),
-  "100": t("TXT_CODE_permission_super_admin"),
   "-1": t("TXT_CODE_7c76dbf")
 };
 
