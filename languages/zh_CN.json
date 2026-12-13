@@ -3336,5 +3336,9 @@
   "TXT_CODE_super_admin_self_edit": "超级管理员不能修改自己的权限或权限点",
   "TXT_CODE_super_admin_self_resource": "超级管理员不能给自己分配节点或实例资源",
   "TXT_CODE_sso_unbind_disabled": "账户已统一绑定 MiraiAccount 登录，禁止解绑",
-  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in"
+  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in",
+  "TXT_CODE_login_setpassword_title": "设置您的密码",
+  "TXT_CODE_login_setpassword_desc": "该账户尚未设置密码。请设置一个以完成紧急登录（之后也可用于抢救登录）。",
+  "TXT_CODE_login_setpassword_invalid": "密码须为 9-36 位，且包含大写字母、小写字母和数字。",
+  "TXT_CODE_login_setpassword_done": "密码已保存，正在登录…"
 }

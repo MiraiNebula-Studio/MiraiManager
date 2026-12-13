@@ -3328,5 +3328,9 @@
   "TXT_CODE_reserved_login_refused": "Esta cuenta está reservada y no puede iniciar sesión hasta activarse mediante MiraiAccount",
   "TXT_CODE_reserved_unreserve_refused": "No se puede quitar la reserva: esta cuenta no tiene una contraseña utilizable",
   "TXT_CODE_login_super_only": "El inicio de sesión con contraseña está reservado al superadministrador; inicie sesión mediante MiraiAccount.",
-  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in"
+  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in",
+  "TXT_CODE_login_setpassword_title": "Establezca su contraseña",
+  "TXT_CODE_login_setpassword_desc": "Esta cuenta aún no tiene contraseña. Establezca una para completar el inicio de sesión de emergencia (también se usará en rescates futuros).",
+  "TXT_CODE_login_setpassword_invalid": "La contraseña debe tener 9-36 caracteres con mayúsculas, minúsculas y un dígito.",
+  "TXT_CODE_login_setpassword_done": "Contraseña guardada. Iniciando sesión…"
 }

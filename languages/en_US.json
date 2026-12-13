@@ -3336,5 +3336,9 @@
   "TXT_CODE_super_admin_self_edit": "A super administrator cannot change their own permission or points",
   "TXT_CODE_super_admin_self_resource": "A super administrator cannot assign nodes or instances to their own account",
   "TXT_CODE_sso_unbind_disabled": "Accounts are unified under MiraiAccount login; unbinding is disabled",
-  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in"
+  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in",
+  "TXT_CODE_login_setpassword_title": "Set your password",
+  "TXT_CODE_login_setpassword_desc": "This account has no password yet. Set one to finish emergency sign-in (also used for future rescue logins).",
+  "TXT_CODE_login_setpassword_invalid": "Password must be 9-36 chars with upper, lower and a digit.",
+  "TXT_CODE_login_setpassword_done": "Password saved. Signing in…"
 }

@@ -139,6 +139,11 @@ class UserSubsystem {
         // authenticate (password login AND SSO credential binding share this
         // gate).
         if (user.reserved) throw new Error($t("TXT_CODE_reserved_login_refused"));
+        // A super administrator without a usable password hash must set one
+        // before credential login works (e.g. bootstrapped via MiraiAccount
+        // with a throwaway hash that was later cleared). Signal the frontend
+        // with a dedicated marker instead of a bare wrong-password error.
+        if (!user.passWord) throw new Error("NEED_SET_PASSWORD");
         if (
           user.open2FA &&
           user.secret &&

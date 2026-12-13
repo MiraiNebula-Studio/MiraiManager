@@ -3328,5 +3328,9 @@
   "TXT_CODE_reserved_login_refused": "Dieses Konto ist reserviert und kann erst nach Aktivierung über MiraiAccount angemeldet werden",
   "TXT_CODE_reserved_unreserve_refused": "Reservierung kann nicht aufgehoben werden: Dieses Konto hat kein brauchbares Passwort",
   "TXT_CODE_login_super_only": "Die Passwort-Anmeldung ist nur dem Super-Administrator erlaubt; bitte über MiraiAccount anmelden.",
-  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in"
+  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in",
+  "TXT_CODE_login_setpassword_title": "Passwort festlegen",
+  "TXT_CODE_login_setpassword_desc": "Dieses Konto hat noch kein Passwort. Legen Sie eines fest, um die Notfall-Anmeldung abzuschließen (auch für künftige Rettungs-Logins).",
+  "TXT_CODE_login_setpassword_invalid": "Das Passwort muss 9-36 Zeichen lang sein und Groß-, Kleinbuchstaben sowie eine Ziffer enthalten.",
+  "TXT_CODE_login_setpassword_done": "Passwort gespeichert. Anmeldung läuft…"
 }

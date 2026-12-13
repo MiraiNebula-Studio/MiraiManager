@@ -3328,5 +3328,9 @@
   "TXT_CODE_reserved_login_refused": "Ce compte est réservé et ne peut se connecter qu’après activation via MiraiAccount",
   "TXT_CODE_reserved_unreserve_refused": "Impossible d’annuler la réservation : ce compte n’a pas de mot de passe utilisable",
   "TXT_CODE_login_super_only": "La connexion par mot de passe est réservée au super-administrateur ; connectez-vous via MiraiAccount.",
-  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in"
+  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in",
+  "TXT_CODE_login_setpassword_title": "Définissez votre mot de passe",
+  "TXT_CODE_login_setpassword_desc": "Ce compte n’a pas encore de mot de passe. Définissez-en un pour terminer la connexion d’urgence (également utilisée pour les futures connexions de secours).",
+  "TXT_CODE_login_setpassword_invalid": "Le mot de passe doit contenir 9 à 36 caractères avec majuscules, minuscules et un chiffre.",
+  "TXT_CODE_login_setpassword_done": "Mot de passe enregistré. Connexion…"
 }

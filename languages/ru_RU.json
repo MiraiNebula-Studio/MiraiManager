@@ -3328,5 +3328,9 @@
   "TXT_CODE_reserved_login_refused": "Этот аккаунт зарезервирован и не может войти до активации через MiraiAccount",
   "TXT_CODE_reserved_unreserve_refused": "Нельзя снять резерв: у этого аккаунта нет пригодного пароля",
   "TXT_CODE_login_super_only": "Вход по паролю доступен только суперадминистратору; войдите через MiraiAccount.",
-  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in"
+  "TXT_CODE_LOGIN_RESCUE_BACK": "Back to MiraiAccount sign-in",
+  "TXT_CODE_login_setpassword_title": "Установите пароль",
+  "TXT_CODE_login_setpassword_desc": "У этого аккаунта ещё нет пароля. Установите его, чтобы завершить аварийный вход (также используется для будущих спасательных входов).",
+  "TXT_CODE_login_setpassword_invalid": "Пароль должен быть 9-36 символов и содержать заглавные, строчные буквы и цифру.",
+  "TXT_CODE_login_setpassword_done": "Пароль сохранён. Выполняется вход…"
 }

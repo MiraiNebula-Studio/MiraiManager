@@ -3,6 +3,7 @@ import CardPanel from "@/components/CardPanel.vue";
 import { router } from "@/config/router";
 import { t } from "@/lang/i18n";
 import { loginPageInfo, loginUser, ssoConfig, type SsoPublicConfig } from "@/services/apis";
+import { updatePassword } from "@/services/apis/user";
 import { useAppStateStore } from "@/stores/useAppStateStore";
 import { sleep } from "@/tools/common";
 import { markdownToHTML } from "@/tools/safe";
@@ -31,11 +32,36 @@ const formData = reactive({
   code: ""
 });
 
+// Rescue flow: a super administrator whose account carries no password hash
+// gets a set-password form instead of the 2FA form after a failed login.
+const needSetPassword = ref(false);
+const setPassword = ref("");
+const { execute: executeUpdatePassword } = updatePassword();
+
 const { execute: login } = loginUser();
 const { updateUserInfo, isAdmin, state: appConfig } = useAppStateStore();
 
 const loginStep = ref(0);
 const is2Fa = ref(false);
+
+// Complete rescue login: set the super administrator's password, then run
+// the normal login with the freshly-set credential.
+const handleSetPassword = async () => {
+  if (setPassword.value.length < 9 || setPassword.value.length > 36) {
+    reportErrorMsg(t("TXT_CODE_login_setpassword_invalid"));
+    return;
+  }
+  try {
+    await executeUpdatePassword({ data: { passWord: setPassword.value } });
+    needSetPassword.value = false;
+    formData.password = setPassword.value;
+    setPassword.value = "";
+    message.success(t("TXT_CODE_login_setpassword_done"));
+    await handleLogin();
+  } catch (error: any) {
+    reportErrorMsg(error);
+  }
+};
 
 const handleLogin = async () => {
   if (!formData.username.trim() || !formData.password.trim()) {
@@ -50,6 +76,11 @@ const handleLogin = async () => {
     if (result.value === "NEED_2FA") {
       loginStep.value = 0;
       is2Fa.value = true;
+      return;
+    }
+    if (result.value === "NEED_SET_PASSWORD") {
+      loginStep.value = 0;
+      needSetPassword.value = true;
       return;
     }
     is2Fa.value = false;
@@ -196,7 +227,37 @@ onMounted(async () => {
                   :description="t('TXT_CODE_LOGIN_RESCUE_WARN_DESC')"
                 />
                 <form @submit.prevent>
-                  <div v-if="!is2Fa">
+                  <div v-if="needSetPassword">
+                    <a-alert
+                      class="mb-20"
+                      type="warning"
+                      show-icon
+                      :message="t('TXT_CODE_login_setpassword_title')"
+                      :description="t('TXT_CODE_login_setpassword_desc')"
+                    />
+                    <a-input-password
+                      v-model:value="setPassword"
+                      class="account"
+                      size="large"
+                      autocomplete="new-password"
+                      :placeholder="t('TXT_CODE_551b0348')"
+                      @press-enter="handleSetPassword"
+                    >
+                      <template #suffix>
+                        <LockOutlined style="color: rgba(0, 0, 0, 0.45)" />
+                      </template>
+                    </a-input-password>
+                    <a-button
+                      size="large"
+                      type="primary"
+                      block
+                      class="mt-20"
+                      @click="handleSetPassword"
+                    >
+                      {{ t("TXT_CODE_login_setpassword_done") }}
+                    </a-button>
+                  </div>
+                  <div v-else-if="!is2Fa">
                     <a-input
                       v-model:value="formData.username"
                       class="account"

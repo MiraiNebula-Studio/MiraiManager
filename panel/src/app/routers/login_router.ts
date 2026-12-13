@@ -60,6 +60,14 @@ router.post(
         ctx.body = "NEED_2FA";
         return;
       }
+      // A super administrator whose account carries no password hash (e.g.
+      // the throwaway hash was cleared, or the account predates the
+      // credential policy) must set one before rescue login can complete.
+      // Surface a marker the login card can turn into a set-password form.
+      if (error?.message === "NEED_SET_PASSWORD" && isSuperAdmin(userSystem.getUserByUserName(userName) ?? null)) {
+        ctx.body = "NEED_SET_PASSWORD";
+        return;
+      }
       ctx.body = error;
       operationLogger.warning("user_login", {
         operator_ip: ctx.ip,
