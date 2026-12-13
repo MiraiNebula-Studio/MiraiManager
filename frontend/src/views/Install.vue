@@ -10,11 +10,14 @@ import {
   toStandardLang
 } from "@/lang/i18n";
 import { panelInstall, ssoBootstrapInstall } from "@/services/apis";
+import { updatePassword } from "@/services/apis/user";
 import { useAppStateStore } from "@/stores/useAppStateStore";
 import { reportErrorMsg } from "@/tools/validator";
 import { ArrowRightOutlined } from "@ant-design/icons-vue";
+import { message } from "ant-design-vue";
 import type { FormInstance } from "ant-design-vue";
-import { reactive, ref } from "vue";
+import { onMounted, reactive, ref } from "vue";
+import { useRoute } from "vue-router";
 
 const skeletons = [
   { span: 6, rows: 4 },
@@ -113,6 +116,40 @@ const toOverview = () => {
       from_install: 1
     }
   }).then(() => window.location.reload());
+};
+
+// OOBE password setup: the MiraiAccount bootstrap callback redirects here
+// with sso_password_setup=1 right after provisioning the super
+// administrator — this is the one moment the credential policy expects the
+// super administrator to set a password (rescue-login credential).
+const route = useRoute();
+const oobePassword = ref("");
+const oobePasswordLoading = ref(false);
+const { execute: executeOobePassword } = updatePassword();
+const showOobePassword = ref(false);
+
+onMounted(async () => {
+  await updatePanelStatus();
+  if (route.query.sso_password_setup === "1") showOobePassword.value = true;
+});
+
+const submitOobePassword = async () => {
+  if (oobePassword.value.length < 9 || oobePassword.value.length > 36) {
+    reportErrorMsg(t("TXT_CODE_login_setpassword_invalid"));
+    return;
+  }
+  try {
+    oobePasswordLoading.value = true;
+    await executeOobePassword({ data: { passWord: oobePassword.value } });
+    oobePassword.value = "";
+    showOobePassword.value = false;
+    message.success(t("TXT_CODE_login_setpassword_done"));
+    step.value = 3;
+  } catch (err: any) {
+    reportErrorMsg(err?.message ?? err);
+  } finally {
+    oobePasswordLoading.value = false;
+  }
 };
 </script>
 
@@ -299,7 +336,37 @@ const toOverview = () => {
   <div v-if="step === 3" class="install-page-container" style="text-align: center">
     <CardPanel :full-height="false" class="install-panel">
       <template #body>
+        <div v-if="showOobePassword" style="text-align: left">
+          <a-typography>
+            <a-typography-title :level="3">
+              {{ t("TXT_CODE_login_setpassword_title") }}
+            </a-typography-title>
+            <a-typography-paragraph>
+              <a-typography-text type="secondary">
+                {{ t("TXT_CODE_install_oobe_password_desc") }}
+              </a-typography-text>
+            </a-typography-paragraph>
+          </a-typography>
+          <a-input-password
+            v-model:value="oobePassword"
+            size="large"
+            autocomplete="new-password"
+            :placeholder="t('TXT_CODE_551b0348')"
+            @press-enter="submitOobePassword"
+          />
+          <a-button
+            :loading="oobePasswordLoading"
+            type="primary"
+            size="large"
+            block
+            class="mt-20"
+            @click="submitOobePassword"
+          >
+            {{ t("TXT_CODE_351aaf7") }}
+          </a-button>
+        </div>
         <a-result
+          v-else
           class="p-10"
           status="success"
           :title="t('TXT_CODE_97be50a8')"

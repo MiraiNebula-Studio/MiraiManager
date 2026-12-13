@@ -3332,5 +3332,6 @@
   "TXT_CODE_login_setpassword_title": "Establezca su contraseña",
   "TXT_CODE_login_setpassword_desc": "Esta cuenta aún no tiene contraseña. Establezca una para completar el inicio de sesión de emergencia (también se usará en rescates futuros).",
   "TXT_CODE_login_setpassword_invalid": "La contraseña debe tener 9-36 caracteres con mayúsculas, minúsculas y un dígito.",
-  "TXT_CODE_login_setpassword_done": "Contraseña guardada. Iniciando sesión…"
+  "TXT_CODE_login_setpassword_done": "Contraseña guardada. Iniciando sesión…",
+  "TXT_CODE_install_oobe_password_desc": "Establezca una contraseña de rescate para el superadministrador. Es el único inicio de sesión con credenciales cuando MiraiAccount no esté accesible."
 }

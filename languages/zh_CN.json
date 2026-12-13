@@ -3340,5 +3340,6 @@
   "TXT_CODE_login_setpassword_title": "设置您的密码",
   "TXT_CODE_login_setpassword_desc": "该账户尚未设置密码。请设置一个以完成紧急登录（之后也可用于抢救登录）。",
   "TXT_CODE_login_setpassword_invalid": "密码须为 9-36 位，且包含大写字母、小写字母和数字。",
-  "TXT_CODE_login_setpassword_done": "密码已保存，正在登录…"
+  "TXT_CODE_login_setpassword_done": "密码已保存，正在登录…",
+  "TXT_CODE_install_oobe_password_desc": "为超级管理员设置抢救密码。当 MiraiAccount 无法访问时，这是唯一的凭据登录方式。"
 }

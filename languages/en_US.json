@@ -3340,5 +3340,6 @@
   "TXT_CODE_login_setpassword_title": "Set your password",
   "TXT_CODE_login_setpassword_desc": "This account has no password yet. Set one to finish emergency sign-in (also used for future rescue logins).",
   "TXT_CODE_login_setpassword_invalid": "Password must be 9-36 chars with upper, lower and a digit.",
-  "TXT_CODE_login_setpassword_done": "Password saved. Signing in…"
+  "TXT_CODE_login_setpassword_done": "Password saved. Signing in…",
+  "TXT_CODE_install_oobe_password_desc": "Set a rescue password for the super administrator. This is the only credential login for emergencies when MiraiAccount is unreachable."
 }

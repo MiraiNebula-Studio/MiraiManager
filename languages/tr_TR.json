@@ -3332,5 +3332,6 @@
   "TXT_CODE_login_setpassword_title": "Şifrenizi ayarlayın",
   "TXT_CODE_login_setpassword_desc": "Bu hesabın henüz şifresi yok. Acil girişi tamamlamak için bir şifre ayarlayın (gelecekteki kurtarma girişlerinde de kullanılır).",
   "TXT_CODE_login_setpassword_invalid": "Şifre 9-36 karakter olmalı ve büyük harf, küçük harf ile rakam içermelidir.",
-  "TXT_CODE_login_setpassword_done": "Şifre kaydedildi. Giriş yapılıyor…"
+  "TXT_CODE_login_setpassword_done": "Şifre kaydedildi. Giriş yapılıyor…",
+  "TXT_CODE_install_oobe_password_desc": "Süper yönetici için kurtarma şifresi ayarlayın. MiraiAccount erişilemezken bu tek kimlik bilgisi girişidir."
 }

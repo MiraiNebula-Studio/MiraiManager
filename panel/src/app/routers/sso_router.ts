@@ -358,7 +358,16 @@ router.get(
           login_method: "sso_bootstrap"
         });
         loginSuccess(ctx, userName);
-        redirectToFrontend(ctx, "#/sso/callback");
+        // OOBE: the fresh super administrator must set a real password right
+        // here — the install wizard's MiraiAccount tab ends in this callback,
+        // and the credential policy leaves the super administrator as the
+        // only password holder. Route the callback back into the install
+        // wizard's final step instead of the generic SSO landing.
+        if (userSystem.objects.size === 1) {
+          redirectToFrontend(ctx, "#/install?sso_password_setup=1");
+        } else {
+          redirectToFrontend(ctx, "#/sso/callback");
+        }
         return;
       }
 

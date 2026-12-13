@@ -3332,5 +3332,6 @@
   "TXT_CODE_login_setpassword_title": "パスワードを設定",
   "TXT_CODE_login_setpassword_desc": "このアカウントにはパスワードが未設定です。緊急ログインを完了するために設定してください（以降のレスキューログインにも使用できます）。",
   "TXT_CODE_login_setpassword_invalid": "パスワードは 9〜36 文字で、大文字・小文字・数字を含める必要があります。",
-  "TXT_CODE_login_setpassword_done": "パスワードを保存しました。ログイン中…"
+  "TXT_CODE_login_setpassword_done": "パスワードを保存しました。ログイン中…",
+  "TXT_CODE_install_oobe_password_desc": "スーパー管理者のレスキュー用パスワードを設定してください。MiraiAccount にアクセスできない場合の唯一の認証情報ログインです。"
 }
