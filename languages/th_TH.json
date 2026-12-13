@@ -3041,7 +3041,7 @@
   "TXT_CODE_SSO_CLIENT_ID_DESC": "Client ID ที่ผู้ให้บริการข้อมูลตัวตนจัดให้",
   "TXT_CODE_SSO_CLIENT_SECRET_DESC": "Client Secret ที่ผู้ให้บริการข้อมูลตัวตนจัดให้",
   "TXT_CODE_SSO_CALLBACK_URL": "URL เรียกกลับ",
-  "TXT_CODE_SSO_CALLBACK_URL_DESC": "URI เปลี่ยนเส้นทางของ OAuth2 หากเว้นว่าง จะถูกสร้างขึ้นอัตโนมัติตามที่อยู่ของพาเนล ต้องตรงกับ URI เปลี่ยนเส้นทางที่กำหนดค่าใน IdP",
+  "TXT_CODE_SSO_CALLBACK_URL_DESC": "URI เปลี่ยนเส้นทาง OIDC หากว่างจะสร้างขึ้นโดยอัตโนมัติจากที่อยู่ของแผงควบคุม ต้องตรงกับ URI เปลี่ยนเส้นทางที่ลงทะเบียนไว้ใน MiraiAccount",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "การกำหนดค่าตัวตน SSO เปลี่ยนแปลง",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "คุณกำลังเปลี่ยนการตั้งค่าตัวตน SSO ที่สำคัญ (ประเภทโปรโตคอล, URL ผู้ออก, URL ข้อมูลผู้ใช้ หรือฟิลด์ User ID) หลังบันทึก ผู้ใช้ที่ผูก SSO ทั้งหมดที่มีอยู่จะถูกยกเลิกการผูกและจะต้องเชื่อมต่อบัญชีของบุคคลที่สามใหม่ ดำเนินการต่อ?",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "หรือ",

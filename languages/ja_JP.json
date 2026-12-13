@@ -3041,7 +3041,7 @@
   "TXT_CODE_SSO_CLIENT_ID_DESC": "IDプロバイダーから提供された Client ID。",
   "TXT_CODE_SSO_CLIENT_SECRET_DESC": "IDプロバイダーから提供された Client Secret。",
   "TXT_CODE_SSO_CALLBACK_URL": "コールバック URL",
-  "TXT_CODE_SSO_CALLBACK_URL_DESC": "OAuth2 リダイレクト URI。空の場合、パネルアドレスに基づいて自動生成されます。IdP で設定されたリダイレクト URI と一致する必要があります。",
+  "TXT_CODE_SSO_CALLBACK_URL_DESC": "OIDC リダイレクト URI。空の場合、パネルアドレスに基づいて自動生成されます。MiraiAccount で設定されたリダイレクト URI と一致する必要があります。",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "SSO 身元設定の変更",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "SSO の重要な身元設定（プロトコルタイプ、Issuer URL、Userinfo URL、またはユーザー ID フィールド）を変更しようとしています。保存すると、既存の SSO バインド済みユーザーはすべて解除され、サードパーティアカウントの再リンクが必要になります。続行しますか？",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "または",

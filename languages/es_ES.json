@@ -3041,7 +3041,7 @@
   "TXT_CODE_SSO_CLIENT_ID_DESC": "Client ID proporcionado por el proveedor de identidad.",
   "TXT_CODE_SSO_CLIENT_SECRET_DESC": "Client Secret proporcionado por el proveedor de identidad.",
   "TXT_CODE_SSO_CALLBACK_URL": "URL de callback",
-  "TXT_CODE_SSO_CALLBACK_URL_DESC": "URI de redirección de OAuth2. Si está vacío, se generará automáticamente basándose en la dirección del panel. Debe coincidir con la URI de redirección configurada en el IdP.",
+  "TXT_CODE_SSO_CALLBACK_URL_DESC": "URI de redirección de OIDC. Si está vacío, se generará automáticamente basándose en la dirección del panel. Debe coincidir con la URI de redirección configurada en MiraiAccount.",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "Configuración de identidad SSO cambiada",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "Estás cambiando ajustes críticos de identidad SSO (tipo de protocolo, URL del emisor, URL de userinfo o campo de ID de usuario). Después de guardar, todos los usuarios vinculados a SSO existentes serán desvinculados y tendrán que volver a enlazar sus cuentas de terceros. ¿Continuar?",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "o",

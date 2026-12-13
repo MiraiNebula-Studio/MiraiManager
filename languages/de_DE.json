@@ -2703,7 +2703,7 @@
   "TXT_CODE_SSO_CLIENT_ID_DESC": "Vom Identitätsanbieter bereitgestellte Client-ID.",
   "TXT_CODE_SSO_CLIENT_SECRET_DESC": "Vom Identitätsanbieter bereitgestelltes Client Secret.",
   "TXT_CODE_SSO_CALLBACK_URL": "Callback-URL",
-  "TXT_CODE_SSO_CALLBACK_URL_DESC": "OAuth2-Weiterleitungs-URI. Falls leer, wird sie basierend auf der Panel-Adresse automatisch generiert. Muss mit der im IdP konfigurierten Weiterleitungs-URI übereinstimmen.",
+  "TXT_CODE_SSO_CALLBACK_URL_DESC": "OIDC-Weiterleitungs-URI. Falls leer, wird sie basierend auf der Panel-Adresse automatisch generiert. Muss mit der in MiraiAccount konfigurierten Weiterleitungs-URI übereinstimmen.",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "SSO-Identitätskonfiguration geändert",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "Sie ändern kritische SSO-Identitätseinstellungen (Protokolltyp, Issuer-URL, Userinfo-URL oder User-ID-Feld). Nach dem Speichern werden alle bestehenden SSO-verknüpften Benutzer getrennt und müssen ihre Drittkonten erneut verknüpfen. Fortfahren?",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "oder",

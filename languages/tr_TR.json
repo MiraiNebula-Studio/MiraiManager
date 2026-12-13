@@ -3041,7 +3041,7 @@
   "TXT_CODE_SSO_CLIENT_ID_DESC": "Kimlik sağlayıcı tarafından sağlanan İstemci ID'si.",
   "TXT_CODE_SSO_CLIENT_SECRET_DESC": "Kimlik sağlayıcı tarafından sağlanan İstemci Gizli Anahtarı.",
   "TXT_CODE_SSO_CALLBACK_URL": "Geri çağırma URL'si",
-  "TXT_CODE_SSO_CALLBACK_URL_DESC": "OAuth2 yönlendirme URI'si. Boşsa, panel adresine göre otomatik oluşturulur. IdP'de yapılandırılan yönlendirme URI'siyle eşleşmelidir.",
+  "TXT_CODE_SSO_CALLBACK_URL_DESC": "OIDC yönlendirme URI'si. Boş bırakılırsa panel adresine göre otomatik olarak oluşturulur. MiraiAccount içinde kayıtlı yönlendirme URI'siyle tam olarak eşleşmelidir.",
   "TXT_CODE_SSO_IDENTITY_CHANGE_TITLE": "SSO Kimlik Yapılandırması Değiştirildi",
   "TXT_CODE_SSO_IDENTITY_CHANGE_CONFIRM": "Kritik SSO kimlik ayarlarını değiştiriyorsunuz (protokol türü, Sağlayıcı URL'si, Kullanıcı bilgisi URL'si veya Kullanıcı ID alanı). Kaydettikten sonra, tüm mevcut SSO bağlı kullanıcılarının bağlantısı kaldırılacak ve üçüncü taraf hesaplarını yeniden bağlamaları gerekecek. Devam edilsin mi?",
   "TXT_CODE_SSO_LOGIN_DIVIDER": "veya",
