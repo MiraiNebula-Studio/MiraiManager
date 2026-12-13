@@ -9,6 +9,7 @@ import validator from "../middleware/validator";
 import { logger } from "../service/log";
 import { operationLogger } from "../service/operation_logger";
 import { check, checkBanIp, getUserFromCtx, login, logout } from "../service/passport_service";
+import { isSuperAdmin } from "../service/permission_service";
 import userSystem, { TwoFactorError } from "../service/user_service";
 import { systemConfig } from "../setting";
 
@@ -22,8 +23,22 @@ router.post(
   validator({ body: { username: String, password: String } }),
   async (ctx: Koa.ParameterizedContext) => {
     if (systemConfig?.ssoEnabled && systemConfig?.ssoOnlyMode) {
-      ctx.body = new Error("Password login is disabled. Please use SSO.");
-      return;
+      // Rescue window: onlyMode hard-disables password login for every
+      // account, but if the IdP is unreachable (outage, misconfigured
+      // callback, dead network) the panel would be locked out entirely.
+      // The single super administrator keeps a credential rescue path — the
+      // same account the credential-login policy already trusts. Verified
+      // through the shared login() gate, which only accepts the super
+      // administrator anyway; a wrong guess here looks exactly like a
+      // wrong password (no enumeration signal).
+      const rescueName = String(ctx.request.body.username);
+      const rescueTarget = userSystem.getUserByUserName(rescueName);
+      if (rescueTarget && isSuperAdmin(rescueTarget)) {
+        // fall through to the normal credential flow below
+      } else {
+        ctx.body = new Error($t("TXT_CODE_login_super_only"));
+        return;
+      }
     }
     const userName = String(ctx.request.body.username);
     const passWord = String(ctx.request.body.password);

@@ -177,6 +177,83 @@ onMounted(async () => {
                     : t("TXT_CODE_SSO_LOGIN_BTN_DEFAULT")
                 }}
               </a-button>
+
+              <!-- Rescue entry: when the IdP is unreachable the single super
+                   administrator still needs a credential path. Hidden behind
+                   an explicit switch like the SSO-first variant; the backend
+                   only ever accepts the super administrator here. -->
+              <div v-if="!showPasswordLogin" class="text-center mt-24">
+                <a @click.prevent="showPasswordLogin = true" class="login-switch-link">
+                  {{ t("TXT_CODE_LOGIN_RESCUE_SWITCH") }}
+                </a>
+              </div>
+
+              <template v-if="showPasswordLogin">
+                <a-alert
+                  class="mt-20"
+                  type="warning"
+                  show-icon
+                  :message="t('TXT_CODE_LOGIN_RESCUE_WARN_TITLE')"
+                  :description="t('TXT_CODE_LOGIN_RESCUE_WARN_DESC')"
+                />
+                <form @submit.prevent style="margin-top: 16px">
+                  <div v-if="!is2Fa">
+                    <a-input
+                      v-model:value="formData.username"
+                      class="account"
+                      size="large"
+                      name="mcsm-name-input"
+                      :placeholder="t('TXT_CODE_80a560a1')"
+                    >
+                      <template #suffix>
+                        <UserOutlined style="color: rgba(0, 0, 0, 0.45)" />
+                      </template>
+                    </a-input>
+                    <a-input
+                      v-model:value="formData.password"
+                      class="mt-20 account"
+                      type="password"
+                      :placeholder="t('TXT_CODE_551b0348')"
+                      size="large"
+                      name="mcsm-pw-input"
+                      @press-enter="handleLogin"
+                    >
+                      <template #suffix>
+                        <LockOutlined style="color: rgba(0, 0, 0, 0.45)" />
+                      </template>
+                    </a-input>
+                  </div>
+                  <div v-else>
+                    <a-input
+                      v-model:value="formData.code"
+                      class="mt-20 mb-20 account"
+                      type="text"
+                      :placeholder="t('TXT_CODE_7ac8b1d3')"
+                      size="large"
+                      autocomplete="off"
+                      name="mcsm-pw-2fa"
+                      @press-enter="handleLogin"
+                    >
+                      <template #suffix>
+                        <LockOutlined style="color: rgba(0, 0, 0, 0.45)" />
+                      </template>
+                    </a-input>
+                  </div>
+                </form>
+
+                <div class="mt-24 flex-between align-center">
+                  <div class="justify-end">
+                    <a-button
+                      size="large"
+                      type="primary"
+                      style="min-width: 95px"
+                      @click="handleLogin"
+                    >
+                      {{ t("TXT_CODE_d2c1a316") }}
+                    </a-button>
+                  </div>
+                </div>
+              </template>
             </div>
 
             <div v-else-if="ssoInfo?.enabled" class="sso-first-container">
